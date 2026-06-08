@@ -210,7 +210,8 @@ let rates = {
 
 // ✅ NEW SHEET ID - ನಿನ್ನ Updated Sheet
 const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0&t=${Date.now()}`;
+// ✅ New Working URL - Google Visualization API Use ಮಾಡ್ತೀವಿ
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1&t=${Date.now()}`;
 
 function loadDefaultData() {
   const select = document.getElementById('serviceType');
