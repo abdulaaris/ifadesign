@@ -14,7 +14,7 @@
    .ifa-blue { color: #1B3A6B; }
    .ifa-red-text { color: #E30613; }
    .ifa-blue-bg { background-color: #1B3A6B; }
-    #canvasPreview { border: 3px solid #E30613; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    #canvasPreview { background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
@@ -369,8 +369,9 @@ function drawCanvas(w, h) {
   const x = (200 - drawW) / 2, y = (100 - drawH) / 2;
 
   ctx.clearRect(0, 0, 200, 100);
-  ctx.fillStyle = '#E30613';
+  ctx.fillStyle = '#E30613'; // ಕೆಂಪು Fill ಮಾತ್ರ
   ctx.fillRect(x, y, drawW, drawH);
+  
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 12px Poppins';
   ctx.textAlign = 'center';
