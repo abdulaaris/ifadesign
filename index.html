@@ -207,7 +207,6 @@ async function loadFromSheet() {
     const res = await fetch(SHEET_URL, { cache: 'no-store' });
     const text = await res.text();
 
-    // Data Change ಆಗಿಲ್ದಿದ್ರೆ Rebuild ಮಾಡ್ಬೇಡ - Reset ತಪ್ಪಿಸೋಕೆ
     if (text === currentRatesString) return;
     currentRatesString = text;
 
@@ -216,18 +215,20 @@ async function loadFromSheet() {
 
     let newRates = {};
     lines.forEach((line, i) => {
-      if (i === 0) return;
+      if (i === 0) return; // Header Skip
 
       // ✅ CSV Proper Parse - Comma Safe
       const row = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, '').trim()) || [];
-      if (!row[1] ||!row[2]) return;
 
-      const name = row[1];
-      const price = parseFloat(String(row[2]).replace(/₹/g, '')) || 0;
-      const unit = (row[3] || 'qty').toLowerCase().trim();
-      const min = parseFloat(row[4]) || 1;
+      // ✅ Column Fix: A=0, B=1, C=2, D=3
+      if (!row[0] ||!row[1]) return; // Name & Rate Must
 
-      // ✅ Stable Key: Service Name Based
+      const name = row[0]; // Column A = Service Name ✅
+      const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0; // Column B = Rate ✅
+      const unit = (row[2] || 'qty').toLowerCase().trim(); // Column C = Unit ✅
+      const min = parseFloat(row[3]) || 1; // Column D = Min Qty ✅
+
+      // Stable Key: Service Name Based
       const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
       newRates[key] = {
