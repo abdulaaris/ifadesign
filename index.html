@@ -194,214 +194,125 @@
   </footer>
 
 <script>
-let rates = {
-  wedding: { price: 2000, unit: 'qty', min: 500, baseQty: 500, hasSize: false, name: 'Wedding Card' },
-  flex: { price: 16, unit: 'sqft', min: 1, hasSize: true, name: 'FLEX Print' },
-  starflex: { price: 35, unit: 'sqft', min: 1, hasSize: true, name: 'Board Star Flex' },
-  vinyl: { price: 35, unit: 'sqft', min: 1, hasSize: true, name: 'Vinyl Sticker' },
-  visiting: { price: 550, unit: 'qty', min: 500, baseQty: 500, hasSize: false, name: 'Visiting Card' },
-  poster: { price: 200, unit: 'qty', min: 1, hasSize: false, name: 'Poster Design' },
-  logo: { price: 500, unit: 'qty', min: 1, hasSize: false, name: 'Logo Design' },
-  memento: { price: 250, unit: 'qty', min: 1, hasSize: false, name: 'Memento' },
-  framea3: { price: 999, unit: 'qty', min: 1, hasSize: false, name: 'Frame Work A3' },
-  framea4: { price: 499, unit: 'qty', min: 1, hasSize: false, name: 'Frame Work A4' },
-  framea5: { price: 299, unit: 'qty', min: 1, hasSize: false, name: 'Frame Work A5' }
-};
+let rates = {};
 
-// ✅ NEW SHEET ID - ನಿನ್ನ Updated Sheet
+// Sheet ID
 const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
-// ✅ New Working URL - Google Visualization API Use ಮಾಡ್ತೀವಿ
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1&t=${Date.now()}`;
-
-function loadDefaultData() {
-  const select = document.getElementById('serviceType');
-  const servicesGrid = document.getElementById('servicesGrid');
-
-  // ✅ Current Selection + User Focus Save ಮಾಡು
-  const currentService = select.value;
-  const activeElement = document.activeElement;
-
-  select.innerHTML = '';
-  servicesGrid.innerHTML = '';
-
-  Object.keys(rates).forEach(key => {
-    const rate = rates[key];
-    const option = document.createElement('option');
-    option.value = key;
-    option.text = `${rate.name} - ₹${rate.price}/${rate.unit}`;
-    select.appendChild(option);
-
-    const card = document.createElement('div');
-    card.className = 'bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition border-t-4 border-red-600';
-    card.innerHTML = `
-      <div class="text-4xl mb-3">🎨</div>
-      <h3 class="font-bold text-xl mb-2 ifa-blue">${rate.name}</h3>
-      <p class="text-sm text-gray-600 mb-2">₹${rate.price}/${rate.unit} ${rate.min > 1? `| Min ${rate.min} Qty` : ''}</p>
-      <a href="https://wa.me/919148504661?text=Hi,%20I%20need%20${encodeURIComponent(rate.name)}" target="_blank"
-         class="text-sm font-bold ifa-red-text hover:underline">Order on WhatsApp →</a>
-    `;
-    servicesGrid.appendChild(card);
-  });
-
-  // ✅ Old Service ಇನ್ನೂ ಇದ್ರೆ ಅದನ್ನೇ Set ಮಾಡು
-  if (currentService && rates[currentService]) {
-    select.value = currentService;
-  } else {
-    // First Time Load ಆಗ್ತಿದ್ರೆ ಮಾತ್ರ updateCalculator Call ಮಾಡು
-    updateCalculator();
-  }
-
-  // ✅ User Input Field ನಲ್ಲಿ Type ಮಾಡ್ತಿದ್ರೆ Focus ಕಳ್ಕೊಳ್ಳೋದು ತಪ್ಪಿಸು
-  if (activeElement && activeElement!== document.body) {
-    activeElement.focus();
-  }
-}
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
 
 async function loadFromSheet() {
   try {
-    const response = await fetch(SHEET_URL, { cache: 'no-store' });
-    if (!response.ok) throw new Error('Sheet fetch failed');
+    const res = await fetch(SHEET_URL, { cache: 'no-store' });
+    const text = await res.text();
+    const lines = text.split('\n').filter(l => l.trim());
 
-    let csvText = await response.text();
-    const lines = csvText.split('\n').filter(line => line.trim()!== '');
-    if (lines.length < 2) return;
+    let newRates = {};
+    lines.forEach((line, i) => {
+      if (i === 0) return; // Header skip
+      const row = line.split(',').map(c => c.replace(/"/g, '').trim());
+      if (!row[1]) return; // Service Name Column B
 
-    let updatedRates = {};
-    lines.forEach((line, index) => {
-      if (index === 0) return;
-
-      const cells = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
-      const row = cells.map(cell => cell.replace(/^"|"$/g, '').trim());
-
-      if (!row[1] ||!row[2]) return;
-
-      const service = row[1];
-      const price = parseFloat(row[2].replace(/₹/g, '')) || 0;
-      const unit = (row[3] || 'qty').toLowerCase().trim();
-      const min = parseFloat(row[4]) || 1;
-
-      // ✅ Stable Key: Service Name Use ಮಾಡು, Space/Special Remove ಮಾಡು
-      const key = service.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-      updatedRates[key] = {
-        price: price,
-        unit: unit,
-        min: min,
-        hasSize: unit === 'sqft',
-        baseQty: min > 1? min : null,
-        name: service
+      const name = row[1];
+      const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      newRates[key] = {
+        name: name,
+        price: parseFloat(row[2].replace(/₹/g, '')) || 0,
+        unit: (row[3] || 'qty').toLowerCase(),
+        min: parseFloat(row[4]) || 1,
+        hasSize: (row[3] || '').toLowerCase() === 'sqft'
       };
     });
 
-    // ✅ Data Change ಆಗಿದ್ರೆ ಮಾತ್ರ Update ಮಾಡು
-    if (JSON.stringify(rates)!== JSON.stringify(updatedRates)) {
-      rates = updatedRates;
-      loadDefaultData();
+    if (Object.keys(newRates).length) {
+      rates = newRates;
+      buildDropdown();
     }
+  } catch (e) { console.log(e); }
+}
 
-  } catch (error) {
-    console.error('Sheet Load Error:', error);
-  }
+function buildDropdown() {
+  const select = document.getElementById('serviceType');
+  const current = select.value; // Save old selection
+  select.innerHTML = '';
+
+  Object.keys(rates).forEach(key => {
+    const r = rates[key];
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.text = `${r.name} - ₹${r.price}/${r.unit}`;
+    select.appendChild(opt);
+  });
+
+  // If old selection still exists, keep it
+  if (current && rates[current]) select.value = current;
+
+  updateCalculator();
+  buildCards();
+}
+
+function buildCards() {
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = '';
+  Object.values(rates).forEach(r => {
+    grid.innerHTML += `
+      <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-600">
+        <div class="text-4xl mb-3">🎨</div>
+        <h3 class="font-bold text-xl mb-2 ifa-blue">${r.name}</h3>
+        <p class="text-sm text-gray-600 mb-2">₹${r.price}/${r.unit}</p>
+        <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(r.name)}" target="_blank"
+           class="text-sm font-bold ifa-red-text">Order on WhatsApp →</a>
+      </div>`;
+  });
 }
 
 function updateCalculator() {
-  const service = document.getElementById('serviceType').value;
-  const rate = rates[service];
+  const key = document.getElementById('serviceType').value;
+  const rate = rates[key];
   if (!rate) return;
 
-  const sizeInputs = document.getElementById('sizeInputs');
-  const qtyInput = document.getElementById('qtyInput');
+  const sizeBox = document.getElementById('sizeInputs');
+  const qtyBox = document.getElementById('qtyInput');
   const canvasBox = document.getElementById('canvasBox');
 
   if (rate.hasSize) {
-    sizeInputs.classList.remove('hidden');
+    sizeBox.classList.remove('hidden');
     canvasBox.classList.remove('hidden');
-    qtyInput.classList.add('hidden');
+    qtyBox.classList.add('hidden');
   } else {
-    sizeInputs.classList.add('hidden');
+    sizeBox.classList.add('hidden');
     canvasBox.classList.add('hidden');
-    qtyInput.classList.remove('hidden');
+    qtyBox.classList.remove('hidden');
     document.getElementById('quantity').value = rate.min;
-    document.getElementById('qtyNote').innerText = `Minimum ${rate.min} Quantity`;
   }
   calculatePrice();
 }
 
-function drawCanvas(width, height) {
-  const canvas = document.getElementById('canvasPreview');
-  const ctx = canvas.getContext('2d');
-  const maxWidth = 180;
-  const maxHeight = 120;
-
-  const scale = Math.min(maxWidth / width, maxHeight / height, 15);
-  const drawWidth = Math.max(width * scale, 20);
-  const drawHeight = Math.max(height * scale, 20);
-
-  canvas.width = drawWidth + 20;
-  canvas.height = drawHeight + 20;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  const gradient = ctx.createLinearGradient(10, 10, drawWidth + 10, drawHeight + 10);
-  gradient.addColorStop(0, '#1B3A6B');
-  gradient.addColorStop(1, '#2C4A7F');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(10, 10, drawWidth, drawHeight);
-
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `bold ${Math.min(drawWidth/8, 20)}px Arial`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('i-Fa Design', drawWidth/2 + 10, drawHeight/2 + 10);
-
-  ctx.fillStyle = '#E30613';
-  ctx.font = 'bold 11px Arial';
-  ctx.fillText(`${width}ft`, drawWidth/2 + 10, drawHeight + 18);
-  ctx.save();
-  ctx.translate(8, drawHeight/2 + 10);
-  ctx.rotate(-Math.PI/2);
-  ctx.fillText(`${height}ft`, 0, 0);
-  ctx.restore();
-}
-
 function calculatePrice() {
-  const service = document.getElementById('serviceType').value;
-  const rate = rates[service];
+  const key = document.getElementById('serviceType').value;
+  const rate = rates[key];
   if (!rate) return;
 
-  let price = 0;
-  let msg = '';
-
+  let price = 0, msg = '';
   if (rate.hasSize) {
-    const width = parseFloat(document.getElementById('width').value) || 1;
-    const height = parseFloat(document.getElementById('height').value) || 1;
-    const sqft = width * height;
+    const w = parseFloat(document.getElementById('width').value) || 1;
+    const h = parseFloat(document.getElementById('height').value) || 1;
+    const sqft = w * h;
     price = Math.ceil(sqft * rate.price);
-
     document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
-    drawCanvas(width, height);
-
-    msg = `Hi i-Fa, I need ${rate.name} - ${width}ft × ${height}ft = ${sqft.toFixed(1)} Sqft. Price: ₹${price}`;
+    msg = `Hi i-Fa, I need ${rate.name} - ${w}ft × ${h}ft. Price: ₹${price}`;
   } else {
     const qty = parseFloat(document.getElementById('quantity').value) || rate.min;
-
-    if (rate.baseQty) {
-      const multiplier = Math.ceil(qty / rate.baseQty);
-      price = multiplier * rate.price;
-    } else {
-      price = qty * rate.price;
-    }
-
+    price = qty * rate.price;
     msg = `Hi i-Fa, I need ${qty} ${rate.name}. Price: ₹${price}`;
   }
-
   document.getElementById('priceOutput').innerText = '₹' + price;
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
 
-loadDefaultData();
+// Start
 loadFromSheet();
-setInterval(loadFromSheet, 30000);
+// Refresh every 1 minute, not 30 sec. Less disturbance.
+setInterval(loadFromSheet, 60000);
 </script>
 
 </body>
