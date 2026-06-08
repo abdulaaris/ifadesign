@@ -216,8 +216,18 @@ const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tq
 function loadDefaultData() {
   const select = document.getElementById('serviceType');
   const servicesGrid = document.getElementById('servicesGrid');
+
+  // ✅ Current Selection Save ಮಾಡ್ಕೋ
+  const currentService = select.value;
+
   select.innerHTML = '';
   servicesGrid.innerHTML = '';
+
+  if (Object.keys(rates).length === 0) {
+    rates = {
+      default: { price: 0, unit: 'qty', min: 1, hasSize: false, name: 'Loading...' }
+    };
+  }
 
   Object.keys(rates).forEach(key => {
     const rate = rates[key];
@@ -237,6 +247,11 @@ function loadDefaultData() {
     `;
     servicesGrid.appendChild(card);
   });
+
+  // ✅ Old Selection ಇದ್ರೆ ಮತ್ತೆ Set ಮಾಡು, ಇಲ್ದಿದ್ರೆ First Item
+  if (currentService && rates[currentService]) {
+    select.value = currentService;
+  }
 
   updateCalculator();
 }
