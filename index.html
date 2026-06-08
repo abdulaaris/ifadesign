@@ -8,12 +8,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Baloo+Tamma+2:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Poppins', sans-serif; }
-   .baloo { font-family: 'Baloo Tamma 2', cursive; }
-   .ifa-red { background-color: #E30613; }
-   .ifa-red-hover:hover { background-color: #B8050F; }
-   .ifa-blue { color: #1B3A6B; }
-   .ifa-red-text { color: #E30613; }
-   .ifa-blue-bg { background-color: #1B3A6B; }
+.baloo { font-family: 'Baloo Tamma 2', cursive; }
+.ifa-red { background-color: #E30613; }
+.ifa-red-hover:hover { background-color: #B8050F; }
+.ifa-blue { color: #1B3A6B; }
+.ifa-red-text { color: #f00505; }
+.ifa-blue-bg { background-color: #1B3A6B; }
     #canvasPreview { background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
   </style>
 </head>
@@ -23,16 +23,12 @@
   <nav class="shadow-md sticky top-0 bg-white z-50">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <svg width="50" height="50" viewBox="0 0 100 100" fill="none">
-          <text x="5" y="70" font-family="Arial Black" font-size="60" font-weight="900" fill="#1B3A6B">iF</text>
-          <text x="5" y="70" font-family="Arial Black" font-size="60" font-weight="900" fill="#E30613" transform="translate(30,0)">a</text>
-          <circle cx="62" cy="58" r="4" fill="#E30613"/>
-        </svg>
+        <!-- ✅ ORIGINAL LOGO HERE -->
+        <img src="logo.png" alt="i-Fa Design Logo" class="w-12 h-12 object-contain">
         <div>
           <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span> <span class="ifa-blue">Design</span></p>
           <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
         </div>
-      </div>
       <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
          class="px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base">
         WhatsApp Order
@@ -46,7 +42,7 @@
       <div class="grid lg:grid-cols-2 gap-8 items-start">
         <div class="pt-4">
           <h1 class="baloo text-4xl md:text-6xl font-bold mb-4 leading-tight">
-            ಕರ್ನಾಟಕದ <span class="ifa-red-text">#1</span> <br>Design & Printing
+            ಫೋಟೋ ಕಳುಹಿಸಿದರೆ <span class="ifa-red-text">ಹತ್ತೇ ನಿಮಿಷದಲ್ಲಿ</span> <br>STICKER ರೆಡಿ
           </h1>
           <p class="text-xl mb-6 text-gray-200">Wedding Card, FLEX, Business Card - ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. Instant Price Check ಮಾಡಿ!</p>
           <div class="flex flex-wrap gap-4">
@@ -65,21 +61,26 @@
               </select>
             </div>
 
-            <div id="sizeInputs" class="hidden grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold mb-2 text-sm">Width (Feet):</label>
-                <input type="number" id="width" value="6" min="0.5" step="0.5" class="w-full p-3 border rounded-lg" oninput="calculatePrice()">
+            <!-- ✅ Quantity Input - Normal Items ಗೆ -->
+            <div class="input-group" id="qtyGroup">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label for="qtyInput" class="font-bold text-sm">Quantity:</label>
+                <span id="unitRate" style="font-size: 14px; color: #666; font-weight: 600;">Rate: ₹0</span>
               </div>
-              <div>
-                <label class="block font-bold mb-2 text-sm">Height (Feet):</label>
-                <input type="number" id="height" value="3" min="0.5" step="0.5" class="w-full p-3 border rounded-lg" oninput="calculatePrice()">
-              </div>
+              <input type="number" id="qtyInput" placeholder="Enter Quantity" class="w-full p-3 border rounded-lg" oninput="updateCalculator()">
+              <p id="minQtyText" class="text-xs text-green-600 mt-1 font-semibold"></p>
             </div>
 
-            <div id="qtyInput">
-              <label class="block font-bold mb-2 text-sm">Quantity:</label>
-              <input type="number" id="quantity" value="500" min="1" class="w-full p-3 border rounded-lg" oninput="calculatePrice()">
-              <p class="text-xs text-green-500 mt-1" id="qtyNote">Minimum Quantity</p>
+            <!-- ✅ Width x Height - Sqft Items ಗೆ -->
+            <div class="input-group" id="sqftGroup" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="font-bold text-sm">Size in Feet:</label>
+                <span id="unitRateSqft" style="font-size: 14px; color: #666; font-weight: 600;">Rate: ₹0/sqft</span>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <input type="number" id="widthInput" placeholder="Width" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
+                <input type="number" id="heightInput" placeholder="Height" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
+              </div>
             </div>
 
             <div id="canvasBox" class="hidden bg-gradient-to-br from-blue-50 to-red-50 p-4 rounded-lg">
@@ -87,7 +88,7 @@
               <div class="flex items-center justify-center">
                 <canvas id="canvasPreview" width="200" height="100" class="max-w-full rounded"></canvas>
               </div>
-              <p class="text-xs text-center text-gray-600 mt-2 font-semibold" id="sqftDisplay">Total: 18 Sqft</p>
+              <p class="text-xs text-center text-gray-600 mt-2 font-semibold" id="sqftDisplay">Total: 0 Sqft</p>
             </div>
           </div>
 
@@ -180,16 +181,12 @@
   <footer class="bg-gray-900 text-white py-8">
     <div class="max-w-7xl mx-auto px-4 text-center">
       <div class="flex items-center justify-center gap-2 mb-4">
-        <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
-          <text x="5" y="70" font-family="Arial Black" font-size="60" font-weight="900" fill="#1B3A6B">iF</text>
-          <text x="5" y="70" font-family="Arial Black" font-size="60" font-weight="900" fill="#E30613" transform="translate(30,0)">a</text>
-          <circle cx="62" cy="58" r="4" fill="#E30613"/>
-        </svg>
+        <!-- ✅ FOOTER LOGO ALSO -->
+        <img src="logo.png" alt="i-Fa Design Logo" class="w-10 h-10 object-contain">
         <div class="text-left">
           <p class="text-lg font-bold"><span class="ifa-red-text">i-Fa</span> Design</p>
           <p class="text-xs text-gray-400 -mt-1">We Design Your Imagination</p>
         </div>
-      </div>
       <p class="text-sm text-gray-400">© 2026 i-Fa Design. All rights reserved.</p>
     </div>
   </footer>
@@ -198,7 +195,6 @@
 let rates = {};
 let currentRatesString = '';
 
-// Sheet ID
 const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
 
@@ -215,20 +211,17 @@ async function loadFromSheet() {
 
     let newRates = {};
     lines.forEach((line, i) => {
-      if (i === 0) return; // Header Skip
+      if (i === 0) return;
 
-      // ✅ CSV Proper Parse - Comma Safe
       const row = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, '').trim()) || [];
 
-      // ✅ Column Fix: A=0, B=1, C=2, D=3
-      if (!row[0] ||!row[1]) return; // Name & Rate Must
+      if (!row[0] ||!row[1]) return;
 
-      const name = row[0]; // Column A = Service Name ✅
-      const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0; // Column B = Rate ✅
-      const unit = (row[2] || 'qty').toLowerCase().trim(); // Column C = Unit ✅
-      const min = parseFloat(row[3]) || 1; // Column D = Min Qty ✅
+      const name = row[0];
+      const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0;
+      const unit = (row[2] || 'qty').toLowerCase().trim();
+      const min = parseFloat(row[3]) || 1;
 
-      // Stable Key: Service Name Based
       const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
       newRates[key] = {
@@ -236,8 +229,7 @@ async function loadFromSheet() {
         price: price,
         unit: unit,
         min: min,
-        hasSize: unit === 'sqft',
-        baseQty: min > 1? min : null
+        hasSize: unit === 'sqft'
       };
     });
 
@@ -260,10 +252,7 @@ function buildDropdown() {
     const r = rates[key];
     const opt = document.createElement('option');
     opt.value = key;
-
-    // ✅ ಬರೀ Service Name ಮಾತ್ರ ತೋರಿಸು
-    opt.text = r.name; // ಮೊದಲು: `${r.name} - ₹${r.price} for ${r.min} Qty` ಇತ್ತು
-
+    opt.text = r.name;
     select.appendChild(opt);
   });
 
@@ -281,7 +270,7 @@ function buildCards() {
   Object.values(rates).forEach(r => {
     let priceText = '';
     if (r.unit === 'qty' && r.min > 1) {
-      priceText = `₹${r.price} for ${r.min} Qty`; // ✅ "₹2000 for 500 Qty"
+      priceText = `₹${r.price} for ${r.min} Qty`;
     } else {
       priceText = `₹${r.price}/${r.unit}`;
     }
@@ -298,61 +287,62 @@ function buildCards() {
 }
 
 function updateCalculator() {
-  const key = document.getElementById('serviceType').value;
-  const rate = rates[key];
-  if (!rate) return;
+  const serviceKey = document.getElementById('serviceType').value;
+  const service = rates[serviceKey];
 
-  const sizeBox = document.getElementById('sizeInputs');
-  const qtyBox = document.getElementById('qtyInput');
+  const qtyGroup = document.getElementById('qtyGroup');
+  const sqftGroup = document.getElementById('sqftGroup');
   const canvasBox = document.getElementById('canvasBox');
+  const minQtyText = document.getElementById('minQtyText');
 
-  if (rate.hasSize) {
-    sizeBox.classList.remove('hidden');
-    canvasBox.classList.remove('hidden');
-    qtyBox.classList.add('hidden');
-  } else {
-    sizeBox.classList.add('hidden');
-    canvasBox.classList.add('hidden');
-    qtyBox.classList.remove('hidden');
-    document.getElementById('quantity').value = rate.min || 1;
-    document.getElementById('qtyNote').innerText = rate.min > 1? `Minimum: ${rate.min} Qty` : 'Enter Quantity';
+  let total = 0;
+  let msg = '';
+
+  if (!service) {
+    document.getElementById('priceOutput').innerText = `₹0`;
+    minQtyText.innerText = '';
+    return;
   }
-  calculatePrice();
-}
 
-function calculatePrice() {
-  const key = document.getElementById('serviceType').value;
-  const rate = rates[key];
-  if (!rate) return;
+  if (service.hasSize) {
+    qtyGroup.style.display = 'none';
+    sqftGroup.style.display = 'block';
+    canvasBox.classList.remove('hidden');
+    minQtyText.innerText = '';
 
-  let price = 0, msg = '';
+    const width = parseFloat(document.getElementById('widthInput').value) || 0;
+    const height = parseFloat(document.getElementById('heightInput').value) || 0;
+    const sqft = width * height;
 
-  if (rate.hasSize) {
-    // Sqft Calculation Same
-    const w = parseFloat(document.getElementById('width').value) || 1;
-    const h = parseFloat(document.getElementById('height').value) || 1;
-    const sqft = w * h;
-    price = Math.ceil(sqft * rate.price);
+    total = Math.ceil(service.price * sqft);
+
+    document.getElementById('unitRateSqft').innerText = `Rate: ₹${service.price}/sqft`;
     document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
-    msg = `Hi i-Fa, I need ${rate.name} - ${w}ft × ${h}ft (${sqft.toFixed(1)} sqft). Price: ₹${price}`;
-    drawCanvas(w, h);
+
+    msg = `Hi i-Fa, I need ${service.name} - ${width}ft × ${height}ft (${sqft.toFixed(1)} sqft). Price: ₹${total}`;
+    drawCanvas(width, height);
 
   } else {
-    const qty = parseFloat(document.getElementById('quantity').value) || rate.min;
+    qtyGroup.style.display = 'block';
+    sqftGroup.style.display = 'none';
+    canvasBox.classList.add('hidden');
 
-    // ✅ New Logic: Rate is for "Min Qty" Bundle
-    if (rate.min > 1) {
-      // 500 Card ಗೆ 2000 ಅಂದ್ರೆ, 1000 Card ಗೆ 4000
-      price = Math.ceil((qty / rate.min) * rate.price);
-      msg = `Hi i-Fa, I need ${qty} ${rate.name}. Rate: ₹${rate.price} for ${rate.min} Qty. Total: ₹${price}`;
+    const qty = parseFloat(document.getElementById('qtyInput').value) || 0;
+
+    minQtyText.innerText = `Minimum: ${service.min} ${service.unit === 'qty'? 'Qty' : service.unit}`;
+
+    if (service.min > 1) {
+      total = Math.ceil((qty / service.min) * service.price);
+      document.getElementById('unitRate').innerText = `Rate: ₹${service.price}/${service.min} Qty`;
+      msg = `Hi i-Fa, I need ${qty} ${service.name}. Rate: ₹${service.price} for ${service.min} Qty. Total: ₹${total}`;
     } else {
-      // Min Qty = 1 ಇದ್ರೆ Normal Calculation
-      price = Math.ceil(qty * rate.price);
-      msg = `Hi i-Fa, I need ${qty} ${rate.name}. Price: ₹${price}`;
+      total = Math.ceil(qty * service.price);
+      document.getElementById('unitRate').innerText = `Rate: ₹${service.price}/Qty`;
+      msg = `Hi i-Fa, I need ${qty} ${service.name}. Price: ₹${total}`;
     }
   }
 
-  document.getElementById('priceOutput').innerText = '₹' + price;
+  document.getElementById('priceOutput').innerText = '₹' + total;
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
 
@@ -366,18 +356,24 @@ function drawCanvas(w, h) {
   const x = (200 - drawW) / 2, y = (100 - drawH) / 2;
 
   ctx.clearRect(0, 0, 200, 100);
-  ctx.fillStyle = '#E30613'; // ಕೆಂಪು Fill ಮಾತ್ರ
+  ctx.fillStyle = '#E30613';
   ctx.fillRect(x, y, drawW, drawH);
-  
+
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 12px Poppins';
   ctx.textAlign = 'center';
   ctx.fillText(`${w}' × ${h}'`, 100, 55);
 }
 
-// Start
+document.getElementById('serviceType').addEventListener('change', () => {
+  document.getElementById('qtyInput').value = '';
+  document.getElementById('widthInput').value = '';
+  document.getElementById('heightInput').value = '';
+  updateCalculator();
+});
+
 loadFromSheet();
-setInterval(loadFromSheet, 60000); // 60 sec refresh
+setInterval(loadFromSheet, 60000);
 </script>
 
 </body>
