@@ -261,12 +261,9 @@ function buildDropdown() {
     const opt = document.createElement('option');
     opt.value = key;
 
-    // ✅ Display Text Change: "For 500 Qty" ಅಂತ ತೋರಿಸು
-    if (r.unit === 'qty' && r.min > 1) {
-      opt.text = `${r.name} - ₹${r.price} for ${r.min} Qty`;
-    } else {
-      opt.text = `${r.name} - ₹${r.price}/${r.unit}`;
-    }
+    // ✅ ಬರೀ Service Name ಮಾತ್ರ ತೋರಿಸು
+    opt.text = r.name; // ಮೊದಲು: `${r.name} - ₹${r.price} for ${r.min} Qty` ಇತ್ತು
+
     select.appendChild(opt);
   });
 
