@@ -253,7 +253,6 @@ async function loadFromSheet() {
 function buildDropdown() {
   const select = document.getElementById('serviceType');
   const current = select.value;
-  const userIsTyping = document.activeElement.tagName === 'INPUT';
 
   select.innerHTML = '';
 
@@ -261,11 +260,16 @@ function buildDropdown() {
     const r = rates[key];
     const opt = document.createElement('option');
     opt.value = key;
-    opt.text = `${r.name} - ₹${r.price}/${r.unit}`;
+
+    // ✅ Display Text Change: "For 500 Qty" ಅಂತ ತೋರಿಸು
+    if (r.unit === 'qty' && r.min > 1) {
+      opt.text = `${r.name} - ₹${r.price} for ${r.min} Qty`;
+    } else {
+      opt.text = `${r.name} - ₹${r.price}/${r.unit}`;
+    }
     select.appendChild(opt);
   });
 
-  // ✅ Old Selection Keep ಮಾಡು
   if (current && rates[current]) {
     select.value = current;
   }
@@ -278,11 +282,18 @@ function buildCards() {
   const grid = document.getElementById('servicesGrid');
   grid.innerHTML = '';
   Object.values(rates).forEach(r => {
+    let priceText = '';
+    if (r.unit === 'qty' && r.min > 1) {
+      priceText = `₹${r.price} for ${r.min} Qty`; // ✅ "₹2000 for 500 Qty"
+    } else {
+      priceText = `₹${r.price}/${r.unit}`;
+    }
+
     grid.innerHTML += `
       <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition border-t-4 border-red-600">
         <div class="text-4xl mb-3">🎨</div>
         <h3 class="font-bold text-xl mb-2 ifa-blue">${r.name}</h3>
-        <p class="text-sm text-gray-600 mb-2">₹${r.price}/${r.unit} ${r.min > 1? `| Min ${r.min} Qty` : ''}</p>
+        <p class="text-sm text-gray-600 mb-2">${priceText}</p>
         <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(r.name)}" target="_blank"
            class="text-sm font-bold ifa-red-text hover:underline">Order on WhatsApp →</a>
       </div>`;
@@ -318,7 +329,9 @@ function calculatePrice() {
   if (!rate) return;
 
   let price = 0, msg = '';
+
   if (rate.hasSize) {
+    // Sqft Calculation Same
     const w = parseFloat(document.getElementById('width').value) || 1;
     const h = parseFloat(document.getElementById('height').value) || 1;
     const sqft = w * h;
@@ -326,11 +339,22 @@ function calculatePrice() {
     document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
     msg = `Hi i-Fa, I need ${rate.name} - ${w}ft × ${h}ft (${sqft.toFixed(1)} sqft). Price: ₹${price}`;
     drawCanvas(w, h);
+
   } else {
-    const qty = parseFloat(document.getElementById('quantity').value) || rate.min || 1;
-    price = Math.ceil(qty * rate.price);
-    msg = `Hi i-Fa, I need ${qty} ${rate.name}. Price: ₹${price}`;
+    const qty = parseFloat(document.getElementById('quantity').value) || rate.min;
+
+    // ✅ New Logic: Rate is for "Min Qty" Bundle
+    if (rate.min > 1) {
+      // 500 Card ಗೆ 2000 ಅಂದ್ರೆ, 1000 Card ಗೆ 4000
+      price = Math.ceil((qty / rate.min) * rate.price);
+      msg = `Hi i-Fa, I need ${qty} ${rate.name}. Rate: ₹${rate.price} for ${rate.min} Qty. Total: ₹${price}`;
+    } else {
+      // Min Qty = 1 ಇದ್ರೆ Normal Calculation
+      price = Math.ceil(qty * rate.price);
+      msg = `Hi i-Fa, I need ${qty} ${rate.name}. Price: ₹${price}`;
+    }
   }
+
   document.getElementById('priceOutput').innerText = '₹' + price;
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
