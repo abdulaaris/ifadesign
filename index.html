@@ -217,17 +217,12 @@ function loadDefaultData() {
   const select = document.getElementById('serviceType');
   const servicesGrid = document.getElementById('servicesGrid');
 
-  // ✅ Current Selection Save ಮಾಡ್ಕೋ
+  // ✅ Current Selection + User Focus Save ಮಾಡು
   const currentService = select.value;
+  const activeElement = document.activeElement;
 
   select.innerHTML = '';
   servicesGrid.innerHTML = '';
-
-  if (Object.keys(rates).length === 0) {
-    rates = {
-      default: { price: 0, unit: 'qty', min: 1, hasSize: false, name: 'Loading...' }
-    };
-  }
 
   Object.keys(rates).forEach(key => {
     const rate = rates[key];
@@ -248,39 +243,44 @@ function loadDefaultData() {
     servicesGrid.appendChild(card);
   });
 
-  // ✅ Old Selection ಇದ್ರೆ ಮತ್ತೆ Set ಮಾಡು, ಇಲ್ದಿದ್ರೆ First Item
+  // ✅ Old Service ಇನ್ನೂ ಇದ್ರೆ ಅದನ್ನೇ Set ಮಾಡು
   if (currentService && rates[currentService]) {
     select.value = currentService;
+  } else {
+    // First Time Load ಆಗ್ತಿದ್ರೆ ಮಾತ್ರ updateCalculator Call ಮಾಡು
+    updateCalculator();
   }
 
-  updateCalculator();
+  // ✅ User Input Field ನಲ್ಲಿ Type ಮಾಡ್ತಿದ್ರೆ Focus ಕಳ್ಕೊಳ್ಳೋದು ತಪ್ಪಿಸು
+  if (activeElement && activeElement!== document.body) {
+    activeElement.focus();
+  }
 }
 
-// ✅ ಇದನ್ನ Paste ಮಾಡು - Start
 async function loadFromSheet() {
   try {
     const response = await fetch(SHEET_URL, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Sheet fetch failed');
+
     let csvText = await response.text();
-
-    // Google gviz extra lines clean ಮಾಡು
-    csvText = csvText.split('\n').filter(line => line.trim()!== '').join('\n');
-
-    const rows = csvText.split('\n').map(row => {
-      // Double Quotes Remove ಮಾಡಿ Split ಮಾಡು
-      return row.split(',').map(cell => cell.replace(/^"|"$/g, '').trim());
-    });
+    const lines = csvText.split('\n').filter(line => line.trim()!== '');
+    if (lines.length < 2) return;
 
     let updatedRates = {};
-    rows.forEach((row, index) => {
-      // Header Row Skip ಮಾಡು + Empty Row Skip ಮಾಡು
-      if (index === 0 ||!row[0] ||!row[1]) return;
+    lines.forEach((line, index) => {
+      if (index === 0) return;
 
-      const service = row[0].trim();
-      const price = parseFloat(row[1]) || 0;
-      const unit = (row[2] || 'qty').trim();
-      const min = parseFloat(row[3]) || 1;
+      const cells = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+      const row = cells.map(cell => cell.replace(/^"|"$/g, '').trim());
 
-      // Key Generate - Special Char Remove ಮಾಡು
+      if (!row[1] ||!row[2]) return;
+
+      const service = row[1];
+      const price = parseFloat(row[2].replace(/₹/g, '')) || 0;
+      const unit = (row[3] || 'qty').toLowerCase().trim();
+      const min = parseFloat(row[4]) || 1;
+
+      // ✅ Stable Key: Service Name Use ಮಾಡು, Space/Special Remove ಮಾಡು
       const key = service.toLowerCase().replace(/[^a-z0-9]/g, '');
 
       updatedRates[key] = {
@@ -289,20 +289,20 @@ async function loadFromSheet() {
         min: min,
         hasSize: unit === 'sqft',
         baseQty: min > 1? min : null,
-        name: service // ✅ Original Name
+        name: service
       };
     });
 
-    if (Object.keys(updatedRates).length > 0) {
+    // ✅ Data Change ಆಗಿದ್ರೆ ಮಾತ್ರ Update ಮಾಡು
+    if (JSON.stringify(rates)!== JSON.stringify(updatedRates)) {
       rates = updatedRates;
       loadDefaultData();
-      console.log('Sheet Data Loaded:', rates);
     }
+
   } catch (error) {
-    console.log('Using default prices. Error:', error);
+    console.error('Sheet Load Error:', error);
   }
 }
-// ✅ ಇಲ್ಲಿ ವರೆಗೆ Paste ಮಾಡು - End
 
 function updateCalculator() {
   const service = document.getElementById('serviceType').value;
