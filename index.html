@@ -18,7 +18,7 @@
   </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
-  
+
   <!-- Navbar -->
   <nav class="shadow-md sticky top-0 bg-white z-50">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -33,7 +33,7 @@
           <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
         </div>
       </div>
-      <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank" 
+      <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
          class="px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base">
         WhatsApp Order
       </a>
@@ -57,7 +57,7 @@
 
         <div class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl">
           <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">Smart <span class="ifa-red-text">Price Calculator</span></h3>
-          
+
           <div class="space-y-4">
             <div>
               <label class="block font-bold mb-2 text-sm">Service ಆಯ್ಕೆ ಮಾಡಿ:</label>
@@ -90,7 +90,7 @@
               <p class="text-xs text-center text-gray-600 mt-2 font-semibold" id="sqftDisplay">Total: 18 Sqft</p>
             </div>
           </div>
-          
+
           <div class="mt-6 text-center bg-gradient-to-r from-gray-50 to-blue-50 p-4 rounded-lg">
             <p class="text-gray-600 text-sm">Estimated Price:</p>
             <p class="text-4xl font-bold ifa-red-text" id="priceOutput">₹2000</p>
@@ -165,13 +165,13 @@
           <p class="flex items-center gap-3"><span class="text-2xl">📧</span> <span>ifadesign@gmail.com</span></p>
           <p class="flex items-center gap-3"><span class="text-2xl">⏰</span> <span>Mon-Sat: 9 AM - 8 PM</span></p>
         </div>
-        <a href="https://wa.me/919148504661" target="_blank" 
+        <a href="https://wa.me/919148504661" target="_blank"
            class="mt-6 inline-block px-8 py-4 ifa-red ifa-red-hover text-white font-bold rounded-lg text-lg">
           Chat on WhatsApp Now
         </a>
       </div>
       <div>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.5!3d12.9" 
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.5!3d12.9"
                 width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-lg"></iframe>
       </div>
     </div>
@@ -190,7 +190,6 @@
           <p class="text-lg font-bold"><span class="ifa-red-text">i-Fa</span> Design</p>
           <p class="text-xs text-gray-400 -mt-1">We Design Your Imagination</p>
         </div>
-      </div>
       <p class="text-sm text-gray-400">© 2026 i-Fa Design. All rights reserved.</p>
     </div>
   </footer>
@@ -210,8 +209,8 @@ let rates = {
   framea5: { price: 299, unit: 'qty', min: 1, hasSize: false, name: 'Frame Work A5' }
 };
 
-const SHEET_ID = '1f5_PYJIKo_T9KKgUR7tbeJR-KrT2SzcDypVeBIKUFC4';
-// ✅ Cache Buster - ಪ್ರತಿ ಸಲ Fresh Data Fetch ಮಾಡುತ್ತೆ
+// ✅ NEW SHEET ID - ನಿನ್ನ Updated Sheet
+const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0&t=${Date.now()}`;
 
 function loadDefaultData() {
@@ -219,45 +218,44 @@ function loadDefaultData() {
   const servicesGrid = document.getElementById('servicesGrid');
   select.innerHTML = '';
   servicesGrid.innerHTML = '';
-  
+
   Object.keys(rates).forEach(key => {
     const rate = rates[key];
     const option = document.createElement('option');
     option.value = key;
     option.text = `${rate.name} - ₹${rate.price}/${rate.unit}`;
     select.appendChild(option);
-    
+
     const card = document.createElement('div');
     card.className = 'bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition border-t-4 border-red-600';
     card.innerHTML = `
       <div class="text-4xl mb-3">🎨</div>
       <h3 class="font-bold text-xl mb-2 ifa-blue">${rate.name}</h3>
       <p class="text-sm text-gray-600 mb-2">₹${rate.price}/${rate.unit} ${rate.min > 1? `| Min ${rate.min} Qty` : ''}</p>
-      <a href="https://wa.me/919148504661?text=Hi,%20I%20need%20${encodeURIComponent(rate.name)}" target="_blank" 
+      <a href="https://wa.me/919148504661?text=Hi,%20I%20need%20${encodeURIComponent(rate.name)}" target="_blank"
          class="text-sm font-bold ifa-red-text hover:underline">Order on WhatsApp →</a>
     `;
     servicesGrid.appendChild(card);
   });
-  
+
   updateCalculator();
 }
 
-// ✅ Sheet Sync - Silent, Cache Bypass
 async function loadFromSheet() {
   try {
     const response = await fetch(SHEET_URL, { cache: 'no-store' });
     const csvText = await response.text();
     const rows = csvText.split('\n').map(row => row.split(','));
-    
+
     let updatedRates = {};
     rows.forEach((row, index) => {
       if (index === 0 ||!row[0] ||!row[1]) return;
-      
+
       const service = row[0].trim();
       const price = parseFloat(row[1]) || 0;
       const unit = (row[2] || 'qty').trim();
       const min = parseFloat(row[3]) || 1;
-      
+
       const key = service.toLowerCase().replace(/\s+/g, '');
       updatedRates[key] = {
         price: price,
@@ -268,7 +266,7 @@ async function loadFromSheet() {
         name: service
       };
     });
-    
+
     if (Object.keys(updatedRates).length > 0) {
       rates = updatedRates;
       loadDefaultData();
@@ -282,11 +280,11 @@ function updateCalculator() {
   const service = document.getElementById('serviceType').value;
   const rate = rates[service];
   if (!rate) return;
-  
+
   const sizeInputs = document.getElementById('sizeInputs');
   const qtyInput = document.getElementById('qtyInput');
   const canvasBox = document.getElementById('canvasBox');
-  
+
   if (rate.hasSize) {
     sizeInputs.classList.remove('hidden');
     canvasBox.classList.remove('hidden');
@@ -306,28 +304,28 @@ function drawCanvas(width, height) {
   const ctx = canvas.getContext('2d');
   const maxWidth = 180;
   const maxHeight = 120;
-  
+
   const scale = Math.min(maxWidth / width, maxHeight / height, 15);
   const drawWidth = Math.max(width * scale, 20);
   const drawHeight = Math.max(height * scale, 20);
-  
+
   canvas.width = drawWidth + 20;
   canvas.height = drawHeight + 20;
-  
+
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  
+
   const gradient = ctx.createLinearGradient(10, 10, drawWidth + 10, drawHeight + 10);
   gradient.addColorStop(0, '#1B3A6B');
   gradient.addColorStop(1, '#2C4A7F');
   ctx.fillStyle = gradient;
   ctx.fillRect(10, 10, drawWidth, drawHeight);
-  
+
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `bold ${Math.min(drawWidth/8, 20)}px Arial`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('i-Fa Design', drawWidth/2 + 10, drawHeight/2 + 10);
-  
+
   ctx.fillStyle = '#E30613';
   ctx.font = 'bold 11px Arial';
   ctx.fillText(`${width}ft`, drawWidth/2 + 10, drawHeight + 18);
@@ -342,40 +340,39 @@ function calculatePrice() {
   const service = document.getElementById('serviceType').value;
   const rate = rates[service];
   if (!rate) return;
-  
+
   let price = 0;
   let msg = '';
-  
+
   if (rate.hasSize) {
     const width = parseFloat(document.getElementById('width').value) || 1;
     const height = parseFloat(document.getElementById('height').value) || 1;
     const sqft = width * height;
     price = Math.ceil(sqft * rate.price);
-    
+
     document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
     drawCanvas(width, height);
-    
+
     msg = `Hi i-Fa, I need ${rate.name} - ${width}ft × ${height}ft = ${sqft.toFixed(1)} Sqft. Price: ₹${price}`;
   } else {
     const qty = parseFloat(document.getElementById('quantity').value) || rate.min;
-    
+
     if (rate.baseQty) {
       const multiplier = Math.ceil(qty / rate.baseQty);
       price = multiplier * rate.price;
     } else {
       price = qty * rate.price;
     }
-    
+
     msg = `Hi i-Fa, I need ${qty} ${rate.name}. Price: ₹${price}`;
   }
-  
+
   document.getElementById('priceOutput').innerText = '₹' + price;
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
 
 loadDefaultData();
 loadFromSheet();
-// ✅ ಪ್ರತಿ 30 Second ಗೆ Auto Refresh - Sheet Update ಆದ್ರೆ ತಕ್ಷಣ ಕಾಣುತ್ತೆ
 setInterval(loadFromSheet, 30000);
 </script>
 
