@@ -20,21 +20,24 @@
 <body class="bg-gray-50 text-gray-900">
 
   <!-- Navbar -->
-  <nav class="shadow-md sticky top-0 bg-white z-50">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <!-- ✅ ORIGINAL LOGO HERE -->
-        <img src="logo.png" alt="i-Fa Design Logo" class="w-12 h-12 object-contain">
-        <div>
-          <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span> <span class="ifa-blue">Design</span></p>
-          <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
-        </div>
-      <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
-         class="px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base">
-        WhatsApp Order
-      </a>
+<nav class="shadow-md sticky top-0 bg-white z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Left Side: Logo + Text -->
+    <div class="flex items-center gap-2">
+      <img src="logo.png" alt="i-Fa Design Logo" class="w-12 h-12 object-contain">
+      <div>
+        <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span> <span class="ifa-blue">Design</span></p>
+        <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
+      </div>
     </div>
-  </nav>
+    
+    <!-- Right Side: WhatsApp Button -->
+    <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
+       class="px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base">
+      WhatsApp Order
+    </a>
+  </div>
+</nav>
 
   <!-- Hero + Calculator -->
   <section class="ifa-blue-bg text-white">
@@ -211,16 +214,17 @@ async function loadFromSheet() {
 
     let newRates = {};
     lines.forEach((line, i) => {
-      if (i === 0) return;
+      if (i === 0) return; // Header Skip
 
       const row = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, '').trim()) || [];
 
-      if (!row[0] ||!row[1]) return;
+      if (!row[0] ||!row[1]) return; // Name & Rate Must
 
-      const name = row[0];
-      const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0;
-      const unit = (row[2] || 'qty').toLowerCase().trim();
-      const min = parseFloat(row[3]) || 1;
+      const name = row[0]; // Column A
+      const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0; // Column B
+      const unit = (row[2] || 'qty').toLowerCase().trim(); // Column C
+      const min = parseFloat(row[3]) || 1; // Column D
+      const imageUrl = row[4] || ''; // ✅ Column E = Image URL
 
       const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -229,7 +233,8 @@ async function loadFromSheet() {
         price: price,
         unit: unit,
         min: min,
-        hasSize: unit === 'sqft'
+        hasSize: unit === 'sqft',
+        imageUrl: imageUrl // ✅ Add ಮಾಡು
       };
     });
 
@@ -275,9 +280,14 @@ function buildCards() {
       priceText = `₹${r.price}/${r.unit}`;
     }
 
+    // ✅ Image URL ಇದ್ರೆ Image ತೋರಿಸು, ಇಲ್ದಿದ್ರೆ Emoji
+    const imageHtml = r.imageUrl
+     ? `<img src="${r.imageUrl}" alt="${r.name}" class="w-full h-40 object-cover rounded-lg mb-3">`
+      : `<div class="text-4xl mb-3">🎨</div>`;
+
     grid.innerHTML += `
       <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition border-t-4 border-red-600">
-        <div class="text-4xl mb-3">🎨</div>
+        ${imageHtml}
         <h3 class="font-bold text-xl mb-2 ifa-blue">${r.name}</h3>
         <p class="text-sm text-gray-600 mb-2">${priceText}</p>
         <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(r.name)}" target="_blank"
