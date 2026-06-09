@@ -215,24 +215,6 @@
   pointer-events: none;
 }
 
-/* ✅ Floating Button - Ultra Smooth */
-#floatingCalcBtn {
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-#floatingCalcBtn.show {
-  opacity: 1 !important;
-  transform: scale(1) !important;
-  pointer-events: auto !important;
-}
-
-#floatingCalcBtn:active {
-  transform: scale(0.9) !important;
-}
-
 /* ✅ Remove Blur - Lag Fix */
 #calculatorBox.calculator-hidden * {
   opacity: 0;
@@ -245,9 +227,122 @@
   50% { transform: scale(1.05); }
 }
 
-#floatingCalcBtn.show {
-  animation: pulse 2s ease-in-out infinite;
+/* ✅ Service Modal Animations */
+#serviceModal.show {
+  opacity: 1!important;
+  pointer-events: auto!important;
 }
+
+#services {
+  scroll-margin-top: 6rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#serviceModal.show #modalContent {
+  transform: translateY(0)!important;
+}
+
+@media (min-width: 768px) {
+  #serviceModal #modalContent {
+    opacity: 0;
+    visibility: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%) scale(0.95);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #serviceModal.show #modalContent {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  #serviceModal #modalBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+  }
+}
+
+/* ✅ Modal Content Scroll Smooth */
+#modalBody {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ✅ Service Card Hover Effect */
+.service-card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.service-card:active {
+  transform: scale(0.98);
+}
+
+    /* User requests: calculator color and placeholder styling */
+    #calculatorBox {
+      background-color: #FFE0C5 !important;
+      color: #111827;
+    }
+
+    #qtyGroup, #sqftGroup {
+      /* keep groups subtle; user previously wanted light yellow, keep slight padding */
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    /* Placeholder color for quantity and size inputs */
+    #qtyInput::placeholder,
+    #widthInput::placeholder,
+    #heightInput::placeholder {
+      color: #8CC7C4;
+      opacity: 1; /* ensure visible */
+    }
+
+    @media (max-width: 1023px) {
+      #calculatorBox {
+        display: block !important;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+      }
+      #calculatorBox.mobile-open {
+        max-height: 2500px;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      #toggleCalcBtn {
+        background-color: #FFEB3B !important;
+        border-color: #FCD34D !important;
+        color: #1F2937 !important;
+      }
+      #toggleCalcBtn:hover {
+        background-color: #FCD34D !important;
+        color: #111827 !important;
+      }
+
+      #calculatorSection {
+        padding-bottom: 1.25rem;
+      }
+      #calculatorSection .grid {
+        gap: 1rem !important;
+      }
+      #calculatorSection .flex.flex-wrap {
+        gap: 0.75rem;
+      }
+    }
 
   </style>
 </head>
@@ -265,23 +360,23 @@
     </div>
     
     <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
-       class="px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105">
-      WhatsApp Order
+       class="flex items-center justify-center gap-2 px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105">
+      <span class="inline-flex w-4 h-4 shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+          <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+        </svg>
+      </span>
+      <span>WhatsApp</span>
     </a>
   </div>
 </nav>
 
-<!-- ✅ NEW: Floating Calculator Button - Fixed Right Side -->
-<button id="floatingCalcBtn" onclick="scrollToCalculator()" 
-        class="fixed top-20 right-4 z-40 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-full shadow-2xl transition-all duration-300 opacity-0 scale-0 pointer-events-none">
-  <span class="text-xl">📱</span>
-</button>
-
   <!-- Hero + Calculator -->
 <!-- Hero + Calculator -->
 <section id="calculatorSection" class="ifa-blue-bg text-white">
-  <div class="max-w-7xl mx-auto px-4 py-12 md:py-20">
-    <div class="grid lg:grid-cols-2 gap-8 items-start">
+  <div class="max-w-7xl mx-auto px-4 py-6 md:py-20">
+    <div class="grid lg:grid-cols-2 gap-6 md:gap-8 items-start">
       <div class="pt-4">
         <h1 class="baloo text-4xl md:text-6xl font-bold mb-4 leading-tight">
           ಫೋಟೋ ಕಳುಹಿಸಿದರೆ <span class="ifa-red-text">ಹತ್ತೇ ನಿಮಿಷದಲ್ಲಿ</span> <br>STICKER ರೆಡಿ
@@ -292,15 +387,15 @@
           <!-- ✅ NEW: iOS Style Toggle Button -->
 <button onclick="toggleCalculator()" id="toggleCalcBtn" 
         class="lg:hidden px-6 py-3 border-2 border-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition-all hover:scale-105 backdrop-blur-sm">
-  <span id="toggleIcon">👆</span>
-  <span id="toggleText">Hide Calculator</span>
+  <span id="toggleIcon">🔢</span>
+  <span id="toggleText">Price Calculator</span>
 </button>
         </div>
       </div>
 
       <!-- ✅ Calculator Div ಗೆ ID Add ಮಾಡು -->
       <div id="calculatorBox" class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl transition-all">
-        <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">i-Fa Smart <span class="ifa-red-text">Price Calculator</span></h3>
+        <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">i-Fa Smart <span class="ifa-red-text">Price Calculator .✦ ݁˖ </span></h3>
 
         <div class="space-y-4">
           <div>
@@ -310,6 +405,7 @@
               <div class="dropdown-options" id="dropdownOptions"></div>
             </div>
             <select id="serviceType" class="hidden"></select>
+            <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ</p>
           </div>
 
           <div class="input-group" id="qtyGroup">
@@ -327,13 +423,13 @@
               <span id="unitRateSqft" style="font-size: 14px; color: #666; font-weight: 600;">Rate: ₹0/sqft</span>
             </div>
             <div style="display: flex; gap: 10px;">
-              <input type="number" id="widthInput" placeholder="Width" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
-              <input type="number" id="heightInput" placeholder="Height" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
+              <input type="number" id="widthInput" placeholder="width/ಅಗಲ" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
+              <input type="number" id="heightInput" placeholder="height/ಎತ್ತರ" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
             </div>
           </div>
 
           <div id="canvasBox" class="hidden bg-gradient-to-br from-blue-50 to-red-50 p-4 rounded-lg">
-            <p class="text-xs font-bold text-gray-700 mb-2 text-center">📐 Live Size Preview:</p>
+            <p class="text-xs font-bold text-purple-700 mb-2 text-center">Live Size Preview ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ಇಲ್ಲಿ ನೋಡಿ 👇🏼 </p>
             <div class="flex items-center justify-center">
               <canvas id="canvasPreview" width="200" height="100" class="max-w-full rounded"></canvas>
             </div>
@@ -345,8 +441,14 @@
           <p class="text-gray-600 text-sm">Estimated Price:</p>
           <p class="text-4xl font-bold ifa-red-text" id="priceOutput">₹0</p>
           <a href="https://wa.me/919148504661" target="_blank" id="orderLink"
-             class="mt-3 inline-block w-full px-6 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all hover:scale-105">
-            Order on WhatsApp Now 🚀
+             class="mt-3 inline-flex w-full items-center justify-center gap-2 px-6 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all hover:scale-105">
+            <span class="inline-flex w-4 h-4 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+                <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+              </svg>
+            </span>
+            <span>Order on WhatsApp Now 🚀</span>
           </a>
         </div>
       </div>
@@ -355,14 +457,13 @@
 </section>
 
   <!-- Services -->
-<section id="services" class="max-w-7xl mx-auto px-4 py-16 fade-in-section">
+<section id="services" class="max-w-7xl mx-auto px-4 py-10 md:py-16 fade-in-section">
   <h2 class="baloo text-4xl font-bold text-center mb-2">ನಮ್ಮ <span class="ifa-red-text">Services</span></h2>
   <p class="text-center text-gray-600 mb-12">Design ನಿಂದ Printing ವರೆಗೆ A-Z Service</p>
 
-  <!-- ✅ Mobile 2 Column Force ಮಾಡಿದೆ -->
+  <!-- ✅ Mobile responsive services grid -->
   <div id="servicesGrid"
-       class="grid gap-3 md:gap-6"
-       style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+       class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
   </div>
 </section>
 
@@ -375,22 +476,22 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
       <div class="transition-all hover:scale-110">
         <div class="text-4xl md:text-5xl mb-3">⚡</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">24hr Delivery</h3>
+        <h3 class="font-bold text-base md:text-xl mb-2">Fast Delivery</h3>
         <p class="text-xs md:text-sm text-gray-300">Urgent Order? Same Day Ready</p>
       </div>
       <div class="transition-all hover:scale-110">
         <div class="text-4xl md:text-5xl mb-3">🎯</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">10+ Years Exp</h3>
-        <p class="text-xs md:text-sm text-gray-300">Photoshop CC + CorelDRAW Expert</p>
+        <h3 class="font-bold text-base md:text-xl mb-2">5+ Years Exp</h3>
+        <p class="text-xs md:text-sm text-gray-300">Expert in Design and Printing</p>
       </div>
       <div class="transition-all hover:scale-110">
         <div class="text-4xl md:text-5xl mb-3">💯</div>
         <h3 class="font-bold text-base md:text-xl mb-2">Premium Quality</h3>
-        <p class="text-xs md:text-sm text-gray-300">300GSM Card, Star Flex, HD Print</p>
+        <p class="text-xs md:text-sm text-gray-300">Wedding Card, Star Flex, HD Print</p>
       </div>
       <div class="transition-all hover:scale-110">
         <div class="text-4xl md:text-5xl mb-3">📍</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">Karnataka Local</h3>
+        <h3 class="font-bold text-base md:text-xl mb-2">Savanoor</h3>
         <p class="text-xs md:text-sm text-gray-300">Visit Our Shop. Direct Support</p>
       </div>
     </div>
@@ -423,7 +524,12 @@
       <div class="pt-4 grid grid-cols-2 gap-3">
         <a href="https://wa.me/919148504661" target="_blank"
            class="flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105">
-          <span>💬</span>
+          <span class="inline-flex w-4 h-4 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+              <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+            </svg>
+          </span>
           <span>WhatsApp</span>
         </a>
 
@@ -565,6 +671,7 @@ function buildDropdown() {
       }
 
       updateCalculator();
+      updateServiceHint(key);
     };
     dropdownOptions.appendChild(optionDiv);
   });
@@ -583,16 +690,36 @@ function buildDropdown() {
     } else {
       document.getElementById('qtyInput').value = firstService.min;
     }
+    updateServiceHint(firstKey);
   }
 
   buildCards();
   updateCalculator();
 }
 
+function updateServiceHint(serviceKey) {
+  const hint = document.getElementById('serviceHint');
+  if (!hint) return;
+
+  if (serviceKey === 'vinylsticker') {
+    hint.innerText = 'Enter Your Sticker size. ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.classList.remove('hidden');
+  } else if (serviceKey === 'boardstarflex') {
+    hint.innerText = 'Enter Your Board size. ನಿಮ್ಮ ಬೋರ್ಡ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.classList.remove('hidden');
+  } else if (serviceKey === 'flexprint') {
+    hint.innerText = 'Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.classList.remove('hidden');
+  } else {
+    hint.innerText = '';
+    hint.classList.add('hidden');
+  }
+}
+
 function buildCards() {
   const grid = document.getElementById('servicesGrid');
   grid.innerHTML = '';
-  Object.values(rates).forEach((r, index) => {
+  Object.entries(rates).forEach(([key, r], index) => {
     let priceText = '';
     if (r.unit === 'qty' && r.min > 1) {
       priceText = `₹${r.price}/${r.min} Qty`;
@@ -601,7 +728,7 @@ function buildCards() {
     }
 
     const imageHtml = r.imageUrl
-   ? `<div class="relative w-full h-28 md:h-40 bg-gray-200 rounded-lg mb-2 overflow-hidden">
+  ? `<div class="relative w-full h-28 md:h-40 bg-gray-200 rounded-lg mb-2 overflow-hidden">
         <img src="${getOptimizedImage(r.imageUrl)}"
              alt="${r.name}"
              class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
@@ -614,18 +741,153 @@ function buildCards() {
       : `<div class="text-2xl md:text-4xl mb-2">🎨</div>`;
 
     grid.innerHTML += `
-      <div class="service-card bg-white p-2 md:p-6 rounded-lg md:rounded-xl shadow-md hover:shadow-2xl transition border-t-4 border-red-600 min-w-0"
+      <div onclick="openServiceModal('${key}')" 
+           class="service-card bg-white p-2 md:p-6 rounded-lg md:rounded-xl shadow-md hover:shadow-2xl transition border-t-4 border-red-600 min-w-0"
            style="transition-delay: ${index * 0.05}s">
         ${imageHtml}
         <h3 class="font-bold text-xs md:text-xl mb-1 ifa-blue truncate">${r.name}</h3>
         <p class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2 truncate">${priceText}</p>
-        <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(r.name)}" target="_blank"
-           class="text-xs md:text-sm font-bold ifa-red-text hover:underline block">Order on WhatsApp →</a>
+        <div class="text-xs md:text-sm font-bold ifa-red-text hover:underline block">View Details →</div>
       </div>`;
   });
 
   setTimeout(observeElements, 100);
 }
+
+// ✅ Open Service Modal
+function openServiceModal(serviceKey) {
+  const service = rates[serviceKey];
+  if (!service) return;
+  
+  const modal = document.getElementById('serviceModal');
+  const modalBody = document.getElementById('modalBody');
+  
+  // Price Text Calculate
+  let priceText = '';
+  let minOrderText = '';
+  
+  if (service.unit === 'qty') {
+    priceText = `₹${service.price}`;
+    minOrderText = `Minimum ${service.min} ${service.min > 1? 'Pieces' : 'Piece'}`;
+  } else {
+    priceText = `₹${service.price}/sqft`;
+    minOrderText = `Minimum ${service.min} Sqft`;
+  }
+  
+  // Modal Content Build
+  modalBody.innerHTML = `
+    <!-- Hero Image -->
+    <div class="relative h-64 md:h-80 bg-gradient-to-br from-gray-100 to-gray-200">
+      ${service.imageUrl 
+       ? `<img src="${getOptimizedImage(service.imageUrl)}" alt="${service.name}" class="w-full h-full object-cover">`
+        : `<div class="w-full h-full flex items-center justify-center text-8xl">🎨</div>`
+      }
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+        <h2 class="baloo text-3xl md:text-4xl font-bold mb-2">${service.name}</h2>
+        <p class="text-lg opacity-90">${priceText}</p>
+      </div>
+    </div>
+    
+    <!-- Details -->
+    <div class="p-6 md:p-8 space-y-6">
+      <!-- Price Card -->
+      <div class="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-2xl border-2 border-red-100">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-sm text-gray-600 mb-1">Starting Price</p>
+            <p class="text-4xl font-bold ifa-red-text">${priceText}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-gray-600 mb-1">Min Order</p>
+            <p class="text-xl font-bold text-gray-900">${minOrderText}</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Features -->
+      <div>
+        <h3 class="font-bold text-xl mb-4 ifa-blue">✨ Features</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-green-500">✓</span>
+            <span>High Quality Print</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-green-500">✓</span>
+            <span>Fast Delivery</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-green-500">✓</span>
+            <span>Custom Design</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-green-500">✓</span>
+            <span>Best Price</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Description -->
+      <div>
+        <h3 class="font-bold text-xl mb-3 ifa-blue">📝 Description</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Get premium quality ${service.name} with custom design. We use high-quality materials and latest printing technology. 
+          Perfect for business, events, and personal use. Order now and get it delivered fast!
+        </p>
+      </div>
+      
+      <!-- WhatsApp Button -->
+      <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(service.name)}. Price: ${encodeURIComponent(priceText)}" 
+         target="_blank"
+         class="block w-full px-6 py-4 ifa-red ifa-red-hover text-white font-bold rounded-xl text-center text-lg transition-all hover:scale-105 shadow-lg inline-flex items-center justify-center gap-2">
+        <span class="inline-flex w-4 h-4 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+            <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+          </svg>
+        </span>
+        <span>Order on WhatsApp Now 🚀</span>
+      </a>
+      
+      <!-- Extra Info -->
+      <div class="bg-gray-50 p-4 rounded-xl">
+        <p class="text-sm text-gray-600 text-center flex items-center justify-center gap-2">
+          <span class="inline-flex w-4 h-4 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+              <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+            </svg>
+          </span>
+          <span>Get in Touch</span> 📞 +91 91485 04661
+        </p>
+      </div>
+    </div>
+  `;
+  
+  // Show Modal with Animation
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden'; // Prevent Background Scroll
+}
+
+// ✅ Close Service Modal
+function closeServiceModal() {
+  const modal = document.getElementById('serviceModal');
+  modal.classList.remove('show');
+  document.body.style.overflow = ''; // Enable Scroll
+  
+  // Clear Content After Animation
+  setTimeout(() => {
+    document.getElementById('modalBody').innerHTML = '';
+  }, 500);
+}
+
+// ✅ ESC Key Close
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeServiceModal();
+  }
+});
 
 // ✅ NEW: Image Optimizer Function
 function getOptimizedImage(url) {
@@ -743,7 +1005,7 @@ function drawCanvas(w, h) {
     const x = (200 - drawW) / 2, y = (100 - drawH) / 2;
 
     ctx.clearRect(0, 0, 200, 100);
-    ctx.fillStyle = '#E30613';
+    ctx.fillStyle = '#2B5748';
     ctx.fillRect(x, y, drawW, drawH);
 
     ctx.fillStyle = '#fff';
@@ -842,6 +1104,7 @@ function toggleCalculator() {
   const btn = document.getElementById('toggleText');
   const btnIcon = document.getElementById('toggleIcon');
   const button = document.getElementById('toggleCalcBtn');
+  const isMobile = window.matchMedia('(max-width: 1023px)').matches;
   
   // Use requestAnimationFrame for 60fps
   requestAnimationFrame(() => {
@@ -851,96 +1114,121 @@ function toggleCalculator() {
       button.style.transform = 'scale(1)';
     }, 100);
     
-    if (calc.classList.contains('calculator-hidden')) {
-      // SHOW
-      calc.style.display = 'block';
-      
-      // Force GPU Layer
-      calc.style.transform = 'translateZ(0)';
-      
-      requestAnimationFrame(() => {
-        calc.classList.remove('calculator-hidden');
-        btn.innerText = 'Hide Calculator';
-        if(btnIcon) btnIcon.innerText = '👆';
+    if (isMobile) {
+      const isOpen = calc.classList.contains('mobile-open');
+      if (!isOpen) {
+        // SHOW
+        calc.style.display = 'block';
+        requestAnimationFrame(() => {
+          calc.classList.add('mobile-open');
+          btn.innerText = 'Hide Calculator';
+          if (btnIcon) btnIcon.innerText = '⬆️';
+          setTimeout(() => {
+            calc.scrollIntoView({ 
+              behavior: 'smooth', 
+              block: 'center' 
+            });
+            isAnimating = false;
+          }, 300);
+        });
+      } else {
+        // HIDE
+        btn.innerText = 'Price Calculator';
+        if (btnIcon) btnIcon.innerText = '🔢';
+        calc.classList.remove('mobile-open');
+        setTimeout(() => {
+          isAnimating = false;
+        }, 450);
+      }
+    } else {
+      const isHidden = calc.classList.contains('calculator-hidden') || window.getComputedStyle(calc).display === 'none';
+      if (isHidden) {
+        // SHOW
+        calc.style.display = 'block';
+        
+        // Force GPU Layer
+        calc.style.transform = 'translateZ(0)';
+        
+        requestAnimationFrame(() => {
+          calc.classList.remove('calculator-hidden');
+          btn.innerText = 'Hide Calculator';
+          if(btnIcon) btnIcon.innerText = '👆';
+          
+          setTimeout(() => {
+            calc.scrollIntoView({ 
+              behavior: 'smooth', 
+              block: 'center' 
+            });
+            isAnimating = false;
+          }, 300);
+        });
+      } else {
+        // HIDE
+        btn.innerText = 'Price Calculator';
+        if(btnIcon) btnIcon.innerText = '🔢';
+        calc.classList.add('calculator-hidden');
         
         setTimeout(() => {
-          calc.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'center' 
-          });
+          calc.style.display = 'none';
           isAnimating = false;
-        }, 300);
-      });
-      
-    } else {
-      // HIDE
-      btn.innerText = 'Show Calculator';
-      if(btnIcon) btnIcon.innerText = '👇';
-      calc.classList.add('calculator-hidden');
-      
-      setTimeout(() => {
-        calc.style.display = 'none';
-        isAnimating = false;
-      }, 500); // Reduced from 600ms
+        }, 500); // Reduced from 600ms
+      }
     }
   });
 }
 
-// ✅ Optimized Floating Button - Throttled Scroll
-let ticking = false;
-let lastScrollY = 0;
+function blinkToggleButtonOnce() {
+  const button = document.getElementById('toggleCalcBtn');
+  if (!button) return;
+  if (window.innerWidth > 1023) return;
+  if (localStorage.getItem('ifaCalcBlinkDone')) return;
 
-function initFloatingCalculator() {
-  calculatorSection = document.getElementById('calculatorSection');
-  floatingBtn = document.getElementById('floatingCalcBtn');
-  
-  if (!calculatorSection || !floatingBtn) return;
-  
-  window.addEventListener('scroll', () => {
-    lastScrollY = window.scrollY;
-    
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        handleFloatingButton();
-        ticking = false;
-      });
-      ticking = true;
+  const originalBg = '#FFEB3B';
+  const blinkBg = '#FECACA';
+  let count = 0;
+  const maxCount = 6;
+
+  button.style.backgroundColor = originalBg;
+  button.style.borderColor = originalBg;
+  button.style.color = '#1B3A6B';
+
+  const interval = setInterval(() => {
+    button.style.backgroundColor = count % 2 === 0 ? blinkBg : originalBg;
+    button.style.borderColor = button.style.backgroundColor;
+    count += 1;
+    if (count >= maxCount) {
+      clearInterval(interval);
+      button.style.backgroundColor = originalBg;
+      button.style.borderColor = originalBg;
+      button.style.color = '#1B3A6B';
+      localStorage.setItem('ifaCalcBlinkDone', '1');
     }
-  }, { passive: true });
+  }, 500);
 }
 
-function handleFloatingButton() {
-  if (!calculatorSection || !floatingBtn) return;
-  
-  const calcRect = calculatorSection.getBoundingClientRect();
-  const shouldShow = calcRect.bottom < 80;
-  
-  if (shouldShow && !floatingBtn.classList.contains('show')) {
-    floatingBtn.classList.add('show');
-  } else if (!shouldShow && floatingBtn.classList.contains('show')) {
-    floatingBtn.classList.remove('show');
-  }
-}
-
-function scrollToCalculator() {
-  const calc = document.getElementById('calculatorSection');
-  const calcBox = document.getElementById('calculatorBox');
-  
-  if (!calc) return;
-  
-  if (calcBox && calcBox.classList.contains('calculator-hidden')) {
-    toggleCalculator();
-    setTimeout(() => {
-      calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 300);
-  } else {
-    calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-document.addEventListener('DOMContentLoaded', initFloatingCalculator);
+window.addEventListener('load', blinkToggleButtonOnce);
 
 </script>
+
+<!-- ✅ Service Detail Modal - iOS 26 Style -->
+<div id="serviceModal" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-500">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeServiceModal()"></div>
+
+  <!-- Modal Content -->
+  <div id="modalContent" class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[90vh] bg-white md:rounded-3xl overflow-hidden transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500">
+
+    <!-- Close Button -->
+    <button onclick="closeServiceModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-900/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:scale-110 transition-all">
+      ✕
+    </button>
+
+    <!-- Modal Body - Dynamic Content -->
+    <div id="modalBody" class="h-full overflow-y-auto">
+      <!-- Content Load ಆಗುತ್ತೆ ಇಲ್ಲಿ -->
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
