@@ -10,6 +10,7 @@
   <link rel="preload" as="image" href="https://iili.io/Cqzib3b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
+
   <style>
 #priceOutput {
   font-family: Arial, Helvetica, sans-serif;
@@ -20,6 +21,8 @@
 }
 
 
+
+
     body { font-family: 'Poppins', sans-serif; }
   .baloo { font-family: 'Baloo Tamma 2', cursive; }
   .ifa-red { background-color: #E30613; }
@@ -28,12 +31,14 @@
   .ifa-red-text { color: #f00505; }
   .ifa-blue-bg { background-color: #1B3A6B; }
 
+
     /* ✅ ULTRA SMOOTH Canvas */
     #canvasPreview {
       background: #ffffff;
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
 
     /* ✅ Custom Dropdown Smooth Slide */
  .custom-dropdown {
@@ -108,9 +113,11 @@
       padding-left: 20px;
     }
 
+
  .dropdown-option:last-child {
       border-bottom: none;
     }
+
 
     /* ✅ Calculator Smooth Resize */
     #canvasBox {
@@ -126,6 +133,7 @@
       transform: scaleY(0);
     }
 
+
     /* ✅ Service Cards Smooth Hover + Scroll Reveal */
  .service-card {
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -140,6 +148,7 @@
       transform: translateY(-10px) scale(1.03);
       box-shadow: 0 25px 50px rgba(0,0,0,0.2);
     }
+
 
     /* ✅ Scroll To Top Button */
     #scrollTopBtn {
@@ -173,6 +182,7 @@
       box-shadow: 0 8px 24px rgba(227, 6, 19, 0.5);
     }
 
+
     /* ✅ Input Fields Smooth Focus */
     input[type="number"] {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -183,6 +193,7 @@
       outline: none;
       transform: scale(1.01);
     }
+
 
     /* ✅ Section Fade In */
  .fade-in-section {
@@ -195,10 +206,12 @@
       transform: translateY(0);
     }
 
+
     /* ✅ Price Counter Animation */
     #priceOutput {
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
 
     /* ✅ iOS 26 Optimized Calculator Animation - No Lag */
 #calculatorBox {
@@ -210,6 +223,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+
 
 #calculatorBox.calculator-hidden {
   max-height: 0 !important;
@@ -223,11 +237,13 @@
   pointer-events: none;
 }
 
+
 /* ✅ Remove Blur - Lag Fix */
 #calculatorBox.calculator-hidden * {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
 
 /* ✅ Button Pulse Animation */
 @keyframes pulse {
@@ -235,23 +251,28 @@
   50% { transform: scale(1.05); }
 }
 
+
 /* ✅ Service Modal Animations */
 #serviceModal.show {
   opacity: 1!important;
   pointer-events: auto!important;
 }
 
+
 #services {
   scroll-margin-top: 6rem;
 }
+
 
 html {
   scroll-behavior: smooth;
 }
 
+
 #serviceModal.show #modalContent {
   transform: translateY(0)!important;
 }
+
 
 @media (min-width: 768px) {
   #serviceModal #modalContent {
@@ -265,11 +286,13 @@ html {
     flex-direction: column;
   }
 
+
   #serviceModal.show #modalContent {
     opacity: 1 !important;
     visibility: visible !important;
     transform: translate(-50%, -50%) scale(1) !important;
   }
+
 
   #serviceModal #modalBody {
     flex: 1 1 auto;
@@ -279,11 +302,13 @@ html {
   }
 }
 
+
 /* ✅ Modal Content Scroll Smooth */
 #modalBody {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
+
 
 /* ✅ Service Card Hover Effect */
 .service-card {
@@ -291,9 +316,11 @@ html {
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+
 .service-card:active {
   transform: scale(0.98);
 }
+
 
     /* User requests: calculator color and placeholder styling */
     #calculatorBox {
@@ -301,11 +328,13 @@ html {
       color: #111827;
     }
 
+
     #qtyGroup, #sqftGroup {
       /* keep groups subtle; user previously wanted light yellow, keep slight padding */
       padding: 10px;
       border-radius: 10px;
     }
+
 
     /* Placeholder color for quantity and size inputs */
     #qtyInput::placeholder,
@@ -314,6 +343,7 @@ html {
       color: #8CC7C4;
       opacity: 1; /* ensure visible */
     }
+
 
     @media (max-width: 1023px) {
       #calculatorBox {
@@ -341,6 +371,7 @@ html {
         color: #111827 !important;
       }
 
+
       #calculatorSection {
         padding-bottom: 1.25rem;
       }
@@ -352,36 +383,101 @@ html {
       }
     }
 
+
+
+
+    /* Mobile Menu Drawer */
+#mobileMenuDrawer.open {
+  width: 280px;
+}
+#mobileMenuList li {
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#mobileMenuList li:hover {
+  background: #344e77;
+  color: #d9ff00;
+  padding-left: 20px;
+}
+
+
+
+
+
+
+#mobileMenuDrawer.open { width: 280px; }
+#mobileMenuList li {
+  padding: 14px 16px; border-radius: 10px; cursor: pointer;
+  font-weight: 600; transition: all 0.2s;
+  display: flex; align-items: center; gap: 10px;
+}
+#mobileMenuList li:hover {
+  background: #344e77; color: #d9ff00; padding-left: 20px;
+}
+
+
+
+
+#mobileMenuList {
+  -webkit-overflow-scrolling: touch; /* iOS Smooth Scroll */
+  scrollbar-width: thin; /* Firefox */
+}
+#mobileMenuList::-webkit-scrollbar {
+  width: 6px;
+}
+#mobileMenuList::-webkit-scrollbar-thumb {
+  background: #E30613;
+  border-radius: 10px;
+}
+
+
+
+
   </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
 
-  <!-- Navbar - Clean -->
+
 <nav class="shadow-md sticky top-0 bg-white z-50">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2">
       <img src="logo.png" alt="i-Fa Design Logo" class="w-12 h-12 object-contain">
       <div>
-        <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span>  <span class="ifa-blue"> Design</span></p>
+        <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span> <span class="ifa-blue"> Design</span></p>
         <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
       </div>
     </div>
-    
-    <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design,%20I%20need%20design%20service" target="_blank"
-       class="flex items-center justify-center gap-2 px-4 py-2 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105">
-      <span class="inline-flex w-4 h-4 shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
+
+
+    <!-- ✅ Right Side Buttons -->
+    <div class="flex items-center gap-2">
+      <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design" target="_blank"
+         class="flex items-center justify-center w-10 h-10 ifa-red text-white rounded-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
           <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
         </svg>
-      </span>
-      <span>WhatsApp</span>
-    </a>
+      </a>
+
+
+      <button id="mobileMenuBtn" class="md:hidden text-black text-4xl px-2 font-black" onclick="openMobileMenu()">
+  ☰
+</button>
+    </div>
   </div>
 </nav>
 
+
   <!-- Hero + Calculator -->
 <!-- Hero + Calculator -->
+
+
 <section id="calculatorSection" class="ifa-blue-bg text-white">
   <div class="max-w-7xl mx-auto px-4 py-6 md:py-20">
     <div class="grid lg:grid-cols-2 gap-6 md:gap-8 items-start">
@@ -393,7 +489,7 @@ html {
         <div class="flex flex-wrap gap-4">
           <a href="#services" class="px-6 py-3 bg-white ifa-blue font-bold rounded-lg hover:bg-gray-200 transition-all hover:scale-105">View Services</a>
           <!-- ✅ NEW: iOS Style Toggle Button -->
-<button onclick="toggleCalculator()" id="toggleCalcBtn" 
+<button onclick="toggleCalculator()" id="toggleCalcBtn"
         class="lg:hidden px-6 py-3 border-2 border-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition-all hover:scale-105 backdrop-blur-sm">
   <span id="toggleIcon">🔢</span>
   <span id="toggleText">Check Price</span>
@@ -401,9 +497,11 @@ html {
         </div>
       </div>
 
+
       <!-- ✅ Calculator Div ಗೆ ID Add ಮಾಡು -->
       <div id="calculatorBox" class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl transition-all">
         <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">i-Fa Smart <span class="ifa-red-text">Price Calculator .✦ ݁˖ </span></h3>
+
 
         <div class="space-y-4">
           <div>
@@ -416,6 +514,7 @@ html {
             <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ</p>
           </div>
 
+
           <div class="input-group" id="qtyGroup">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <label for="qtyInput" class="font-bold text-sm">Quantity:</label>
@@ -424,6 +523,7 @@ html {
             <input type="number" id="qtyInput" placeholder="Enter Quantity" class="w-full p-3 border rounded-lg" oninput="updateCalculator()">
             <p id="minQtyText" class="text-xs text-green-600 mt-1 font-semibold"></p>
           </div>
+
 
           <div class="input-group" id="sqftGroup" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
@@ -436,6 +536,7 @@ html {
             </div>
           </div>
 
+
           <div id="canvasBox" class="hidden bg-gradient-to-br from-blue-50 to-red-50 p-4 rounded-lg">
             <p class="text-xs font-bold text-purple-700 mb-2 text-center">Live Size Preview ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ಇಲ್ಲಿ ನೋಡಿ 👇🏼 </p>
             <div class="flex items-center justify-center">
@@ -444,6 +545,7 @@ html {
             <p class="text-xs text-center text-gray-600 mt-2 font-semibold" id="sqftDisplay">Total: 0 Sqft</p>
           </div>
         </div>
+
 
         <div class="mt-6 text-center bg-gradient-to-r from-gray-50 to-blue-50 p-4 rounded-lg">
           <p class="text-gray-600 text-sm">Estimated Price:</p>
@@ -464,10 +566,12 @@ html {
   </div>
 </section>
 
+
   <!-- Services -->
 <section id="services" class="max-w-7xl mx-auto px-4 py-10 md:py-16 fade-in-section">
   <h2 class="baloo text-4xl font-bold text-center mb-2">ನಮ್ಮ <span class="ifa-red-text">Services</span></h2>
   <p class="text-center text-gray-600 mb-12">Design ನಿಂದ Printing ವರೆಗೆ A-Z Service</p>
+
 
   <!-- ✅ Mobile responsive services grid -->
   <div id="servicesGrid"
@@ -475,11 +579,12 @@ html {
   </div>
 </section>
 
+
 <!-- Why i-Fa -->
 <section class="ifa-blue-bg text-white py-16 fade-in-section">
   <div class="max-w-7xl mx-auto px-4">
     <h2 class="baloo text-4xl font-bold text-center mb-12">Why Choose <span class="ifa-red-text">i-Fa Design?</span></h2>
-    
+   
     <!-- ✅ Mobile 2 Column, Desktop 4 Column -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
       <div class="transition-all hover:scale-110">
@@ -506,6 +611,7 @@ html {
   </div>
 </section>
 
+
 <!-- Contact - ✅ Desktop + Mobile Same Layout -->
 <section id="contact" class="max-w-7xl mx-auto px-4 py-16 fade-in-section">
   <div class="max-w-2xl mx-auto">
@@ -528,6 +634,7 @@ html {
         <span>Mon-Sat: 9 AM - 8 PM</span>
       </p>
 
+
       <!-- ✅ Buttons Same Line Same Size -->
       <div class="pt-4 grid grid-cols-2 gap-3">
         <a href="https://wa.me/919148504661" target="_blank"
@@ -541,6 +648,7 @@ html {
           <span>WhatsApp</span>
         </a>
 
+
         <a href="https://maps.app.goo.gl/FZMMrbYquDXsFs6D9" target="_blank"
            class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-red-600 ifa-red-text font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105 hover:bg-red-50">
           <span>📍</span>
@@ -550,6 +658,7 @@ html {
     </div>
   </div>
 </section>
+
 
   <!-- Footer -->
   <footer class="bg-gray-900 text-white py-8">
@@ -564,6 +673,7 @@ html {
     </div>
   </footer>
 
+
   <!-- ✅ Scroll To Top Button -->
   <div id="scrollTopBtn" onclick="scrollToTop()">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-bar-up" viewBox="0 0 16 16">
@@ -571,13 +681,95 @@ html {
 </svg>
   </div>
 
+
 <script>
+// ✅ GLOBAL MENU FUNCTIONS - Top ನಲ್ಲಿ ಇಡು
+function openMobileMenu() {
+  buildMobileMenu();
+  const drawer = document.getElementById('mobileMenuDrawer');
+  if (drawer) {
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+
+function closeMobileMenu() {
+  const drawer = document.getElementById('mobileMenuDrawer');
+  if (drawer) {
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+
+function buildMobileMenu() {
+  const list = document.getElementById('mobileMenuList');
+  if (!list) return;
+
+
+  list.innerHTML = '';
+
+
+  // 1. Calculator Option
+  const calcLi = document.createElement('li');
+  calcLi.innerHTML = `<span class="text-xl">🔢</span><span>Price Calculator</span>`;
+  calcLi.onclick = function() {
+    closeMobileMenu();
+    setTimeout(function() {
+      const calcBox = document.getElementById('calculatorBox');
+      const isMobile = window.innerWidth < 1024;
+      if (isMobile &&!calcBox.classList.contains('mobile-open')) {
+        toggleCalculator();
+      } else {
+        calcBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 300);
+  };
+  list.appendChild(calcLi);
+
+
+  // 2. Divider
+  const divider = document.createElement('div');
+  divider.className = 'border-t border-gray-200 my-2';
+  list.appendChild(divider);
+
+
+  // 3. Services
+  if (typeof rates!== 'undefined' && Object.keys(rates).length > 0) {
+    Object.keys(rates).forEach(function(key) {
+      const r = rates[key];
+      const icon = serviceIcons[key] || '🎨';
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="text-xl">${icon}</span><span>${r.name}</span>`;
+      li.onclick = function() {
+        closeMobileMenu();
+        setTimeout(function() { openServiceModal(key); }, 300);
+      };
+      list.appendChild(li);
+    });
+  } else {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="text-gray-400">Loading services...</span>`;
+    list.appendChild(li);
+  }
+}
+
+
+
+
+
+
+
+
 let rates = {};
 let currentRatesString = '';
 let currentPrice = 0;
 
+
 const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
+
 
 const serviceIcons = {
   'namesticker': '🏷️',
@@ -595,24 +787,31 @@ const serviceIcons = {
   'aipromotionvideo': '🎬'
 };
 
+
 async function loadFromSheet() {
   try {
     const res = await fetch(SHEET_URL, { cache: 'no-store' });
     const text = await res.text();
 
+
     if (text === currentRatesString) return;
     currentRatesString = text;
+
 
     const lines = text.split('\n').filter(l => l.trim());
     if (lines.length < 2) return;
 
+
     let newRates = {};
+
 
     lines.forEach((line, i) => {
       if (i === 0) return;
 
+
       const row = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, '').trim()) || [];
       if (!row[0] ||!row[1]) return;
+
 
       const name = row[0];
       const price = parseFloat(String(row[1]).replace(/₹/g, '')) || 0;
@@ -620,7 +819,9 @@ async function loadFromSheet() {
       const min = parseFloat(row[3]) || 1;
       const imageUrl = row[4] || '';
 
+
       const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
 
       newRates[key] = {
         name: name,
@@ -632,6 +833,7 @@ async function loadFromSheet() {
       };
     });
 
+
     if (Object.keys(newRates).length) {
       rates = newRates;
       buildDropdown();
@@ -641,21 +843,26 @@ async function loadFromSheet() {
   }
 }
 
+
 function buildDropdown() {
   const select = document.getElementById('serviceType');
   const dropdownOptions = document.getElementById('dropdownOptions');
   const dropdownSelected = document.getElementById('dropdownSelected');
 
+
   select.innerHTML = '';
   dropdownOptions.innerHTML = '';
 
+
   Object.keys(rates).forEach(key => {
     const r = rates[key];
+
 
     const opt = document.createElement('option');
     opt.value = key;
     opt.text = r.name;
     select.appendChild(opt);
+
 
     const icon = serviceIcons[key] || '🎨';
     const optionDiv = document.createElement('div');
@@ -670,6 +877,7 @@ function buildDropdown() {
       dropdownOptions.classList.remove('show');
       dropdownSelected.classList.remove('active');
 
+
       const service = rates[key];
       if (service.hasSize) {
         document.getElementById('widthInput').value = 1;
@@ -678,11 +886,13 @@ function buildDropdown() {
         document.getElementById('qtyInput').value = service.min;
       }
 
+
       updateCalculator();
       updateServiceHint(key);
     };
     dropdownOptions.appendChild(optionDiv);
   });
+
 
   if (Object.keys(rates).length > 0) {
     const firstKey = Object.keys(rates)[0];
@@ -691,6 +901,7 @@ function buildDropdown() {
     dropdownSelected.innerHTML = `${icon} ${firstService.name}`;
     select.value = firstKey;
     document.querySelector('.dropdown-option')?.classList.add('selected');
+
 
     if (firstService.hasSize) {
       document.getElementById('widthInput').value = 1;
@@ -701,13 +912,21 @@ function buildDropdown() {
     updateServiceHint(firstKey);
   }
 
+
   buildCards();
   updateCalculator();
 }
 
+
+buildCards();
+  updateCalculator();
+  buildMobileMenu();
+
+
 function updateServiceHint(serviceKey) {
   const hint = document.getElementById('serviceHint');
   if (!hint) return;
+
 
   if (serviceKey === 'vinylsticker') {
     hint.innerText = 'Enter Your Sticker size. ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಸೈಜ್ ನಮೂದಿಸಿ';
@@ -724,6 +943,7 @@ function updateServiceHint(serviceKey) {
   }
 }
 
+
 function buildCards() {
   const grid = document.getElementById('servicesGrid');
   grid.innerHTML = '';
@@ -734,6 +954,7 @@ function buildCards() {
     } else {
       priceText = `₹${r.price}/${r.unit}`;
     }
+
 
     const imageHtml = r.imageUrl
   ? `<div class="relative w-full h-28 md:h-40 bg-gray-200 rounded-lg mb-2 overflow-hidden">
@@ -748,8 +969,9 @@ function buildCards() {
       </div>`
       : `<div class="text-2xl md:text-4xl mb-2">🎨</div>`;
 
+
     grid.innerHTML += `
-      <div onclick="openServiceModal('${key}')" 
+      <div onclick="openServiceModal('${key}')"
            class="service-card bg-white p-2 md:p-6 rounded-lg md:rounded-xl shadow-md hover:shadow-2xl transition border-t-4 border-red-600 min-w-0"
            style="transition-delay: ${index * 0.05}s">
         ${imageHtml}
@@ -759,25 +981,27 @@ function buildCards() {
       </div>`;
   });
 
+
   setTimeout(observeElements, 100);
 }
+
 
 // ✅ Open Service Modal
 function openServiceModal(serviceKey) {
   const service = rates[serviceKey];
   if (!service) return;
-  
+ 
   const modal = document.getElementById('serviceModal');
   const modalBody = document.getElementById('modalBody');
-  
+ 
   if (!window.history.state || !window.history.state.modalOpen) {
     window.history.pushState({ modalOpen: true }, '', window.location.href);
   }
-  
+ 
   // Price Text Calculate
   let priceText = '';
   let minOrderText = '';
-  
+ 
   if (service.unit === 'qty') {
     priceText = `₹${service.price}`;
     minOrderText = `Minimum ${service.min} ${service.min > 1? 'Pieces' : 'Piece'}`;
@@ -785,12 +1009,12 @@ function openServiceModal(serviceKey) {
     priceText = `₹${service.price}/sqft`;
     minOrderText = `Minimum ${service.min} Sqft`;
   }
-  
+ 
   // Modal Content Build
   modalBody.innerHTML = `
     <!-- Hero Image -->
     <div class="relative h-64 md:h-80 bg-gradient-to-br from-gray-100 to-gray-200">
-      ${service.imageUrl 
+      ${service.imageUrl
        ? `<img src="${getOptimizedImage(service.imageUrl)}" alt="${service.name}" class="w-full h-full object-cover">`
         : `<div class="w-full h-full flex items-center justify-center text-8xl">🎨</div>`
       }
@@ -800,7 +1024,7 @@ function openServiceModal(serviceKey) {
         <p class="text-lg opacity-90">${priceText}</p>
       </div>
     </div>
-    
+   
     <!-- Details -->
     <div class="p-6 md:p-8 space-y-6">
       <!-- Price Card -->
@@ -816,7 +1040,7 @@ function openServiceModal(serviceKey) {
           </div>
         </div>
       </div>
-      
+     
       <!-- Features -->
       <div>
         <h3 class="font-bold text-xl mb-4 ifa-blue">✨ Features</h3>
@@ -839,20 +1063,19 @@ function openServiceModal(serviceKey) {
           </div>
         </div>
       </div>
-      
+     
       <!-- Description -->
       <div>
         <h3 class="font-bold text-xl mb-3 ifa-blue">📝 Description</h3>
         <p class="text-gray-600 leading-relaxed">
-          Get premium quality ${service.name} with custom design. We use high-quality materials and latest printing technology. 
-          Perfect for business, events, and personal use. Order now and get it delivered fast!
+          Get premium quality ${service.name} with custom design.
         </p>
       </div>
-      
+     
       <!-- WhatsApp Button -->
-      <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(service.name)}. Price: ${encodeURIComponent(priceText)}" 
+      <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(service.name)}. Price: ${encodeURIComponent(priceText)}"
          target="_blank"
-         class="block w-full px-6 py-4 ifa-red ifa-red-hover text-white font-bold rounded-xl text-center text-lg transition-all hover:scale-105 shadow-lg inline-flex items-center justify-center gap-2">
+         class="block w-full px-6 py-4 ifa-red ifa-red-hover text-white font-bold rounded-xl text-center text-lg transition-all hover:scale-105 shadow-lg inline-flex items-center justify-center gap-2 mb-4">
         <span class="inline-flex w-4 h-4 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
@@ -861,45 +1084,42 @@ function openServiceModal(serviceKey) {
         </span>
         <span>Order on WhatsApp Now 🚀</span>
       </a>
-      
-      <!-- Extra Info -->
-      <div class="bg-gray-50 p-4 rounded-xl">
-        <p class="text-sm text-gray-600 text-center flex items-center justify-center gap-2">
-          <span class="inline-flex w-4 h-4 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
-              <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
-            </svg>
-          </span>
-          <span>Get in Touch</span> 📞 +91 91485 04661
-        </p>
-      </div>
+
+
+      <button type="button" onclick="closeServiceModal(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="block w-full px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center text-lg transition-all hover:scale-105 shadow-lg">
+        Back to Home page
+      </button>
     </div>
   `;
-  
+ 
   // Show Modal with Animation
   modal.classList.add('show');
   document.body.style.overflow = 'hidden'; // Prevent Background Scroll
 }
+
 
 // ✅ Close Service Modal
 function closeServiceModal(skipHistory = false) {
   const modal = document.getElementById('serviceModal');
   if (!modal.classList.contains('show')) return;
 
+
   modal.classList.remove('show');
   document.body.style.overflow = ''; // Enable Scroll
+
 
   if (!skipHistory && window.history.state && window.history.state.modalOpen) {
     window.history.back();
     return;
   }
 
+
   // Clear Content After Animation
   setTimeout(() => {
     document.getElementById('modalBody').innerHTML = '';
   }, 500);
 }
+
 
 // ✅ ESC Key Close
 document.addEventListener('keydown', (e) => {
@@ -908,6 +1128,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
 window.addEventListener('popstate', (event) => {
   const modal = document.getElementById('serviceModal');
   if (modal && modal.classList.contains('show')) {
@@ -915,19 +1136,23 @@ window.addEventListener('popstate', (event) => {
   }
 });
 
+
 // ✅ NEW: Image Optimizer Function
 function getOptimizedImage(url) {
   if (!url) return '';
+
 
   // Imgur Images Compress ಮಾಡು
   if (url.includes('imgur.com')) {
     return url.replace(/\.(jpg|jpeg|png)$/i, 'm.$1'); // m = Medium Thumbnail
   }
 
+
   // Unsplash Images Compress ಮಾಡು
   if (url.includes('unsplash.com')) {
     return url + '&w=300&q=80&auto=format'; // 300px Width, 80% Quality
   }
+
 
   // Google Drive Images Compress ಮಾಡು
   if (url.includes('drive.google.com')) {
@@ -935,20 +1160,25 @@ function getOptimizedImage(url) {
     return id ? `https://drive.google.com/thumbnail?id=${id[0]}&sz=w300` : url;
   }
 
+
   return url;
 }
+
 
 function updateCalculator() {
   const serviceKey = document.getElementById('serviceType').value;
   const service = rates[serviceKey];
+
 
   const qtyGroup = document.getElementById('qtyGroup');
   const sqftGroup = document.getElementById('sqftGroup');
   const canvasBox = document.getElementById('canvasBox');
   const minQtyText = document.getElementById('minQtyText');
 
+
   let total = 0;
   let msg = '';
+
 
   if (!service) {
     animatePrice(0);
@@ -956,32 +1186,41 @@ function updateCalculator() {
     return;
   }
 
+
   if (service.hasSize) {
     qtyGroup.style.display = 'none';
     sqftGroup.style.display = 'block';
     canvasBox.classList.remove('hidden');
     minQtyText.innerText = '';
 
+
     const width = parseFloat(document.getElementById('widthInput').value) || 0;
     const height = parseFloat(document.getElementById('heightInput').value) || 0;
     const sqft = width * height;
 
+
     total = Math.ceil(service.price * sqft);
+
 
     document.getElementById('unitRateSqft').innerText = `Rate: ₹${service.price}/sqft`;
     document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
 
+
     msg = `Hi i-Fa, I need ${service.name} - ${width}ft × ${height}ft (${sqft.toFixed(1)} sqft). Price: ₹${total}`;
     drawCanvas(width, height);
+
 
   } else {
     qtyGroup.style.display = 'block';
     sqftGroup.style.display = 'none';
     canvasBox.classList.add('hidden');
 
+
     const qty = parseFloat(document.getElementById('qtyInput').value) || 0;
 
+
     minQtyText.innerText = `Minimum: ${service.min} ${service.unit === 'qty'? 'Qty' : service.unit}`;
+
 
     if (service.min > 1) {
       total = Math.ceil((qty / service.min) * service.price);
@@ -994,9 +1233,11 @@ function updateCalculator() {
     }
   }
 
+
   animatePrice(total);
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
+
 
 // ✅ ULTRA SMOOTH Canvas Animation
 let animationFrame;
@@ -1004,40 +1245,49 @@ let currentW = 0, currentH = 0;
 function drawCanvas(w, h) {
   if (animationFrame) cancelAnimationFrame(animationFrame);
 
+
   const canvas = document.getElementById('canvasPreview');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const maxW = 180, maxH = 80;
   const targetW = w, targetH = h;
 
+
   function animate() {
     // Spring animation - faster and smoother
     const spring = 0.15;
     const damping = 0.8;
 
+
     const dw = targetW - currentW;
     const dh = targetH - currentH;
 
+
     currentW += dw * spring;
     currentH += dh * spring;
+
 
     if (Math.abs(dw) < 0.01 && Math.abs(dh) < 0.01) {
       currentW = targetW;
       currentH = targetH;
     }
 
+
     const ratio = Math.min(maxW / Math.max(currentW, 0.1), maxH / Math.max(currentH, 0.1));
     const drawW = currentW * ratio, drawH = currentH * ratio;
     const x = (200 - drawW) / 2, y = (100 - drawH) / 2;
+
 
     ctx.clearRect(0, 0, 200, 100);
     ctx.fillStyle = '#2B5748';
     ctx.fillRect(x, y, drawW, drawH);
 
+
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px Poppins';
     ctx.textAlign = 'center';
     ctx.fillText(`${currentW.toFixed(1)}' × ${currentH.toFixed(1)}'`, 100, 55);
+
 
     if (currentW!== targetW || currentH!== targetH) {
       animationFrame = requestAnimationFrame(animate);
@@ -1046,6 +1296,7 @@ function drawCanvas(w, h) {
   animate();
 }
 
+
 // ✅ Smooth Price Counter Animation
 function animatePrice(newPrice) {
   const priceEl = document.getElementById('priceOutput');
@@ -1053,15 +1304,19 @@ function animatePrice(newPrice) {
   const duration = 400;
   const startTime = performance.now();
 
+
   function update(currentTime) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
 
+
     // Easing function
     const easeOut = 1 - Math.pow(1 - progress, 3);
 
+
     currentPrice = Math.floor(startPrice + (newPrice - startPrice) * easeOut);
     priceEl.innerText = '₹' + currentPrice;
+
 
     if (progress < 1) {
       requestAnimationFrame(update);
@@ -1071,13 +1326,16 @@ function animatePrice(newPrice) {
     }
   }
 
+
   requestAnimationFrame(update);
 }
+
 
 document.getElementById('dropdownSelected').addEventListener('click', function() {
   document.getElementById('dropdownOptions').classList.toggle('show');
   this.classList.toggle('active');
 });
+
 
 document.addEventListener('click', function(e) {
   const dropdown = document.querySelector('.custom-dropdown');
@@ -1086,6 +1344,7 @@ document.addEventListener('click', function(e) {
     document.getElementById('dropdownSelected').classList.remove('active');
   }
 });
+
 
 // ✅ Scroll Animations
 function observeElements() {
@@ -1097,10 +1356,12 @@ function observeElements() {
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
+
   document.querySelectorAll('.service-card,.fade-in-section').forEach(el => {
     observer.observe(el);
   });
 }
+
 
 // ✅ Scroll To Top Button
 window.onscroll = function() {
@@ -1112,34 +1373,38 @@ window.onscroll = function() {
   }
 };
 
+
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+
 loadFromSheet();
 setInterval(loadFromSheet, 60000);
+
 
 // ✅ Optimized Toggle - No Lag
 let isAnimating = false;
 
+
 function toggleCalculator() {
   if (isAnimating) return; // Prevent Spam Click
   isAnimating = true;
-  
+ 
   const calc = document.getElementById('calculatorBox');
   const btn = document.getElementById('toggleText');
   const btnIcon = document.getElementById('toggleIcon');
   const button = document.getElementById('toggleCalcBtn');
   const isMobile = window.matchMedia('(max-width: 1023px)').matches;
-  
+ 
   // Use requestAnimationFrame for 60fps
   requestAnimationFrame(() => {
     button.style.transform = 'scale(0.95)';
-    
+   
     setTimeout(() => {
       button.style.transform = 'scale(1)';
     }, 100);
-    
+   
     if (isMobile) {
       const isOpen = calc.classList.contains('mobile-open');
       if (!isOpen) {
@@ -1150,9 +1415,9 @@ function toggleCalculator() {
           btn.innerText = 'Hide Price';
           if (btnIcon) btnIcon.innerText = '⬆️';
           setTimeout(() => {
-            calc.scrollIntoView({ 
-              behavior: 'smooth', 
-              block: 'center' 
+            calc.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center'
             });
             isAnimating = false;
           }, 300);
@@ -1171,19 +1436,19 @@ function toggleCalculator() {
       if (isHidden) {
         // SHOW
         calc.style.display = 'block';
-        
+       
         // Force GPU Layer
         calc.style.transform = 'translateZ(0)';
-        
+       
         requestAnimationFrame(() => {
           calc.classList.remove('calculator-hidden');
           btn.innerText = 'Hide Calculator';
           if(btnIcon) btnIcon.innerText = '👆';
-          
+         
           setTimeout(() => {
-            calc.scrollIntoView({ 
-              behavior: 'smooth', 
-              block: 'center' 
+            calc.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center'
             });
             isAnimating = false;
           }, 300);
@@ -1193,7 +1458,7 @@ function toggleCalculator() {
         btn.innerText = 'Check Price';
         if(btnIcon) btnIcon.innerText = '🔢';
         calc.classList.add('calculator-hidden');
-        
+       
         setTimeout(() => {
           calc.style.display = 'none';
           isAnimating = false;
@@ -1203,20 +1468,24 @@ function toggleCalculator() {
   });
 }
 
+
 function blinkToggleButtonOnce() {
   const button = document.getElementById('toggleCalcBtn');
   if (!button) return;
   if (window.innerWidth > 1023) return;
   if (localStorage.getItem('ifaCalcBlinkDone')) return;
 
+
   const originalBg = '#FFEB3B';
   const blinkBg = '#FECACA';
   let count = 0;
   const maxCount = 6;
 
+
   button.style.backgroundColor = originalBg;
   button.style.borderColor = originalBg;
   button.style.color = '#1B3A6B';
+
 
   const interval = setInterval(() => {
     button.style.backgroundColor = count % 2 === 0 ? blinkBg : originalBg;
@@ -1232,22 +1501,52 @@ function blinkToggleButtonOnce() {
   }, 500);
 }
 
+
 window.addEventListener('load', blinkToggleButtonOnce);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Service Modal Open ಆದ್ರೆ Menu Close ಮಾಡು
+const originalOpenServiceModal = openServiceModal;
+openServiceModal = function(key) {
+  closeMobileMenu();
+  originalOpenServiceModal(key);
+};
+
+
 </script>
+
+
+
+
+
 
 <!-- ✅ Service Detail Modal - iOS 26 Style -->
 <div id="serviceModal" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-500">
   <!-- Backdrop -->
   <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeServiceModal()"></div>
 
+
   <!-- Modal Content -->
   <div id="modalContent" class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[90vh] bg-white md:rounded-3xl overflow-hidden transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500">
+
 
     <!-- Close Button -->
     <button onclick="closeServiceModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-900/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:scale-110 transition-all">
       ✕
     </button>
+
 
     <!-- Modal Body - Dynamic Content -->
     <div id="modalBody" class="h-full overflow-y-auto">
@@ -1256,5 +1555,20 @@ window.addEventListener('load', blinkToggleButtonOnce);
   </div>
 </div>
 
+
+<div id="mobileMenuDrawer" class="fixed top-0 right-0 h-full w-0 bg-white shadow-2xl z-[90] transition-all duration-300 overflow-hidden md:hidden">
+  <div class="p-6 h-full flex flex-col">
+    <div class="flex items-center justify-between mb-6 shrink-0">
+      <h3 class="font-bold text-xl ifa-blue">SERVICES</h3>
+      <button id="closeMenuBtn" class="text-2xl px-2" onclick="closeMobileMenu()">✕</button>
+    </div>
+    <ul id="mobileMenuList" class="space-y-2 overflow-y-auto flex-1 pr-2"></ul>
+  </div>
+</div>
 </body>
 </html>
+
+
+
+
+
