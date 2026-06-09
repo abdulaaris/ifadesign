@@ -388,7 +388,7 @@ html {
 <button onclick="toggleCalculator()" id="toggleCalcBtn" 
         class="lg:hidden px-6 py-3 border-2 border-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition-all hover:scale-105 backdrop-blur-sm">
   <span id="toggleIcon">🔢</span>
-  <span id="toggleText">Price Calculator</span>
+  <span id="toggleText">Check Price</span>
 </button>
         </div>
       </div>
@@ -1121,7 +1121,7 @@ function toggleCalculator() {
         calc.style.display = 'block';
         requestAnimationFrame(() => {
           calc.classList.add('mobile-open');
-          btn.innerText = 'Hide Calculator';
+          btn.innerText = 'Hide Price';
           if (btnIcon) btnIcon.innerText = '⬆️';
           setTimeout(() => {
             calc.scrollIntoView({ 
@@ -1133,7 +1133,7 @@ function toggleCalculator() {
         });
       } else {
         // HIDE
-        btn.innerText = 'Price Calculator';
+        btn.innerText = 'Check Price';
         if (btnIcon) btnIcon.innerText = '🔢';
         calc.classList.remove('mobile-open');
         setTimeout(() => {
@@ -1164,7 +1164,7 @@ function toggleCalculator() {
         });
       } else {
         // HIDE
-        btn.innerText = 'Price Calculator';
+        btn.innerText = 'Check Price';
         if(btnIcon) btnIcon.innerText = '🔢';
         calc.classList.add('calculator-hidden');
         
