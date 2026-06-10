@@ -10,6 +10,13 @@
   <link rel="preload" as="image" href="https://iili.io/Cqzib3b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E30613">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="i-Fa Design">
+
 
 
 
@@ -3544,6 +3551,43 @@ function showAlert(message) {
      class="fixed top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl z-[999999] hidden">
   Please enter your name
 </div>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("PWA Ready"))
+    .catch(err => console.log(err));
+}
+
+
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  const btn = document.getElementById('installBtn');
+  btn.style.display = 'block';
+
+  btn.onclick = async () => {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    btn.style.display = 'none';
+  };
+});
+
+
+
+</script>
+
+
+<button id="installBtn"
+style="display:none;position:fixed;bottom:20px;left:20px;right:20px;
+background:#E30613;color:#fff;padding:14px;border:none;
+border-radius:12px;font-weight:bold;z-index:9999;">
+📱 Install i-Fa Design App
+</button>
 
 </body>
 </html>
