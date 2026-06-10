@@ -39,7 +39,7 @@
     #ifa-preloader {
       position: fixed;
       inset: 0;
-      background: #f7fced;
+      background: #ebebeb;
       z-index: 99999; /* ಎಲ್ಲದಕ್ಕಿಂತ ಮೇಲೆ ಕಾಣಲು */
       display: flex;
       flex-direction: column;
@@ -1085,6 +1085,41 @@ html {
     }
 
 
+    /* ✅ WhatsApp Modal Animations */
+    #waModal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #waModal.show #waModalContent {
+      transform: scale(1) translateY(0);
+    }
+    
+    /* ✅ WhatsApp Modal Dark Mode */
+    body.dark-theme #waModalContent {
+      background-color: #1f2937 !important;
+      color: #f9fafb !important;
+    }
+    body.dark-theme #waModalContent h3 {
+      color: #ffffff !important;
+    }
+    body.dark-theme #waModalContent p {
+      color: #d1d5db !important;
+    }
+    body.dark-theme #waModalContent input {
+      background-color: #374151 !important;
+      color: #ffffff !important;
+      border-color: #4b5563 !important;
+    }
+
+    /* ✅ WhatsApp Modal Animations (Forced Visibility) */
+    #waModal.show {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      z-index: 999999 !important;
+    }
+    #waModal.show #waModalContent {
+      transform: scale(1) translateY(0) !important;
+    }
 
 
 
@@ -3434,6 +3469,91 @@ window.addEventListener('load', () => {
 
 
 
+// ✅ WhatsApp Pop-up Logic & Interceptor
+let pendingWaMessage = "";
+
+// 1. ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿರೋ ಎಲ್ಲಾ ವಾಟ್ಸಾಪ್ ಕ್ಲಿಕ್‌ಗಳನ್ನು ಹಿಡಿಯುವ ಮ್ಯಾಜಿಕ್
+document.addEventListener('click', function(e) {
+  const waLink = e.target.closest('a[href*="wa.me"]');
+  if (waLink) {
+    e.preventDefault(); // ಲಿಂಕ್ ಓಪನ್ ಆಗೋದನ್ನ ತಡೆದು ನಿಲ್ಲಿಸು
+    
+    // ಲಿಂಕ್‌ನಲ್ಲಿರೋ ಮೆಸೇಜ್ (text) ಕಾಪಿ ಮಾಡಿಕೋ
+    let textMsg = "your services";
+    try {
+       const url = new URL(waLink.href);
+       textMsg = url.searchParams.get('text') || "your services";
+    } catch(err) {
+       const match = waLink.href.match(/text=([^&]*)/);
+       if(match) textMsg = decodeURIComponent(match[1]);
+    }
+    
+    openWaModal(textMsg);
+  }
+});
+
+// 2. Pop-up ಓಪನ್ ಮಾಡುವ ಫಂಕ್ಷನ್
+function openWaModal(baseMessage) {
+  pendingWaMessage = baseMessage;
+  const modal = document.getElementById('waModal');
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden'; // ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಸ್ಕ್ರೋಲ್ ಆಫ್ ಮಾಡು
+}
+
+// 3. Pop-up ಕ್ಲೋಸ್ ಮಾಡುವ ಫಂಕ್ಷನ್
+function closeWaModal() {
+  const modal = document.getElementById('waModal');
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// 4. ಫೈನಲ್ ವಾಟ್ಸಾಪ್ ಮೆಸೇಜ್ ಕಳಿಸುವ ಫಂಕ್ಷನ್
+function submitWaOrder() {
+  const nameInput = document.getElementById('waName').value.trim();
+  const placeInput = document.getElementById('waPlace').value.trim();
+  
+  // ಯೂಸರ್ ಏನೂ ಟೈಪ್ ಮಾಡಿಲ್ಲ ಅಂದ್ರೆ ಡೀಫಾಲ್ಟ್ ವ್ಯಾಲ್ಯೂ
+  if (!nameInput) { alert('Please enter your name'); return; }
+  if (!placeInput) { alert('Please enter your place'); return; }
+  const name = nameInput;
+  const place = placeInput;
+  
+  // ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ನಿಂದ ಬಂದಿರೋ ಹಳೇ ಮೆಸೇಜ್ ಕ್ಲೀನ್ ಮಾಡು (Hi i-Fa, I need... ತೆಗೆದುಹಾಕು)
+  let details = pendingWaMessage;
+  details = details.replace(/^Hi i-Fa,? /i, '').trim();
+  details = details.replace(/^Hi,? /i, '').trim();
+  details = details.replace(/^I need /i, '').trim();
+  
+  // ✅ ನೀನು ಕೇಳಿದ ಪಕ್ಕಾ ಫಾರ್ಮ್ಯಾಟ್
+  const finalMsg = `Hi i-Fa, Iam ${name} From ${place} I need ${details}`;
+  
+  const waUrl = `https://wa.me/919148504661?text=${encodeURIComponent(finalMsg)}`;
+  window.open(waUrl, '_blank'); // ವಾಟ್ಸಾಪ್ ಓಪನ್ ಮಾಡು
+  
+  closeWaModal(); // ಪಾಪ್-ಅಪ್ ಕ್ಲೋಸ್ ಮಾಡು
+  
+  // ಯೂಸರ್ ಟೈಪ್ ಮಾಡಿರೋದನ್ನ ಕ್ಲಿಯರ್ ಮಾಡು
+  document.getElementById('waName').value = '';
+  document.getElementById('waPlace').value = '';
+}
+
+
+function triggerStickyOrder() {
+  const price = document.getElementById('priceOutput')?.innerText || '₹0';
+  const service = document.getElementById('dropdownSelected')?.innerText || 'Service';
+
+  const msg =
+`Hi i-Fa Design,
+
+Service: ${service}
+Price: ${price}
+
+I would like to place an order.`;
+
+  openWaModal(msg);
+}
+
+
 
 
 </script>
@@ -3493,8 +3613,8 @@ window.addEventListener('load', () => {
       <span class="sticky-price-label" id="stickyServiceName">Select Service</span>
       <span id="stickyPriceValue" class="sticky-price-value">₹0</span>
     </div>
-    <button id="stickyOrderBtn" class="sticky-order-btn" onclick="document.getElementById('orderLink').click();">
-      Order Now 
+    <button id="stickyOrderBtn" class="sticky-order-btn" onclick="triggerStickyOrder()">
+      Order Now
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
           <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
@@ -3515,14 +3635,29 @@ window.addEventListener('load', () => {
     <ul id="mobileMenuList" class="space-y-2 overflow-y-auto flex-1 pr-2"></ul>
   </div>
 </div>
+
+
+<div id="waModal" class="fixed inset-0 z-[99999] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center px-4">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeWaModal()"></div>
+  
+  <div id="waModalContent" class="bg-white w-full max-w-sm rounded-2xl shadow-2xl relative transform scale-95 translate-y-10 transition-all duration-400 p-6 flex flex-col gap-4">
+    <button onclick="closeWaModal()" class="absolute top-3 right-4 text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    
+    <h3 class="text-xl font-bold ifa-blue flex items-center gap-2">
+      <span class="text-2xl">📱</span> Almost there!
+    </h3>
+    <p class="text-xs text-gray-600 -mt-2">Please enter your details to continue on WhatsApp.</p>
+    
+    <div class="space-y-3 mt-2">
+      <input type="text" id="waName" placeholder="Enter Your Name ನಿಮ್ಮ ಹೆಸರು" class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium">
+      <input type="text" id="waPlace" placeholder="Enter Your Place ನಿಮ್ಮ ಸ್ಥಳ" class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium">
+    </div>
+    
+    <button onclick="submitWaOrder()" class="w-full mt-3 flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all shadow-md text-sm hover:scale-105">
+      <span>Order on WhatsApp</span> 🚀
+    </button>
+  </div>
+</div>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
