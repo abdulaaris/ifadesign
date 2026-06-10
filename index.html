@@ -744,43 +744,6 @@ html {
 
 
 
-/* ✅ Dark Mode Magic */
-    body.dark-theme {
-      background-color: #111827 !important; /* Dark Gray */
-      color: #f9fafb !important; /* White Text */
-    }
-    body.dark-theme nav,
-    body.dark-theme .bg-white, 
-    body.dark-theme .bg-gray-50 {
-      background-color: #1f2937 !important; 
-      color: #f9fafb !important;
-    }
-    body.dark-theme .text-gray-900,
-    body.dark-theme .text-gray-700,
-    body.dark-theme .text-gray-600 {
-      color: #d1d5db !important;
-    }
-    body.dark-theme #calculatorBox {
-      background-color: #374151 !important; 
-      color: #f9fafb !important;
-    }
-    body.dark-theme .custom-dropdown .dropdown-selected,
-    body.dark-theme .custom-dropdown .dropdown-options,
-    body.dark-theme input {
-      background-color: #1f2937 !important;
-      color: #f9fafb !important;
-      border-color: #4b5563 !important;
-    }
-    body.dark-theme .service-card {
-      background-color: #1f2937 !important;
-      border-color: #E30613 !important;
-    }
-    body.dark-theme .sticky-bar-content {
-      background-color: #1f2937 !important;
-    }
-    body.dark-theme .sticky-price-value {
-      color: #f9fafb !important;
-    }
 
 
 
@@ -1005,66 +968,12 @@ html {
     }
     
 
-/* ✅ Fix: Blue text to White in Dark Mode */
-    body.dark-theme .ifa-blue {
-      color: #ffffff !important;
-    }
-
-    /* ✅ Fix: Logo turns Full White in Dark Mode */
-    body.dark-theme nav img, 
-    body.dark-theme footer img {
-      filter: brightness(0) invert(1) !important;
-      transition: filter 0.3s ease; /* ಸ್ಮೂತ್ ಆಗಿ ಬದಲಾಗಲು */
-    }
 
 
-    /* ✅ Fix: Red to Light Yellow in Dark Mode */
     
-    /* Text Color */
-    body.dark-theme .ifa-red-text {
-      color: #fde047 !important; /* Light Yellow */
-    }
 
-    /* Background Color (Buttons) */
-    body.dark-theme .ifa-red {
-      background-color: #fde047 !important; 
-      color: #111827 !important; /* Dark text for clear visibility */
-    }
 
-    /* Button Hover Effect */
-    body.dark-theme .ifa-red-hover:hover {
-      background-color: #facc15 !important; /* Slightly darker yellow on hover */
-    }
-
-    /* Fix SVG Icons inside Yellow Buttons */
-    body.dark-theme .ifa-red svg {
-      fill: #111827 !important; /* Dark Icon */
-    }
-
-    /* Service Card Borders & Typing Cursor */
-    body.dark-theme .service-card {
-      border-color: #fde047 !important;
-    }
-    body.dark-theme .typing-container {
-      border-right-color: #fde047 !important;
-    }
-
-    /* ✅ Fix: Search Box in Dark Mode */
-    body.dark-theme .service-search-box {
-      background-color: #1f2937 !important;
-      border-color: #4b5563 !important;
-    }
     
-    body.dark-theme .service-search-box input[type="search"] {
-      background-color: transparent !important; /* ಒಳಗಡೆ ಟ್ರಾನ್ಸ್‌ಪರೆಂಟ್ ಆಗಿರಲಿ */
-      border: none !important; /* ಎಕ್ಸ್ಟ್ರಾ ಬಾರ್ಡರ್ ಬೇಡ */
-      color: #ffffff !important; /* ಅಕ್ಷರ ಬೆಳ್ಳಗಿರಲಿ */
-      box-shadow: none !important;
-    }
-
-    body.dark-theme label[for="serviceSearch"] {
-      color: #d1d5db !important; /* Search Services ಟೆಕ್ಸ್ಟ್ ಕ್ಲಿಯರ್ ಆಗಿ ಕಾಣಲು */
-    }
 
 
 
@@ -1094,22 +1003,7 @@ html {
       transform: scale(1) translateY(0);
     }
     
-    /* ✅ WhatsApp Modal Dark Mode */
-    body.dark-theme #waModalContent {
-      background-color: #1f2937 !important;
-      color: #f9fafb !important;
-    }
-    body.dark-theme #waModalContent h3 {
-      color: #ffffff !important;
-    }
-    body.dark-theme #waModalContent p {
-      color: #d1d5db !important;
-    }
-    body.dark-theme #waModalContent input {
-      background-color: #374151 !important;
-      color: #ffffff !important;
-      border-color: #4b5563 !important;
-    }
+    
 
     /* ✅ WhatsApp Modal Animations (Forced Visibility) */
     #waModal.show {
@@ -1167,10 +1061,7 @@ html {
     <!-- ✅ Right Side Buttons -->
     <div class="flex items-center gap-2">
 
-      <!-- ✅ Dark Mode Button -->
-      <button id="themeToggle" onclick="toggleTheme()" class="text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-all shadow-sm">
-        🌙
-      </button>
+      
       <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design" target="_blank"
          class="flex items-center justify-center w-10 h-10 ifa-red text-white rounded-lg">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
@@ -3444,28 +3335,9 @@ openServiceModal = function(key) {
 };
 
 
-// ✅ Dark Mode Logic
-function toggleTheme() {
-  const body = document.body;
-  const btn = document.getElementById('themeToggle');
-  body.classList.toggle('dark-theme');
-  
-  if (body.classList.contains('dark-theme')) {
-    btn.innerText = '☀️'; // ಸೂರ್ಯನ ಐಕಾನ್
-    localStorage.setItem('theme', 'dark'); // ಕಸ್ಟಮರ್ ಚಾಯ್ಸ್ ಸೇವ್ ಮಾಡು
-  } else {
-    btn.innerText = '🌙'; // ಚಂದ್ರನ ಐಕಾನ್
-    localStorage.setItem('theme', 'light');
-  }
-}
 
-// ಪೇಜ್ ಲೋಡ್ ಆದಾಗ ಹಳೇ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇದೆಯಾ ಚೆಕ್ ಮಾಡು
-window.addEventListener('load', () => {
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-theme');
-    document.getElementById('themeToggle').innerText = '☀️';
-  }
-});
+
+
 
 
 
@@ -3513,8 +3385,8 @@ function submitWaOrder() {
   const placeInput = document.getElementById('waPlace').value.trim();
   
   // ಯೂಸರ್ ಏನೂ ಟೈಪ್ ಮಾಡಿಲ್ಲ ಅಂದ್ರೆ ಡೀಫಾಲ್ಟ್ ವ್ಯಾಲ್ಯೂ
-  if (!nameInput) { alert('Please enter your name'); return; }
-  if (!placeInput) { alert('Please enter your place'); return; }
+  if (!nameInput) { showAlert("⚠️ Please enter your name"); return; }
+  if (!placeInput) { showAlert("📍 Please enter your place"); return; }
   const name = nameInput;
   const place = placeInput;
   
@@ -3554,7 +3426,16 @@ I would like to place an order.`;
 }
 
 
+function showAlert(message) {
+  const alertBox = document.getElementById("customAlert");
 
+  alertBox.innerText = message;
+  alertBox.classList.remove("hidden");
+
+  setTimeout(() => {
+    alertBox.classList.add("hidden");
+  }, 2500);
+}
 
 </script>
 
@@ -3657,6 +3538,11 @@ I would like to place an order.`;
       <span>Order on WhatsApp</span> 🚀
     </button>
   </div>
+</div>
+
+<div id="customAlert"
+     class="fixed top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl z-[999999] hidden">
+  Please enter your name
 </div>
 
 </body>
