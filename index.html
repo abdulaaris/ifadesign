@@ -763,6 +763,7 @@ function buildMobileMenu() {
 
 
 let rates = {};
+let currentModalServiceKey = '';
 let currentRatesString = '';
 let currentPrice = 0;
 
@@ -988,6 +989,7 @@ function buildCards() {
 
 // ✅ Open Service Modal
 function openServiceModal(serviceKey) {
+  currentModalServiceKey = serviceKey;
   const service = rates[serviceKey];
   if (!service) return;
  
@@ -1086,9 +1088,15 @@ function openServiceModal(serviceKey) {
       </a>
 
 
-      <button type="button" onclick="closeServiceModal(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="block w-full px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center text-lg transition-all hover:scale-105 shadow-lg">
-        Back to Home page
-      </button>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="openServiceCalculator(currentModalServiceKey)" class="px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-center transition-all hover:scale-105 shadow-lg">
+          Calculate Your Price
+        </button>
+
+        <button type="button" onclick="closeServiceModal(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center transition-all hover:scale-105 shadow-lg">
+          Back to Home Page
+        </button>
+      </div>
     </div>
   `;
  
@@ -1216,11 +1224,25 @@ function updateCalculator() {
     canvasBox.classList.add('hidden');
 
 
-    const qty = parseFloat(document.getElementById('qtyInput').value) || 0;
+    const qtyInput = document.getElementById('qtyInput');
+    qtyInput.min = service.min;
 
+    const qty = parseFloat(qtyInput.value) || 0;
 
     minQtyText.innerText = `Minimum: ${service.min} ${service.unit === 'qty'? 'Qty' : service.unit}`;
 
+    if (qty > 0 && qty < service.min) {
+      minQtyText.innerHTML = `⚠️ Minimum Quantity ${service.min} Required`;
+      minQtyText.style.color = '#dc2626';
+      minQtyText.style.fontWeight = '700';
+      qtyInput.style.borderColor = '#dc2626';
+      qtyInput.style.animation = 'pulse 0.6s 2';
+      animatePrice(0);
+      return;
+    } else {
+      minQtyText.style.color = '#16a34a';
+      qtyInput.style.borderColor = '';
+    }
 
     if (service.min > 1) {
       total = Math.ceil((qty / service.min) * service.price);
@@ -1469,6 +1491,60 @@ function toggleCalculator() {
 }
 
 
+
+function openServiceCalculator(serviceKey) {
+
+  closeServiceModal();
+
+  setTimeout(() => {
+
+    const serviceSelect = document.getElementById('serviceType');
+
+    if (serviceSelect && rates[serviceKey]) {
+
+      serviceSelect.value = serviceKey;
+
+      const service = rates[serviceKey];
+      const icon = serviceIcons[serviceKey] || '🎨';
+
+      document.getElementById('dropdownSelected').innerHTML =
+        `${icon} ${service.name}`;
+
+      if (service.hasSize) {
+        document.getElementById('widthInput').value = 1;
+        document.getElementById('heightInput').value = 1;
+      } else {
+        document.getElementById('qtyInput').value = service.min || 1;
+      }
+
+      updateServiceHint(serviceKey);
+      updateCalculator();
+    }
+
+    const calcBox = document.getElementById('calculatorBox');
+
+    if (window.innerWidth < 1024) {
+
+      if (!calcBox.classList.contains('mobile-open')) {
+        toggleCalculator();
+      }
+
+    } else {
+
+      calcBox.style.display = 'block';
+      calcBox.classList.remove('calculator-hidden');
+
+    }
+
+    calcBox.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  }, 300);
+}
+
+
 function blinkToggleButtonOnce() {
   const button = document.getElementById('toggleCalcBtn');
   if (!button) return;
@@ -1567,8 +1643,3 @@ openServiceModal = function(key) {
 </div>
 </body>
 </html>
-
-
-
-
-
