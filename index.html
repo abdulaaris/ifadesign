@@ -11,6 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
 
+
+
+
+
+
+
   <style>
 #priceOutput {
   font-family: Arial, Helvetica, sans-serif;
@@ -19,6 +25,61 @@
   letter-spacing: 0px;
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+
+
+
+
+
+
+
+
+
+    /* ✅ Premium i-Fa Preloader */
+    #ifa-preloader {
+      position: fixed;
+      inset: 0;
+      background: #f7fced;
+      z-index: 99999; /* ಎಲ್ಲದಕ್ಕಿಂತ ಮೇಲೆ ಕಾಣಲು */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.6s;
+    }
+    #ifa-preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader-logo {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      animation: pulse-logo 1.5s infinite ease-in-out;
+    }
+    .preloader-text {
+      margin-top: 15px;
+      font-family: 'Baloo Tamma 2', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1B3A6B; /* ifa-blue */
+      letter-spacing: 1px;
+    }
+    .preloader-text span {
+      color: #E30613; /* ifa-red */
+    }
+    @keyframes pulse-logo {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 10px rgba(227,6,19,0.3)); }
+      100% { transform: scale(0.9); opacity: 0.8; }
+    }
+    
+
+
+
+
+
+
 
 
 
@@ -32,12 +93,24 @@
   .ifa-blue-bg { background-color: #1B3A6B; }
 
 
+
+
+
+
+
+
     /* ✅ ULTRA SMOOTH Canvas */
     #canvasPreview {
       background: #ffffff;
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
+
+
+
+
+
 
 
     /* ✅ Custom Dropdown Smooth Slide */
@@ -114,9 +187,21 @@
     }
 
 
+
+
+
+
+
+
  .dropdown-option:last-child {
       border-bottom: none;
     }
+
+
+
+
+
+
 
 
     /* ✅ Calculator Smooth Resize */
@@ -134,6 +219,12 @@
     }
 
 
+
+
+
+
+
+
     /* ✅ Service Cards Smooth Hover + Scroll Reveal */
  .service-card {
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -148,6 +239,107 @@
       transform: translateY(-10px) scale(1.03);
       box-shadow: 0 25px 50px rgba(0,0,0,0.2);
     }
+
+
+
+
+ .service-card.filtered-out {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      max-height: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
+
+
+
+#servicesGrid {
+      grid-auto-flow: row dense;
+    }
+
+
+
+
+input[type="search"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button {
+      display: none;
+    }
+
+
+
+
+ .service-search-box {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      transition: all 0.25s ease;
+    }
+ .service-search-box:focus-within {
+      border-color: #E30613;
+      box-shadow: 0 17px 35px rgba(227, 6, 19, 0.14);
+    }
+ .review-slider {
+      position: relative;
+      overflow: hidden;
+      min-height: 180px;
+    }
+ .review-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      opacity: 0;
+      transform: translateX(100%);
+      padding: 0;
+    }
+ .review-active {
+      opacity: 1;
+      transform: translateX(0);
+      position: relative;
+    }
+ .review-out {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+ .review-in {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+ .review-in.review-active {
+      transform: translateX(0);
+      opacity: 1;
+      position: relative;
+    }
+ .review-star {
+      color: #F59E0B;
+    }
+ .review-button {
+      transition: transform 0.2s ease;
+    }
+ .review-button:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+ .review-no-results {
+      color: #9ca3af;
+    }
+
+
+
+
+
+
 
 
     /* ✅ Scroll To Top Button */
@@ -183,6 +375,12 @@
     }
 
 
+
+
+
+
+
+
     /* ✅ Input Fields Smooth Focus */
     input[type="number"] {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -193,6 +391,12 @@
       outline: none;
       transform: scale(1.01);
     }
+
+
+
+
+
+
 
 
     /* ✅ Section Fade In */
@@ -207,10 +411,22 @@
     }
 
 
+
+
+
+
+
+
     /* ✅ Price Counter Animation */
     #priceOutput {
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
+
+
+
+
+
 
 
     /* ✅ iOS 26 Optimized Calculator Animation - No Lag */
@@ -223,6 +439,12 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+
+
+
+
+
+
 
 
 #calculatorBox.calculator-hidden {
@@ -238,11 +460,23 @@
 }
 
 
+
+
+
+
+
+
 /* ✅ Remove Blur - Lag Fix */
 #calculatorBox.calculator-hidden * {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
+
+
+
+
+
 
 
 /* ✅ Button Pulse Animation */
@@ -252,6 +486,12 @@
 }
 
 
+
+
+
+
+
+
 /* ✅ Service Modal Animations */
 #serviceModal.show {
   opacity: 1!important;
@@ -259,9 +499,21 @@
 }
 
 
+
+
+
+
+
+
 #services {
   scroll-margin-top: 6rem;
 }
+
+
+
+
+
+
 
 
 html {
@@ -269,9 +521,21 @@ html {
 }
 
 
+
+
+
+
+
+
 #serviceModal.show #modalContent {
   transform: translateY(0)!important;
 }
+
+
+
+
+
+
 
 
 @media (min-width: 768px) {
@@ -287,11 +551,23 @@ html {
   }
 
 
+
+
+
+
+
+
   #serviceModal.show #modalContent {
     opacity: 1 !important;
     visibility: visible !important;
     transform: translate(-50%, -50%) scale(1) !important;
   }
+
+
+
+
+
+
 
 
   #serviceModal #modalBody {
@@ -303,11 +579,23 @@ html {
 }
 
 
+
+
+
+
+
+
 /* ✅ Modal Content Scroll Smooth */
 #modalBody {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
+
+
+
+
+
+
 
 
 /* ✅ Service Card Hover Effect */
@@ -317,9 +605,21 @@ html {
 }
 
 
+
+
+
+
+
+
 .service-card:active {
   transform: scale(0.98);
 }
+
+
+
+
+
+
 
 
     /* User requests: calculator color and placeholder styling */
@@ -329,11 +629,23 @@ html {
     }
 
 
+
+
+
+
+
+
     #qtyGroup, #sqftGroup {
       /* keep groups subtle; user previously wanted light yellow, keep slight padding */
       padding: 10px;
       border-radius: 10px;
     }
+
+
+
+
+
+
 
 
     /* Placeholder color for quantity and size inputs */
@@ -343,6 +655,12 @@ html {
       color: #8CC7C4;
       opacity: 1; /* ensure visible */
     }
+
+
+
+
+
+
 
 
     @media (max-width: 1023px) {
@@ -372,6 +690,12 @@ html {
       }
 
 
+
+
+
+
+
+
       #calculatorSection {
         padding-bottom: 1.25rem;
       }
@@ -382,6 +706,18 @@ html {
         gap: 0.75rem;
       }
     }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -408,6 +744,60 @@ html {
 
 
 
+/* ✅ Dark Mode Magic */
+    body.dark-theme {
+      background-color: #111827 !important; /* Dark Gray */
+      color: #f9fafb !important; /* White Text */
+    }
+    body.dark-theme nav,
+    body.dark-theme .bg-white, 
+    body.dark-theme .bg-gray-50 {
+      background-color: #1f2937 !important; 
+      color: #f9fafb !important;
+    }
+    body.dark-theme .text-gray-900,
+    body.dark-theme .text-gray-700,
+    body.dark-theme .text-gray-600 {
+      color: #d1d5db !important;
+    }
+    body.dark-theme #calculatorBox {
+      background-color: #374151 !important; 
+      color: #f9fafb !important;
+    }
+    body.dark-theme .custom-dropdown .dropdown-selected,
+    body.dark-theme .custom-dropdown .dropdown-options,
+    body.dark-theme input {
+      background-color: #1f2937 !important;
+      color: #f9fafb !important;
+      border-color: #4b5563 !important;
+    }
+    body.dark-theme .service-card {
+      background-color: #1f2937 !important;
+      border-color: #E30613 !important;
+    }
+    body.dark-theme .sticky-bar-content {
+      background-color: #1f2937 !important;
+    }
+    body.dark-theme .sticky-price-value {
+      color: #f9fafb !important;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -420,6 +810,18 @@ html {
 #mobileMenuList li:hover {
   background: #344e77; color: #d9ff00; padding-left: 20px;
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -439,9 +841,261 @@ html {
 
 
 
+/* ✅ Sticky Price Bar - Mobile Only */
+#stickyPriceBar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding-top: max(8px, env(safe-area-inset-top));
+  display: none;
+}
+
+
+
+
+#stickyPriceBar.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+
+
+@media (max-width: 768px) {
+  #stickyPriceBar {
+    display: block;
+  }
+
+
+
+
+  .sticky-bar-content {
+    height: 70px;
+    background: #f8eade;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+
+
+
+  .sticky-price-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+
+
+
+  .sticky-price-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+
+
+
+  .sticky-price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0a0c0b;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+
+
+
+  .sticky-order-btn {
+    height: 50px;
+    padding: 0 16px;
+    background-color: #066b02;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+
+
+
+  .sticky-order-btn:active {
+    background-color: #B8050F;
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(227, 6, 19, 0.2);
+  }
+
+
+
+
+  @supports (padding: max(0px)) {
+    .sticky-bar-content {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+  }
+}
+
+
+
+
+@media (min-width: 769px) {
+  #stickyPriceBar {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+    /* ✅ Simple Typing Effect */
+    .typing-container {
+      display: inline-block;
+      overflow: hidden; 
+      white-space: nowrap; 
+      border-right: 3px solid #E30613; /* i-Fa Red Cursor */
+      width: 0;
+      animation: 
+        typing 3s steps(30, end) forwards,
+        blink-caret 0.75s step-end infinite;
+    }
+
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #E30613; }
+    }
+    
+
+/* ✅ Fix: Blue text to White in Dark Mode */
+    body.dark-theme .ifa-blue {
+      color: #ffffff !important;
+    }
+
+    /* ✅ Fix: Logo turns Full White in Dark Mode */
+    body.dark-theme nav img, 
+    body.dark-theme footer img {
+      filter: brightness(0) invert(1) !important;
+      transition: filter 0.3s ease; /* ಸ್ಮೂತ್ ಆಗಿ ಬದಲಾಗಲು */
+    }
+
+
+    /* ✅ Fix: Red to Light Yellow in Dark Mode */
+    
+    /* Text Color */
+    body.dark-theme .ifa-red-text {
+      color: #fde047 !important; /* Light Yellow */
+    }
+
+    /* Background Color (Buttons) */
+    body.dark-theme .ifa-red {
+      background-color: #fde047 !important; 
+      color: #111827 !important; /* Dark text for clear visibility */
+    }
+
+    /* Button Hover Effect */
+    body.dark-theme .ifa-red-hover:hover {
+      background-color: #facc15 !important; /* Slightly darker yellow on hover */
+    }
+
+    /* Fix SVG Icons inside Yellow Buttons */
+    body.dark-theme .ifa-red svg {
+      fill: #111827 !important; /* Dark Icon */
+    }
+
+    /* Service Card Borders & Typing Cursor */
+    body.dark-theme .service-card {
+      border-color: #fde047 !important;
+    }
+    body.dark-theme .typing-container {
+      border-right-color: #fde047 !important;
+    }
+
+    /* ✅ Fix: Search Box in Dark Mode */
+    body.dark-theme .service-search-box {
+      background-color: #1f2937 !important;
+      border-color: #4b5563 !important;
+    }
+    
+    body.dark-theme .service-search-box input[type="search"] {
+      background-color: transparent !important; /* ಒಳಗಡೆ ಟ್ರಾನ್ಸ್‌ಪರೆಂಟ್ ಆಗಿರಲಿ */
+      border: none !important; /* ಎಕ್ಸ್ಟ್ರಾ ಬಾರ್ಡರ್ ಬೇಡ */
+      color: #ffffff !important; /* ಅಕ್ಷರ ಬೆಳ್ಳಗಿರಲಿ */
+      box-shadow: none !important;
+    }
+
+    body.dark-theme label[for="serviceSearch"] {
+      color: #d1d5db !important; /* Search Services ಟೆಕ್ಸ್ಟ್ ಕ್ಲಿಯರ್ ಆಗಿ ಕಾಣಲು */
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
+    
+    <!-- ✅ i-Fa Preloader -->
+<div id="ifa-preloader">
+  <img src="logo.png" alt="i-Fa Design Loading" class="preloader-logo" onerror="this.style.display='none'">
+  <div class="preloader-text"><span>i-Fa</span> Design</div>
+</div>
+
+
+
+
+
+
+
+
 
 
 <nav class="shadow-md sticky top-0 bg-white z-50">
@@ -455,8 +1109,19 @@ html {
     </div>
 
 
+
+
+
+
+
+
     <!-- ✅ Right Side Buttons -->
     <div class="flex items-center gap-2">
+
+      <!-- ✅ Dark Mode Button -->
+      <button id="themeToggle" onclick="toggleTheme()" class="text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-all shadow-sm">
+        🌙
+      </button>
       <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design" target="_blank"
          class="flex items-center justify-center w-10 h-10 ifa-red text-white rounded-lg">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
@@ -464,6 +1129,12 @@ html {
           <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
         </svg>
       </a>
+
+
+
+
+
+
 
 
       <button id="mobileMenuBtn" class="md:hidden text-black text-4xl px-2 font-black" onclick="openMobileMenu()">
@@ -474,18 +1145,41 @@ html {
 </nav>
 
 
+
+
+
+
+
+
   <!-- Hero + Calculator -->
 <!-- Hero + Calculator -->
+
+
+
+
+
+
 
 
 <section id="calculatorSection" class="ifa-blue-bg text-white">
   <div class="max-w-7xl mx-auto px-4 py-6 md:py-20">
     <div class="grid lg:grid-cols-2 gap-6 md:gap-8 items-start">
-      <div class="pt-4">
-        <h1 class="baloo text-4xl md:text-6xl font-bold mb-4 leading-tight">
-          WELCOME TO <br><span class="ifa-red-text">i-Fa</span>Design
-        </h1>
-        <p class="text-xl mb-6 text-gray-100">Wedding Card, FLEX, Business Card<br>ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. Instant Price Check ಮಾಡಿ!</p>
+               <div class="pt-4">
+            <h1 class="baloo text-4xl md:text-6xl font-bold mb-4 leading-tight">
+              WELCOME TO <br><span class="ifa-red-text">i-Fa</span>Design
+            </h1>
+            
+            <!-- ✅ ಹೊಸ Typing Animation ಲೈನ್ ಇಲ್ಲಿದೆ -->
+            <div class="h-10 mb-2">
+              <span class="typing-container text-xl md:text-2xl font-bold text-gray-200">
+                We Design Your Imagination... 🎨
+              </span>
+            </div>
+
+
+            <p class="text-xl mb-6 text-gray-100">Wedding Card, FLEX, Business Card<br>ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. Instant Price Check ಮಾಡಿ!</p>
+
+
         <div class="flex flex-wrap gap-4">
           <a href="#services" class="px-6 py-3 bg-white ifa-blue font-bold rounded-lg hover:bg-gray-200 transition-all hover:scale-105">View Services</a>
           <!-- ✅ NEW: iOS Style Toggle Button -->
@@ -498,9 +1192,21 @@ html {
       </div>
 
 
+
+
+
+
+
+
       <!-- ✅ Calculator Div ಗೆ ID Add ಮಾಡು -->
       <div id="calculatorBox" class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl transition-all">
         <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">i-Fa Smart <span class="ifa-red-text">Price Calculator .✦ ݁˖ </span></h3>
+
+
+
+
+
+
 
 
         <div class="space-y-4">
@@ -511,8 +1217,14 @@ html {
               <div class="dropdown-options" id="dropdownOptions"></div>
             </div>
             <select id="serviceType" class="hidden"></select>
-            <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ</p>
+            <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ</p>
           </div>
+
+
+
+
+
+
 
 
           <div class="input-group" id="qtyGroup">
@@ -523,6 +1235,12 @@ html {
             <input type="number" id="qtyInput" placeholder="Enter Quantity" class="w-full p-3 border rounded-lg" oninput="updateCalculator()">
             <p id="minQtyText" class="text-xs text-green-600 mt-1 font-semibold"></p>
           </div>
+
+
+
+
+
+
 
 
           <div class="input-group" id="sqftGroup" style="display: none;">
@@ -537,6 +1255,12 @@ html {
           </div>
 
 
+
+
+
+
+
+
           <div id="canvasBox" class="hidden bg-gradient-to-br from-blue-50 to-red-50 p-4 rounded-lg">
             <p class="text-xs font-bold text-purple-700 mb-2 text-center">Live Size Preview ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ಇಲ್ಲಿ ನೋಡಿ 👇🏼 </p>
             <div class="flex items-center justify-center">
@@ -547,11 +1271,25 @@ html {
         </div>
 
 
+
+
+
+
+
+
         <div class="mt-6 text-center bg-gradient-to-r from-gray-50 to-blue-50 p-4 rounded-lg">
           <p class="text-gray-600 text-sm">Estimated Price:</p>
           <p class="text-4xl font-bold text-green-600" id="priceOutput">₹0</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <button type="button" onclick="resetCalculator()" class="inline-flex w-full items-center justify-center gap-2 px-6 py-3 border border-gray-300 bg-white text-gray-900 font-bold rounded-lg transition-all hover:bg-gray-100 hover:scale-105">
+            ✨ Reset Calculator
+          </button>
+
+
+
+
           <a href="https://wa.me/919148504661" target="_blank" id="orderLink"
-             class="mt-3 inline-flex w-full items-center justify-center gap-2 px-6 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all hover:scale-105">
+             class="inline-flex w-full items-center justify-center gap-2 px-6 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all hover:scale-105">
             <span class="inline-flex w-4 h-4 shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
@@ -567,10 +1305,36 @@ html {
 </section>
 
 
+
+
+
+
+
+
   <!-- Services -->
 <section id="services" class="max-w-7xl mx-auto px-4 py-10 md:py-16 fade-in-section">
   <h2 class="baloo text-4xl font-bold text-center mb-2">ನಮ್ಮ <span class="ifa-red-text">Services</span></h2>
   <p class="text-center text-gray-600 mb-12">Design ನಿಂದ Printing ವರೆಗೆ A-Z Service</p>
+
+
+
+
+  <div class="max-w-3xl mx-auto mb-8">
+    <label for="serviceSearch" class="block text-sm font-bold text-gray-700 mb-2">Search Services</label>
+    <div class="relative service-search-box">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔎</span>
+      <input id="serviceSearch" type="search"
+             placeholder="Wedding, Sticker, Flex, Visiting Card"
+             class="w-full pl-12 pr-12 py-3 bg-transparent border-none outline-none text-gray-900"
+             oninput="filterServiceSearch()">
+      <button id="serviceSearchClear" type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900"
+              onclick="clearServiceSearch()">✕</button>
+    </div>
+    <p id="serviceSearchNoResult" class="mt-3 text-sm review-no-results hidden">No matching services found. Try "sticker" or "name sticker".</p>
+  </div>
+
+
 
 
   <!-- ✅ Mobile responsive services grid -->
@@ -578,6 +1342,12 @@ html {
        class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
   </div>
 </section>
+
+
+
+
+
+
 
 
 <!-- Why i-Fa -->
@@ -612,6 +1382,12 @@ html {
 </section>
 
 
+
+
+
+
+
+
 <!-- Contact - ✅ Desktop + Mobile Same Layout -->
 <section id="contact" class="max-w-7xl mx-auto px-4 py-16 fade-in-section">
   <div class="max-w-2xl mx-auto">
@@ -635,6 +1411,12 @@ html {
       </p>
 
 
+
+
+
+
+
+
       <!-- ✅ Buttons Same Line Same Size -->
       <div class="pt-4 grid grid-cols-2 gap-3">
         <a href="https://wa.me/919148504661" target="_blank"
@@ -649,6 +1431,12 @@ html {
         </a>
 
 
+
+
+
+
+
+
         <a href="https://maps.app.goo.gl/FZMMrbYquDXsFs6D9" target="_blank"
            class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-red-600 ifa-red-text font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105 hover:bg-red-50">
           <span>📍</span>
@@ -658,6 +1446,50 @@ html {
     </div>
   </div>
 </section>
+
+
+
+
+<!-- Customer Reviews -->
+<section id="reviews" class="max-w-7xl mx-auto px-4 py-14 fade-in-section">
+  <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+    <div class="bg-gradient-to-r from-red-600 to-pink-500 text-white p-8">
+      <h2 class="baloo text-3xl md:text-4xl font-bold mb-2">⭐ Customer Reviews</h2>
+      <p class="text-sm md:text-base opacity-90">Real feedback from happy clients. Refreshes every time with a new recommendation.</p>
+    </div>
+    <div class="p-8 md:p-10">
+      <div id="reviewCard" class="review-slider bg-gray-50 rounded-3xl p-8 md:p-10 shadow-inner transition-all duration-300 opacity-100">
+        <div id="reviewPanelA" class="review-panel review-active">
+          <p id="reviewStarsA" class="review-star text-lg mb-3">★★★★★</p>
+          <p id="reviewTextA" class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"></p>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p id="reviewerNameA" class="font-bold text-lg ifa-blue"></p>
+              <p id="reviewerRoleA" class="text-sm text-gray-500"></p>
+            </div>
+          </div>
+        </div>
+        <div id="reviewPanelB" class="review-panel review-next">
+          <p id="reviewStarsB" class="review-star text-lg mb-3">★★★★★</p>
+          <p id="reviewTextB" class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"></p>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p id="reviewerNameB" class="font-bold text-lg ifa-blue"></p>
+              <p id="reviewerRoleB" class="text-sm text-gray-500"></p>
+            </div>
+          </div>
+        </div>
+        <div id="reviewDots" class="mt-8 flex justify-center gap-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
 
 
   <!-- Footer -->
@@ -674,6 +1506,12 @@ html {
   </footer>
 
 
+
+
+
+
+
+
   <!-- ✅ Scroll To Top Button -->
   <div id="scrollTopBtn" onclick="scrollToTop()">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-bar-up" viewBox="0 0 16 16">
@@ -682,7 +1520,27 @@ html {
   </div>
 
 
+
+
+
+
+
+
 <script>
+    
+    // ✅ Preloader Logic
+window.addEventListener('load', function() {
+  const preloader = document.getElementById('ifa-preloader');
+  // 1-second delay for that premium feel
+  setTimeout(() => {
+    preloader.classList.add('hide');
+  }, 1000); 
+});
+    
+    
+    
+    
+    
 // ✅ GLOBAL MENU FUNCTIONS - Top ನಲ್ಲಿ ಇಡು
 function openMobileMenu() {
   buildMobileMenu();
@@ -694,6 +1552,12 @@ function openMobileMenu() {
 }
 
 
+
+
+
+
+
+
 function closeMobileMenu() {
   const drawer = document.getElementById('mobileMenuDrawer');
   if (drawer) {
@@ -703,12 +1567,30 @@ function closeMobileMenu() {
 }
 
 
+
+
+
+
+
+
 function buildMobileMenu() {
   const list = document.getElementById('mobileMenuList');
   if (!list) return;
 
 
+
+
+
+
+
+
   list.innerHTML = '';
+
+
+
+
+
+
 
 
   // 1. Calculator Option
@@ -729,10 +1611,22 @@ function buildMobileMenu() {
   list.appendChild(calcLi);
 
 
+
+
+
+
+
+
   // 2. Divider
   const divider = document.createElement('div');
   divider.className = 'border-t border-gray-200 my-2';
   list.appendChild(divider);
+
+
+
+
+
+
 
 
   // 3. Services
@@ -762,14 +1656,50 @@ function buildMobileMenu() {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 let rates = {};
 let currentModalServiceKey = '';
 let currentRatesString = '';
 let currentPrice = 0;
 
 
+
+
+
+
+
+
 const SHEET_ID = '1Bn7lxOxwotjnSMBwHRD8TcgBmWIfTrLGOc1HQwOLU00';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
+
+
+
+
+
+
 
 
 const serviceIcons = {
@@ -789,29 +1719,300 @@ const serviceIcons = {
 };
 
 
+
+
+const serviceSearchAliases = {
+  namesticker: 'name sticker sticker custom label',
+  vinylsticker: 'vinyl sticker sticker custom label',
+  flexprint: 'flex print banner flexprint',
+  boardstarflex: 'star flex board star-flex',
+  visitingcard: 'visiting card business card name card',
+  weddingcard: 'wedding card invite marriage card',
+  posterdesign: 'poster design print banner',
+  logodesign: 'logo design branding identity',
+  memento: 'memento gift souvenir keepsake',
+  frameworka3: 'frame a3 framework',
+  frameworka4: 'frame a4 framework',
+  frameworka5: 'frame a5 framework',
+  aipromotionvideo: 'ai promotion video marketing'
+};
+
+
+
+
+const reviews = [
+  { name: 'Yogish Kayarga', role: 'Owner: Kolimane Chapalla', text: 'Outstanding shop board design and printing quality. Professional service and timely delivery. Highly recommended!', stars: 5 },
+{ name: 'Haneef Belandoor.', role: 'Name Sticker Client', text: 'i-Fa Design delivered our name stickers for my daughter in just 10 minutes faster than expected. Quality was premium and every detail was perfect.', stars: 5 },
+  { name: 'Safwan Savanoor', role: 'A4 Frame & Flex board Client', text: 'I have ordered A4 Frame many times. Very good design and print. I also have ordered a Flex board. The print quality was outstanding.', stars: 5 },
+  { name: 'Hamza Nerol', role: 'Owner of Blossom Events', text: 'i-Fa Design always creates eye-catching posters that help promote our \'Blossom Events\' effectively. Thank you i-Fa Design!', stars: 5 },
+  { name: 'Sadik Pallathar', role: 'Birthday Sticker Customer', text: 'Beautiful and creative stickers for my daughter\'s Cradle Ceremony. A Great experience working with i-Fa Design. and quick delivery from Savanoor. Highly recommended!', stars: 5 },
+
+
+
+
+];
+let currentReviewIndex = 0;
+let reviewAutoRotate = null;
+
+
+
+
+function getRandomReviewIndex(exclude = -1) {
+  if (!reviews.length) return 0;
+  if (reviews.length === 1) return 0;
+  let next = exclude;
+  while (next === exclude) {
+    next = Math.floor(Math.random() * reviews.length);
+  }
+  return next;
+}
+
+
+
+
+let activeReviewPanel = 'A';
+
+
+
+
+function showReview(index, animate = true) {
+  if (!reviews[index]) return;
+  currentReviewIndex = index;
+  const review = reviews[index];
+  const panelA = document.getElementById('reviewPanelA');
+  const panelB = document.getElementById('reviewPanelB');
+  const activePanel = activeReviewPanel === 'A' ? panelA : panelB;
+  const nextPanel = activeReviewPanel === 'A' ? panelB : panelA;
+  const activeIds = activeReviewPanel === 'A'
+    ? ['reviewStarsA', 'reviewTextA', 'reviewerNameA', 'reviewerRoleA']
+    : ['reviewStarsB', 'reviewTextB', 'reviewerNameB', 'reviewerRoleB'];
+  const nextIds = activeReviewPanel === 'A'
+    ? ['reviewStarsB', 'reviewTextB', 'reviewerNameB', 'reviewerRoleB']
+    : ['reviewStarsA', 'reviewTextA', 'reviewerNameA', 'reviewerRoleA'];
+
+
+
+
+  const activeStars = document.getElementById(activeIds[0]);
+  const activeText = document.getElementById(activeIds[1]);
+  const activeName = document.getElementById(activeIds[2]);
+  const activeRole = document.getElementById(activeIds[3]);
+  const nextStars = document.getElementById(nextIds[0]);
+  const nextText = document.getElementById(nextIds[1]);
+  const nextName = document.getElementById(nextIds[2]);
+  const nextRole = document.getElementById(nextIds[3]);
+
+
+
+
+  if (!activePanel || !nextPanel || !activeStars || !activeText || !activeName || !activeRole || !nextStars || !nextText || !nextName || !document.getElementById('reviewCard')) return;
+
+
+
+
+  const setReviewContent = (starsEl, textEl, nameEl, roleEl) => {
+    starsEl.innerText = '★'.repeat(review.stars) + '☆'.repeat(5 - review.stars);
+    textEl.innerText = review.text;
+    nameEl.innerText = review.name;
+    roleEl.innerText = review.role;
+  };
+
+
+
+
+  if (!animate) {
+    setReviewContent(activeStars, activeText, activeName, activeRole);
+    renderReviewDots();
+    return;
+  }
+
+
+
+
+  setReviewContent(nextStars, nextText, nextName, nextRole);
+  nextPanel.classList.remove('review-out', 'review-active');
+  nextPanel.classList.add('review-in');
+  activePanel.classList.remove('review-in');
+  activePanel.classList.add('review-out');
+
+
+
+
+  requestAnimationFrame(() => {
+    nextPanel.classList.add('review-active');
+    activePanel.classList.remove('review-active');
+  });
+
+
+
+
+  setTimeout(() => {
+    activePanel.classList.remove('review-out');
+    nextPanel.classList.remove('review-in');
+    activeReviewPanel = activeReviewPanel === 'A' ? 'B' : 'A';
+    renderReviewDots();
+  }, 450);
+}
+
+
+
+
+function renderReviewDots() {
+  const dots = document.getElementById('reviewDots');
+  if (!dots) return;
+  dots.innerHTML = '';
+
+
+
+
+  reviews.forEach((_, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `w-3 h-3 rounded-full transition-all ${index === currentReviewIndex ? 'bg-red-600 scale-110' : 'bg-gray-300 hover:bg-gray-400'}`;
+    dot.onclick = () => {
+      showReview(index);
+      resetReviewAutoRotate();
+    };
+    dots.appendChild(dot);
+  });
+}
+
+
+
+
+function changeReview(direction = 1) {
+  let nextIndex = currentReviewIndex + direction;
+  if (nextIndex < 0) nextIndex = reviews.length - 1;
+  if (nextIndex >= reviews.length) nextIndex = 0;
+  showReview(nextIndex);
+}
+
+
+
+
+function resetReviewAutoRotate() {
+  if (reviewAutoRotate) clearInterval(reviewAutoRotate);
+  reviewAutoRotate = setInterval(() => changeReview(1), 12000);
+}
+
+
+
+
+function initReviewSlider() {
+  if (!reviews.length) return;
+  showReview(getRandomReviewIndex(-1), false);
+  resetReviewAutoRotate();
+}
+
+
+
+
+function clearServiceSearch() {
+  const input = document.getElementById('serviceSearch');
+  if (input) {
+    input.value = '';
+    filterServiceSearch();
+    input.focus();
+  }
+}
+
+
+
+
+function filterServiceSearch() {
+  const query = (document.getElementById('serviceSearch')?.value || '').trim().toLowerCase();
+  const cards = document.querySelectorAll('#servicesGrid .service-card');
+  let matches = 0;
+
+
+
+
+  cards.forEach(card => {
+    const text = (card.dataset.searchText || '').toLowerCase();
+    const isMatch = query === '' || text.includes(query);
+    card.style.display = isMatch ? '' : 'none';
+    card.classList.toggle('filtered-out', !isMatch);
+    if (isMatch) {
+      matches += 1;
+      card.classList.add('visible');
+    }
+  });
+
+
+
+
+  const noResult = document.getElementById('serviceSearchNoResult');
+  if (noResult) {
+    noResult.classList.toggle('hidden', matches > 0 || query === '');
+  }
+}
+
+
+
+
+
+
+
+
 async function loadFromSheet() {
   try {
     const res = await fetch(SHEET_URL, { cache: 'no-store' });
     const text = await res.text();
 
 
+
+
+
+
+
+
     if (text === currentRatesString) return;
     currentRatesString = text;
+
+
+
+
+
+
 
 
     const lines = text.split('\n').filter(l => l.trim());
     if (lines.length < 2) return;
 
 
+
+
+
+
+
+
     let newRates = {};
+
+
+
+
+
+
 
 
     lines.forEach((line, i) => {
       if (i === 0) return;
 
 
+
+
+
+
+
+
       const row = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, '').trim()) || [];
       if (!row[0] ||!row[1]) return;
+
+
+
+
+
+
 
 
       const name = row[0];
@@ -821,7 +2022,19 @@ async function loadFromSheet() {
       const imageUrl = row[4] || '';
 
 
+
+
+
+
+
+
       const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+
+
+
+
+
 
 
       newRates[key] = {
@@ -835,6 +2048,12 @@ async function loadFromSheet() {
     });
 
 
+
+
+
+
+
+
     if (Object.keys(newRates).length) {
       rates = newRates;
       buildDropdown();
@@ -845,24 +2064,54 @@ async function loadFromSheet() {
 }
 
 
+
+
+
+
+
+
 function buildDropdown() {
   const select = document.getElementById('serviceType');
   const dropdownOptions = document.getElementById('dropdownOptions');
   const dropdownSelected = document.getElementById('dropdownSelected');
 
 
+
+
+
+
+
+
   select.innerHTML = '';
   dropdownOptions.innerHTML = '';
+
+
+
+
+
+
 
 
   Object.keys(rates).forEach(key => {
     const r = rates[key];
 
 
+
+
+
+
+
+
     const opt = document.createElement('option');
     opt.value = key;
     opt.text = r.name;
     select.appendChild(opt);
+
+
+
+
+
+
 
 
     const icon = serviceIcons[key] || '🎨';
@@ -877,15 +2126,28 @@ function buildDropdown() {
       optionDiv.classList.add('selected');
       dropdownOptions.classList.remove('show');
       dropdownSelected.classList.remove('active');
+      updateStickyServiceName();
+
+
+
+
+
+
 
 
       const service = rates[key];
       if (service.hasSize) {
-        document.getElementById('widthInput').value = 1;
-        document.getElementById('heightInput').value = 1;
+        document.getElementById('widthInput').value = '';
+        document.getElementById('heightInput').value = '';
       } else {
         document.getElementById('qtyInput').value = service.min;
       }
+
+
+
+
+
+
 
 
       updateCalculator();
@@ -893,6 +2155,12 @@ function buildDropdown() {
     };
     dropdownOptions.appendChild(optionDiv);
   });
+
+
+
+
+
+
 
 
   if (Object.keys(rates).length > 0) {
@@ -904,9 +2172,15 @@ function buildDropdown() {
     document.querySelector('.dropdown-option')?.classList.add('selected');
 
 
+
+
+
+
+
+
     if (firstService.hasSize) {
-      document.getElementById('widthInput').value = 1;
-      document.getElementById('heightInput').value = 1;
+      document.getElementById('widthInput').value = '';
+      document.getElementById('heightInput').value = '';
     } else {
       document.getElementById('qtyInput').value = firstService.min;
     }
@@ -914,9 +2188,21 @@ function buildDropdown() {
   }
 
 
+
+
+
+
+
+
   buildCards();
   updateCalculator();
 }
+
+
+
+
+
+
 
 
 buildCards();
@@ -924,25 +2210,43 @@ buildCards();
   buildMobileMenu();
 
 
+
+
+
+
+
+
 function updateServiceHint(serviceKey) {
   const hint = document.getElementById('serviceHint');
   if (!hint) return;
 
 
+
+
+
+
+
+
   if (serviceKey === 'vinylsticker') {
-    hint.innerText = 'Enter Your Sticker size. ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.innerText = 'Enter Your Sticker size. ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ';
     hint.classList.remove('hidden');
   } else if (serviceKey === 'boardstarflex') {
-    hint.innerText = 'Enter Your Board size. ನಿಮ್ಮ ಬೋರ್ಡ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.innerText = 'Enter Your Board size. ನಿಮ್ಮ ಬೋರ್ಡ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ';
     hint.classList.remove('hidden');
   } else if (serviceKey === 'flexprint') {
-    hint.innerText = 'Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ';
+    hint.innerText = 'Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ';
     hint.classList.remove('hidden');
   } else {
     hint.innerText = '';
     hint.classList.add('hidden');
   }
 }
+
+
+
+
+
+
 
 
 function buildCards() {
@@ -955,6 +2259,12 @@ function buildCards() {
     } else {
       priceText = `₹${r.price}/${r.unit}`;
     }
+
+
+
+
+
+
 
 
     const imageHtml = r.imageUrl
@@ -971,9 +2281,20 @@ function buildCards() {
       : `<div class="text-2xl md:text-4xl mb-2">🎨</div>`;
 
 
+
+
+    const aliases = serviceSearchAliases[key] || '';
+    const searchText = `${r.name} ${key} ${r.unit} ${aliases}`.toLowerCase();
+    const safeSearchText = searchText.replace(/"/g, '&quot;');
+
+
+
+
     grid.innerHTML += `
       <div onclick="openServiceModal('${key}')"
            class="service-card bg-white p-2 md:p-6 rounded-lg md:rounded-xl shadow-md hover:shadow-2xl transition border-t-4 border-red-600 min-w-0"
+           data-service-key="${key}"
+           data-search-text="${safeSearchText}"
            style="transition-delay: ${index * 0.05}s">
         ${imageHtml}
         <h3 class="font-bold text-xs md:text-xl mb-1 ifa-blue truncate">${r.name}</h3>
@@ -983,8 +2304,20 @@ function buildCards() {
   });
 
 
+
+
+
+
+
+
   setTimeout(observeElements, 100);
 }
+
+
+
+
+
+
 
 
 // ✅ Open Service Modal
@@ -1088,10 +2421,19 @@ function openServiceModal(serviceKey) {
       </a>
 
 
+
+
+
+
+
+
       <div class="grid grid-cols-2 gap-3">
         <button type="button" onclick="openServiceCalculator(currentModalServiceKey)" class="px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-center transition-all hover:scale-105 shadow-lg">
           Calculate Your Price
         </button>
+
+
+
 
         <button type="button" onclick="closeServiceModal(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center transition-all hover:scale-105 shadow-lg">
           Back to Home Page
@@ -1106,14 +2448,32 @@ function openServiceModal(serviceKey) {
 }
 
 
+
+
+
+
+
+
 // ✅ Close Service Modal
 function closeServiceModal(skipHistory = false) {
   const modal = document.getElementById('serviceModal');
   if (!modal.classList.contains('show')) return;
 
 
+
+
+
+
+
+
   modal.classList.remove('show');
   document.body.style.overflow = ''; // Enable Scroll
+
+
+
+
+
+
 
 
   if (!skipHistory && window.history.state && window.history.state.modalOpen) {
@@ -1122,11 +2482,23 @@ function closeServiceModal(skipHistory = false) {
   }
 
 
+
+
+
+
+
+
   // Clear Content After Animation
   setTimeout(() => {
     document.getElementById('modalBody').innerHTML = '';
   }, 500);
 }
+
+
+
+
+
+
 
 
 // ✅ ESC Key Close
@@ -1137,6 +2509,12 @@ document.addEventListener('keydown', (e) => {
 });
 
 
+
+
+
+
+
+
 window.addEventListener('popstate', (event) => {
   const modal = document.getElementById('serviceModal');
   if (modal && modal.classList.contains('show')) {
@@ -1145,9 +2523,21 @@ window.addEventListener('popstate', (event) => {
 });
 
 
+
+
+
+
+
+
 // ✅ NEW: Image Optimizer Function
 function getOptimizedImage(url) {
   if (!url) return '';
+
+
+
+
+
+
 
 
   // Imgur Images Compress ಮಾಡು
@@ -1156,10 +2546,22 @@ function getOptimizedImage(url) {
   }
 
 
+
+
+
+
+
+
   // Unsplash Images Compress ಮಾಡು
   if (url.includes('unsplash.com')) {
     return url + '&w=300&q=80&auto=format'; // 300px Width, 80% Quality
   }
+
+
+
+
+
+
 
 
   // Google Drive Images Compress ಮಾಡು
@@ -1169,13 +2571,31 @@ function getOptimizedImage(url) {
   }
 
 
+
+
+
+
+
+
   return url;
 }
+
+
+
+
+
+
 
 
 function updateCalculator() {
   const serviceKey = document.getElementById('serviceType').value;
   const service = rates[serviceKey];
+
+
+
+
+
+
 
 
   const qtyGroup = document.getElementById('qtyGroup');
@@ -1184,8 +2604,20 @@ function updateCalculator() {
   const minQtyText = document.getElementById('minQtyText');
 
 
+
+
+
+
+
+
   let total = 0;
   let msg = '';
+
+
+
+
+
+
 
 
   if (!service) {
@@ -1195,6 +2627,12 @@ function updateCalculator() {
   }
 
 
+
+
+
+
+
+
   if (service.hasSize) {
     qtyGroup.style.display = 'none';
     sqftGroup.style.display = 'block';
@@ -1202,20 +2640,37 @@ function updateCalculator() {
     minQtyText.innerText = '';
 
 
+
+
+
+
+
+
     const width = parseFloat(document.getElementById('widthInput').value) || 0;
     const height = parseFloat(document.getElementById('heightInput').value) || 0;
     const sqft = width * height;
-
-
-    total = Math.ceil(service.price * sqft);
-
-
     document.getElementById('unitRateSqft').innerText = `Rate: ₹${service.price}/sqft`;
-    document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
 
 
-    msg = `Hi i-Fa, I need ${service.name} - ${width}ft × ${height}ft (${sqft.toFixed(1)} sqft). Price: ₹${total}`;
-    drawCanvas(width, height);
+
+
+    if (width <= 0 || height <= 0) {
+      total = 0;
+      document.getElementById('sqftDisplay').innerText = 'Enter width and height to see area';
+      msg = `Hi i-Fa, I need ${service.name}. Please add size details.`;
+      drawCanvas(0, 0);
+    } else {
+      total = Math.ceil(service.price * sqft);
+      document.getElementById('sqftDisplay').innerText = `Total: ${sqft.toFixed(1)} Sqft`;
+      msg = `Hi i-Fa, I need ${service.name} - ${width}ft × ${height}ft (${sqft.toFixed(1)} sqft). Price: ₹${total}`;
+      drawCanvas(width, height);
+    }
+
+
+
+
+
+
 
 
   } else {
@@ -1224,12 +2679,27 @@ function updateCalculator() {
     canvasBox.classList.add('hidden');
 
 
+
+
+
+
+
+
     const qtyInput = document.getElementById('qtyInput');
     qtyInput.min = service.min;
 
+
+
+
     const qty = parseFloat(qtyInput.value) || 0;
 
+
+
+
     minQtyText.innerText = `Minimum: ${service.min} ${service.unit === 'qty'? 'Qty' : service.unit}`;
+
+
+
 
     if (qty > 0 && qty < service.min) {
       minQtyText.innerHTML = `⚠️ Minimum Quantity ${service.min} Required`;
@@ -1244,6 +2714,9 @@ function updateCalculator() {
       qtyInput.style.borderColor = '';
     }
 
+
+
+
     if (service.min > 1) {
       total = Math.ceil((qty / service.min) * service.price);
       document.getElementById('unitRate').innerText = `Rate: ₹${service.price}/${service.min} Qty`;
@@ -1256,9 +2729,45 @@ function updateCalculator() {
   }
 
 
+
+
+
+
+
+
   animatePrice(total);
   document.getElementById('orderLink').href = `https://wa.me/919148504661?text=${encodeURIComponent(msg)}`;
 }
+
+
+
+
+function resetCalculator() {
+  const serviceKey = document.getElementById('serviceType')?.value;
+  const service = rates[serviceKey];
+  if (!service) return;
+
+
+
+
+  if (service.hasSize) {
+    document.getElementById('widthInput').value = '';
+    document.getElementById('heightInput').value = '';
+  } else {
+    document.getElementById('qtyInput').value = service.min || 1;
+  }
+
+
+
+
+  updateCalculator();
+}
+
+
+
+
+
+
 
 
 // ✅ ULTRA SMOOTH Canvas Animation
@@ -1268,11 +2777,23 @@ function drawCanvas(w, h) {
   if (animationFrame) cancelAnimationFrame(animationFrame);
 
 
+
+
+
+
+
+
   const canvas = document.getElementById('canvasPreview');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const maxW = 180, maxH = 80;
   const targetW = w, targetH = h;
+
+
+
+
+
+
 
 
   function animate() {
@@ -1281,12 +2802,30 @@ function drawCanvas(w, h) {
     const damping = 0.8;
 
 
+
+
+
+
+
+
     const dw = targetW - currentW;
     const dh = targetH - currentH;
 
 
+
+
+
+
+
+
     currentW += dw * spring;
     currentH += dh * spring;
+
+
+
+
+
+
 
 
     if (Math.abs(dw) < 0.01 && Math.abs(dh) < 0.01) {
@@ -1295,9 +2834,21 @@ function drawCanvas(w, h) {
     }
 
 
+
+
+
+
+
+
     const ratio = Math.min(maxW / Math.max(currentW, 0.1), maxH / Math.max(currentH, 0.1));
     const drawW = currentW * ratio, drawH = currentH * ratio;
     const x = (200 - drawW) / 2, y = (100 - drawH) / 2;
+
+
+
+
+
+
 
 
     ctx.clearRect(0, 0, 200, 100);
@@ -1305,10 +2856,22 @@ function drawCanvas(w, h) {
     ctx.fillRect(x, y, drawW, drawH);
 
 
+
+
+
+
+
+
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px Poppins';
     ctx.textAlign = 'center';
     ctx.fillText(`${currentW.toFixed(1)}' × ${currentH.toFixed(1)}'`, 100, 55);
+
+
+
+
+
+
 
 
     if (currentW!== targetW || currentH!== targetH) {
@@ -1319,6 +2882,12 @@ function drawCanvas(w, h) {
 }
 
 
+
+
+
+
+
+
 // ✅ Smooth Price Counter Animation
 function animatePrice(newPrice) {
   const priceEl = document.getElementById('priceOutput');
@@ -1327,17 +2896,41 @@ function animatePrice(newPrice) {
   const startTime = performance.now();
 
 
+
+
+
+
+
+
   function update(currentTime) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
+
+
+
+
+
+
 
 
     // Easing function
     const easeOut = 1 - Math.pow(1 - progress, 3);
 
 
+
+
+
+
+
+
     currentPrice = Math.floor(startPrice + (newPrice - startPrice) * easeOut);
     priceEl.innerText = '₹' + currentPrice;
+
+
+
+
+
+
 
 
     if (progress < 1) {
@@ -1345,18 +2938,38 @@ function animatePrice(newPrice) {
     } else {
       currentPrice = newPrice;
       priceEl.innerText = '₹' + newPrice;
+      updateStickyPrice();
+      updateStickyServiceName();
     }
   }
+
+
+
+
+
+
 
 
   requestAnimationFrame(update);
 }
 
 
+
+
+
+
+
+
 document.getElementById('dropdownSelected').addEventListener('click', function() {
   document.getElementById('dropdownOptions').classList.toggle('show');
   this.classList.toggle('active');
 });
+
+
+
+
+
+
 
 
 document.addEventListener('click', function(e) {
@@ -1366,6 +2979,12 @@ document.addEventListener('click', function(e) {
     document.getElementById('dropdownSelected').classList.remove('active');
   }
 });
+
+
+
+
+
+
 
 
 // ✅ Scroll Animations
@@ -1379,10 +2998,22 @@ function observeElements() {
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
 
+
+
+
+
+
+
   document.querySelectorAll('.service-card,.fade-in-section').forEach(el => {
     observer.observe(el);
   });
 }
+
+
+
+
+
+
 
 
 // ✅ Scroll To Top Button
@@ -1396,21 +3027,45 @@ window.onscroll = function() {
 };
 
 
+
+
+
+
+
+
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+
+
+
+
+
 
 
 loadFromSheet();
 setInterval(loadFromSheet, 60000);
 
 
+
+
+
+
+
+
 // ✅ Optimized Toggle - No Lag
 let isAnimating = false;
 
 
+
+
+
+
+
+
 function toggleCalculator() {
-  if (isAnimating) return; // Prevent Spam Click
+  if (isAnimating) return; 
   isAnimating = true;
  
   const calc = document.getElementById('calculatorBox');
@@ -1419,7 +3074,6 @@ function toggleCalculator() {
   const button = document.getElementById('toggleCalcBtn');
   const isMobile = window.matchMedia('(max-width: 1023px)').matches;
  
-  // Use requestAnimationFrame for 60fps
   requestAnimationFrame(() => {
     button.style.transform = 'scale(0.95)';
    
@@ -1437,10 +3091,7 @@ function toggleCalculator() {
           btn.innerText = 'Hide Price';
           if (btnIcon) btnIcon.innerText = '⬆️';
           setTimeout(() => {
-            calc.scrollIntoView({
-              behavior: 'smooth',
-              block: 'center'
-            });
+            calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
             isAnimating = false;
           }, 300);
         });
@@ -1449,29 +3100,26 @@ function toggleCalculator() {
         btn.innerText = 'Check Price';
         if (btnIcon) btnIcon.innerText = '🔢';
         calc.classList.remove('mobile-open');
-        setTimeout(() => {
-          isAnimating = false;
-        }, 450);
+
+        // ✅ Sticky Bar ಕೂಡ ಹೈಡ್ ಮಾಡು & ಟ್ರ್ಯಾಕರ್ ರಿಸೆಟ್ ಮಾಡು
+        window.userTouchedCalc = false;
+        document.getElementById('stickyPriceBar').classList.remove('show');
+
+        setTimeout(() => { isAnimating = false; }, 450);
       }
     } else {
+      // Desktop Logic
       const isHidden = calc.classList.contains('calculator-hidden') || window.getComputedStyle(calc).display === 'none';
       if (isHidden) {
         // SHOW
         calc.style.display = 'block';
-       
-        // Force GPU Layer
         calc.style.transform = 'translateZ(0)';
-       
         requestAnimationFrame(() => {
           calc.classList.remove('calculator-hidden');
           btn.innerText = 'Hide Calculator';
           if(btnIcon) btnIcon.innerText = '👆';
-         
           setTimeout(() => {
-            calc.scrollIntoView({
-              behavior: 'smooth',
-              block: 'center'
-            });
+            calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
             isAnimating = false;
           }, 300);
         });
@@ -1480,11 +3128,15 @@ function toggleCalculator() {
         btn.innerText = 'Check Price';
         if(btnIcon) btnIcon.innerText = '🔢';
         calc.classList.add('calculator-hidden');
-       
+        
+        // ✅ Desktop ನಲ್ಲೂ Sticky Bar ಹೈಡ್ ಮಾಡು 
+        window.userTouchedCalc = false;
+        document.getElementById('stickyPriceBar').classList.remove('show');
+
         setTimeout(() => {
           calc.style.display = 'none';
           isAnimating = false;
-        }, 500); // Reduced from 600ms
+        }, 500); 
       }
     }
   });
@@ -1492,57 +3144,123 @@ function toggleCalculator() {
 
 
 
+
+
+
+
+
+
+
+
+
 function openServiceCalculator(serviceKey) {
+
+
+
 
   closeServiceModal();
 
+
+
+
   setTimeout(() => {
+
+
+
 
     const serviceSelect = document.getElementById('serviceType');
 
+
+
+
     if (serviceSelect && rates[serviceKey]) {
 
+
+
+
       serviceSelect.value = serviceKey;
+
+
+
 
       const service = rates[serviceKey];
       const icon = serviceIcons[serviceKey] || '🎨';
 
+
+
+
       document.getElementById('dropdownSelected').innerHTML =
         `${icon} ${service.name}`;
 
+
+
+
       if (service.hasSize) {
-        document.getElementById('widthInput').value = 1;
-        document.getElementById('heightInput').value = 1;
+        document.getElementById('widthInput').value = '';
+        document.getElementById('heightInput').value = '';
       } else {
         document.getElementById('qtyInput').value = service.min || 1;
       }
+
+
+
 
       updateServiceHint(serviceKey);
       updateCalculator();
     }
 
+
+
+
     const calcBox = document.getElementById('calculatorBox');
 
+
+
+
     if (window.innerWidth < 1024) {
+
+
+
 
       if (!calcBox.classList.contains('mobile-open')) {
         toggleCalculator();
       }
 
+
+
+
     } else {
+
+
+
 
       calcBox.style.display = 'block';
       calcBox.classList.remove('calculator-hidden');
 
+
+
+
     }
+
+
+
 
     calcBox.scrollIntoView({
       behavior: 'smooth',
       block: 'center'
     });
 
+
+
+
   }, 300);
 }
+
+
+
+
+
+
 
 
 function blinkToggleButtonOnce() {
@@ -1552,15 +3270,33 @@ function blinkToggleButtonOnce() {
   if (localStorage.getItem('ifaCalcBlinkDone')) return;
 
 
+
+
+
+
+
+
   const originalBg = '#FFEB3B';
   const blinkBg = '#FECACA';
   let count = 0;
   const maxCount = 6;
 
 
+
+
+
+
+
+
   button.style.backgroundColor = originalBg;
   button.style.borderColor = originalBg;
   button.style.color = '#1B3A6B';
+
+
+
+
+
+
 
 
   const interval = setInterval(() => {
@@ -1578,19 +3314,83 @@ function blinkToggleButtonOnce() {
 }
 
 
-window.addEventListener('load', blinkToggleButtonOnce);
 
 
 
 
 
 
+// ✅ Sticky Price Bar Logic
+let scrollForStickyBar = false;
 
 
 
 
+function updateStickyServiceName() {
+  const serviceSelect = document.getElementById('serviceType');
+  const stickyServiceName = document.getElementById('stickyServiceName');
+  
+  if (!serviceSelect || !stickyServiceName) return;
+  
+  const selectedKey = serviceSelect.value;
+  if (selectedKey && rates[selectedKey]) {
+    const serviceName = rates[selectedKey].name;
+    stickyServiceName.innerText = serviceName;
+  } else {
+    stickyServiceName.innerText = 'Select Service';
+  }
+}
 
 
+
+
+// ✅ 1. ಯೂಸರ್ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಮುಟ್ಟಿದ್ದಾರಾ ಅಂತ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು
+window.userTouchedCalc = false;
+
+// ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಒಳಗೆ ಟೈಪ್ ಮಾಡಿದಾಗ ಅಥವಾ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ಟ್ರೂ ಆಗುತ್ತೆ
+document.getElementById('calculatorBox').addEventListener('input', () => { window.userTouchedCalc = true; });
+document.getElementById('calculatorBox').addEventListener('click', () => { window.userTouchedCalc = true; });
+
+// ✅ 2. ಅಪ್‌ಡೇಟ್ ಆದ Sticky Price ಲಾಜಿಕ್
+function updateStickyPrice() {
+  const priceOutput = document.getElementById('priceOutput');
+  const stickyPriceValue = document.getElementById('stickyPriceValue');
+  const stickyBar = document.getElementById('stickyPriceBar');
+  
+  if (!priceOutput || !stickyPriceValue || !stickyBar) return;
+
+  const priceText = priceOutput.innerText || '₹0';
+  const priceNum = parseInt(priceText.replace(/₹|,/g, '')) || 0;
+  
+  stickyPriceValue.innerText = priceText;
+
+  // ಬೆಲೆ 0 ಇದ್ರೆ, ಅಥವಾ ಯೂಸರ್ ಇನ್ನು ಏನೂ ಟೈಪ್/ಸೆಲೆಕ್ಟ್ ಮಾಡಿಲ್ಲ ಅಂದ್ರೆ ಹೈಡ್ ಮಾಡು!
+  if (priceNum === 0 || !window.userTouchedCalc) {
+    stickyBar.classList.remove('show');
+  } else {
+    stickyBar.classList.add('show');
+  }
+}
+
+
+
+
+function handleStickyBarScroll() {
+  const scrollPos = window.scrollY || document.documentElement.scrollTop;
+  scrollForStickyBar = scrollPos >= 300;
+  updateStickyPrice();
+}
+
+
+
+
+window.addEventListener('scroll', handleStickyBarScroll, { passive: true });
+window.addEventListener('load', () => {
+  blinkToggleButtonOnce();
+  initReviewSlider();
+  updateStickyPrice();
+  handleStickyBarScroll();
+});
 
 
 // Service Modal Open ಆದ್ರೆ Menu Close ಮಾಡು
@@ -1601,12 +3401,34 @@ openServiceModal = function(key) {
 };
 
 
+// ✅ Dark Mode Logic
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.getElementById('themeToggle');
+  body.classList.toggle('dark-theme');
+  
+  if (body.classList.contains('dark-theme')) {
+    btn.innerText = '☀️'; // ಸೂರ್ಯನ ಐಕಾನ್
+    localStorage.setItem('theme', 'dark'); // ಕಸ್ಟಮರ್ ಚಾಯ್ಸ್ ಸೇವ್ ಮಾಡು
+  } else {
+    btn.innerText = '🌙'; // ಚಂದ್ರನ ಐಕಾನ್
+    localStorage.setItem('theme', 'light');
+  }
+}
+
+// ಪೇಜ್ ಲೋಡ್ ಆದಾಗ ಹಳೇ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇದೆಯಾ ಚೆಕ್ ಮಾಡು
+window.addEventListener('load', () => {
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    document.getElementById('themeToggle').innerText = '☀️';
+  }
+});
+
+
+
+
+
 </script>
-
-
-
-
-
 
 <!-- ✅ Service Detail Modal - iOS 26 Style -->
 <div id="serviceModal" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-500">
@@ -1614,8 +3436,20 @@ openServiceModal = function(key) {
   <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeServiceModal()"></div>
 
 
+
+
+
+
+
+
   <!-- Modal Content -->
   <div id="modalContent" class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[90vh] bg-white md:rounded-3xl overflow-hidden transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500">
+
+
+
+
+
+
 
 
     <!-- Close Button -->
@@ -1624,12 +3458,44 @@ openServiceModal = function(key) {
     </button>
 
 
+
+
+
+
+
+
     <!-- Modal Body - Dynamic Content -->
     <div id="modalBody" class="h-full overflow-y-auto">
       <!-- Content Load ಆಗುತ್ತೆ ಇಲ್ಲಿ -->
     </div>
   </div>
 </div>
+
+
+
+
+
+
+
+
+<!-- ✅ Sticky Price Bar Mobile -->
+<div id="stickyPriceBar" class="sticky-bar-container">
+  <div class="sticky-bar-content">
+    <div class="sticky-price-left">
+      <span class="sticky-price-label" id="stickyServiceName">Select Service</span>
+      <span id="stickyPriceValue" class="sticky-price-value">₹0</span>
+    </div>
+    <button id="stickyOrderBtn" class="sticky-order-btn" onclick="document.getElementById('orderLink').click();">
+      Order Now 
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+          <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+        </svg>
+    </button>
+  </div>      
+</div>
+
+
 
 
 <div id="mobileMenuDrawer" class="fixed top-0 right-0 h-full w-0 bg-white shadow-2xl z-[90] transition-all duration-300 overflow-hidden md:hidden">
@@ -1643,3 +3509,12 @@ openServiceModal = function(key) {
 </div>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
