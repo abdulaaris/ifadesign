@@ -1,0 +1,1024 @@
+
+#priceOutput {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: #16A34A; /* Green */
+  letter-spacing: 0px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+
+
+
+
+
+
+
+
+    /* ✅ Premium i-Fa Preloader */
+    #ifa-preloader {
+      position: fixed;
+      inset: 0;
+      background: #ebebeb;
+      z-index: 99999; /* ಎಲ್ಲದಕ್ಕಿಂತ ಮೇಲೆ ಕಾಣಲು */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.6s;
+    }
+    #ifa-preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader-logo {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      animation: pulse-logo 1.5s infinite ease-in-out;
+    }
+    .preloader-text {
+      margin-top: 15px;
+      font-family: 'Baloo Tamma 2', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1B3A6B; /* ifa-blue */
+      letter-spacing: 1px;
+    }
+    .preloader-text span {
+      color: #E30613; /* ifa-red */
+    }
+    @keyframes pulse-logo {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 10px rgba(227,6,19,0.3)); }
+      100% { transform: scale(0.9); opacity: 0.8; }
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    body { font-family: 'Poppins', sans-serif; }
+  .baloo { font-family: 'Baloo Tamma 2', cursive; }
+  .ifa-red { background-color: #E30613; }
+  .ifa-red-hover:hover { background-color: #B8050F; }
+  .ifa-blue { color: #1B3A6B; }
+  .ifa-red-text { color: #f00505; }
+  .ifa-blue-bg { background-color: #1B3A6B; }
+
+
+
+
+
+
+
+
+    /* ✅ ULTRA SMOOTH Canvas */
+    #canvasPreview {
+      background: #ffffff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Custom Dropdown Smooth Slide */
+ .custom-dropdown {
+      position: relative;
+      width: 100%;
+    }
+ .dropdown-selected {
+      background: white;
+      color: #1f2937;
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ .dropdown-selected:hover {
+      border-color: #E30613;
+      box-shadow: 0 4px 12px rgba(227, 6, 19, 0.15);
+      transform: translateY(-1px);
+    }
+ .dropdown-selected:after {
+      content: "▼";
+      font-size: 12px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      color: #6b7280;
+    }
+ .dropdown-selected.active:after {
+      transform: rotate(180deg);
+      color: #E30613;
+    }
+ .dropdown-options {
+      position: absolute;
+      background: white;
+      top: 110%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.3s ease,
+                  transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ .dropdown-options.show {
+      max-height: 300px;
+      opacity: 1;
+      overflow-y: auto;
+      transform: translateY(0);
+    }
+ .dropdown-option {
+      color: #0a1444;
+      padding: 14px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #f3f4f6;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+ .dropdown-option:hover {
+      background: #344e77;
+      color: #d9ff00;
+      padding-left: 20px;
+    }
+
+
+
+
+
+
+
+
+ .dropdown-option:last-child {
+      border-bottom: none;
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Calculator Smooth Resize */
+    #canvasBox {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: top;
+      overflow: hidden;
+    }
+    #canvasBox.hidden {
+      max-height: 0;
+      opacity: 0;
+      padding: 0;
+      margin: 0;
+      transform: scaleY(0);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Service Cards Smooth Hover + Scroll Reveal */
+ .service-card {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+ .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ .service-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+
+
+
+ .service-card.filtered-out {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      max-height: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
+
+
+
+#servicesGrid {
+      grid-auto-flow: row dense;
+    }
+
+
+
+
+input[type="search"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button {
+      display: none;
+    }
+
+
+
+
+ .service-search-box {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      transition: all 0.25s ease;
+    }
+ .service-search-box:focus-within {
+      border-color: #E30613;
+      box-shadow: 0 17px 35px rgba(227, 6, 19, 0.14);
+    }
+ .review-slider {
+      position: relative;
+      overflow: hidden;
+      min-height: 180px;
+    }
+ .review-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      opacity: 0;
+      transform: translateX(100%);
+      padding: 0;
+    }
+ .review-active {
+      opacity: 1;
+      transform: translateX(0);
+      position: relative;
+    }
+ .review-out {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+ .review-in {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+ .review-in.review-active {
+      transform: translateX(0);
+      opacity: 1;
+      position: relative;
+    }
+ .review-star {
+      color: #F59E0B;
+    }
+ .review-button {
+      transition: transform 0.2s ease;
+    }
+ .review-button:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+ .review-no-results {
+      color: #9ca3af;
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Scroll To Top Button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 99;
+      background: #E30613;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.8);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
+    }
+    #scrollTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    #scrollTopBtn:hover {
+      background: #B8050F;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 24px rgba(227, 6, 19, 0.5);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Input Fields Smooth Focus */
+    input[type="number"] {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    input[type="number"]:focus {
+      border-color: #E30613;
+      box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.1);
+      outline: none;
+      transform: scale(1.01);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Section Fade In */
+ .fade-in-section {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+ .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ Price Counter Animation */
+    #priceOutput {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+
+
+
+
+
+
+
+    /* ✅ iOS 26 Optimized Calculator Animation - No Lag */
+#calculatorBox {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.4s ease,
+              max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
+
+
+
+
+
+
+#calculatorBox.calculator-hidden {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: scaleY(0.95) translateY(-10px);
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+/* ✅ Remove Blur - Lag Fix */
+#calculatorBox.calculator-hidden * {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+
+
+
+
+
+
+
+/* ✅ Button Pulse Animation */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+
+
+
+
+
+
+
+/* ✅ Service Modal Animations */
+#serviceModal.show {
+  opacity: 1!important;
+  pointer-events: auto!important;
+}
+
+
+
+
+
+
+
+
+#services {
+  scroll-margin-top: 6rem;
+}
+
+
+
+
+
+
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+
+
+
+
+
+#serviceModal.show #modalContent {
+  transform: translateY(0)!important;
+}
+
+
+
+
+
+
+
+
+@media (min-width: 768px) {
+  #serviceModal #modalContent {
+    opacity: 0;
+    visibility: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%) scale(0.95);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+
+
+
+
+
+
+
+  #serviceModal.show #modalContent {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+
+
+
+
+
+
+
+  #serviceModal #modalBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+  }
+}
+
+
+
+
+
+
+
+
+/* ✅ Modal Content Scroll Smooth */
+#modalBody {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+
+
+
+
+
+
+/* ✅ Service Card Hover Effect */
+.service-card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+
+
+
+
+
+
+.service-card:active {
+  transform: scale(0.98);
+}
+
+
+
+
+
+
+
+
+    /* User requests: calculator color and placeholder styling */
+    #calculatorBox {
+      background-color: #FFE0C5 !important;
+      color: #111827;
+    }
+
+
+
+
+
+
+
+
+    #qtyGroup, #sqftGroup {
+      /* keep groups subtle; user previously wanted light yellow, keep slight padding */
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+
+
+
+
+
+
+
+    /* Placeholder color for quantity and size inputs */
+    #qtyInput::placeholder,
+    #widthInput::placeholder,
+    #heightInput::placeholder {
+      color: #8CC7C4;
+      opacity: 1; /* ensure visible */
+    }
+
+
+
+
+
+
+
+
+    @media (max-width: 1023px) {
+      #calculatorBox {
+        display: block !important;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+      }
+      #calculatorBox.mobile-open {
+        max-height: 2500px;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      #toggleCalcBtn {
+        background-color: #FFEB3B !important;
+        border-color: #FCD34D !important;
+        color: #1F2937 !important;
+      }
+      #toggleCalcBtn:hover {
+        background-color: #FCD34D !important;
+        color: #111827 !important;
+      }
+
+
+
+
+
+
+
+
+      #calculatorSection {
+        padding-bottom: 1.25rem;
+      }
+      #calculatorSection .grid {
+        gap: 1rem !important;
+      }
+      #calculatorSection .flex.flex-wrap {
+        gap: 0.75rem;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Mobile Menu Drawer */
+#mobileMenuDrawer.open {
+  width: 280px;
+}
+#mobileMenuList li {
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#mobileMenuList li:hover {
+  background: #344e77;
+  color: #d9ff00;
+  padding-left: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#mobileMenuDrawer.open { width: 280px; }
+#mobileMenuList li {
+  padding: 14px 16px; border-radius: 10px; cursor: pointer;
+  font-weight: 600; transition: all 0.2s;
+  display: flex; align-items: center; gap: 10px;
+}
+#mobileMenuList li:hover {
+  background: #344e77; color: #d9ff00; padding-left: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#mobileMenuList {
+  -webkit-overflow-scrolling: touch; /* iOS Smooth Scroll */
+  scrollbar-width: thin; /* Firefox */
+}
+#mobileMenuList::-webkit-scrollbar {
+  width: 6px;
+}
+#mobileMenuList::-webkit-scrollbar-thumb {
+  background: #E30613;
+  border-radius: 10px;
+}
+
+
+
+
+/* ✅ Sticky Price Bar - Mobile Only */
+#stickyPriceBar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding-top: max(8px, env(safe-area-inset-top));
+  display: none;
+}
+
+
+
+
+#stickyPriceBar.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+
+
+@media (max-width: 768px) {
+  #stickyPriceBar {
+    display: block;
+  }
+
+
+
+
+  .sticky-bar-content {
+    height: 70px;
+    background: #f8eade;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+
+
+
+  .sticky-price-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+
+
+
+  .sticky-price-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+
+
+
+  .sticky-price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0a0c0b;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+
+
+
+  .sticky-order-btn {
+    height: 50px;
+    padding: 0 16px;
+    background-color: #066b02;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+
+
+
+  .sticky-order-btn:active {
+    background-color: #B8050F;
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(227, 6, 19, 0.2);
+  }
+
+
+
+
+  @supports (padding: max(0px)) {
+    .sticky-bar-content {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+  }
+}
+
+
+
+
+@media (min-width: 769px) {
+  #stickyPriceBar {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+    /* ✅ Simple Typing Effect */
+    .typing-container {
+      display: inline-block;
+      overflow: hidden; 
+      white-space: nowrap; 
+      border-right: 3px solid #E30613; /* i-Fa Red Cursor */
+      width: 0;
+      animation: 
+        typing 3s steps(30, end) forwards,
+        blink-caret 0.75s step-end infinite;
+    }
+
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #E30613; }
+    }
+    
+
+
+
+    
+
+
+    
+
+
+
+/* ✅ Canvas Side-by-Side Mobile Fix */
+    #canvasBox {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: left center;
+    }
+    #canvasBox.hidden {
+      max-width: 0 !important;
+      width: 0 !important;
+      opacity: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      transform: scaleX(0);
+      overflow: hidden;
+    }
+
+
+    /* ✅ WhatsApp Modal Animations */
+    #waModal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #waModal.show #waModalContent {
+      transform: scale(1) translateY(0);
+    }
+    
+    
+
+    /* ✅ WhatsApp Modal Animations (Forced Visibility) */
+    #waModal.show {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      z-index: 999999 !important;
+    }
+    #waModal.show #waModalContent {
+      transform: scale(1) translateY(0) !important;
+    }
+
+
+
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e6ff04;
+  color: rgb(230, 0, 0);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 10;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+
+  
