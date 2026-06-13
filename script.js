@@ -54,6 +54,18 @@ function buildMobileMenu() {
 
   const calcLi = document.createElement('li');
   calcLi.innerHTML = `<span class="text-xl">🔢</span><span>Price Calculator</span>`;
+  calcLi.onclick = function() {
+    closeMobileMenu();
+    setTimeout(function() {
+      const calcBox = document.getElementById('calculatorBox');
+      const isMobile = window.innerWidth < 1024;
+      if (isMobile && !calcBox.classList.contains('mobile-open')) {
+        toggleCalculator();
+      } else if(calcBox){
+        calcBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    },300);
+  };
   list.appendChild(calcLi);
 
   const divider = document.createElement('div');
@@ -454,7 +466,8 @@ async function loadFromSheet() {
         unit: unit,
         min: min,
         hasSize: unit === 'sqft',
-        imageUrl: imageUrl
+        imageUrl: imageUrl,
+        gallery: row.slice(5,13).filter(v => v && v.trim())
       };
     });
 
@@ -831,6 +844,9 @@ if (serviceKey === 'flexprint') {
         </p>
       </div>
      
+      <!-- Gallery Button -->
+      ${service.gallery && service.gallery.length ? `<button type="button" onclick="openGalleryModal('${serviceKey}')" class="block w-full px-6 py-3 bg-purple-600 text-white font-bold rounded-xl text-center mb-4">👀 View More Designs</button>` : ''}
+
       <!-- WhatsApp Button -->
       <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(service.name)}. Price: ${encodeURIComponent(priceText)}"
          target="_blank"
@@ -1974,3 +1990,83 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 
 
+
+
+
+function openGalleryModal(serviceKey){
+ const service=rates[serviceKey];
+ if(!service || !service.gallery || !service.gallery.length) return;
+
+ let html=`\n <div id="galleryOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;padding:15px;overflow:auto;opacity:0;transition:opacity .35s ease">
+  <div id="galleryBox" style="max-width:1100px;margin:20px auto;background:#fff;border-radius:20px;padding:20px;transform:translateY(40px) scale(.95);opacity:0;transition:all .4s ease">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+    <h2 style="font-size:28px;font-weight:bold">${service.name} Designs</h2>
+    <button onclick="closeGalleryModal()" style="background:#e30613;color:#fff;border:none;padding:10px 16px;border-radius:10px">✕ Close</button>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+ `;
+
+ service.gallery.forEach((img,i)=>{
+   html+=`
+   <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.12);animation:fadeIn .4s ease ${i*0.08}s both">
+    <img src="${img}" style="width:100%;height:220px;object-fit:cover">
+    <div style="padding:12px">
+      <button onclick="orderGalleryDesign('${service.name}','Design ${i+1}')" style="width:100%;background:#25D366;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold">
+      Order on WhatsApp
+      </button>
+    </div>
+   </div>`;
+ });
+
+ html+=`</div></div></div>`;
+ document.body.insertAdjacentHTML('beforeend',html);
+ setTimeout(()=>{
+   const ov=document.getElementById('galleryOverlay');
+   const bx=document.getElementById('galleryBox');
+   if(ov) ov.style.opacity='1';
+   if(bx){bx.style.opacity='1';bx.style.transform='translateY(0) scale(1)';}
+ },20);
+}
+
+function closeGalleryModal(){
+ const g=document.getElementById('galleryOverlay');
+ const b=document.getElementById('galleryBox');
+ if(!g) return;
+ g.style.opacity='0';
+ if(b){b.style.opacity='0';b.style.transform='translateY(40px) scale(.95)';}
+ setTimeout(()=>g.remove(),350);
+}
+
+function orderGalleryDesign(serviceName,designName){
+ if(typeof openWaModal==='function'){
+   openWaModal(serviceName + ' - ' + designName);
+ }
+}
+
+function openGalleryPage(serviceKey){
+ const service=rates[serviceKey];
+ if(!service) return;
+ localStorage.setItem('ifaGallery', JSON.stringify({name:service.name,gallery:service.gallery||[]}));
+ window.location.href='#gallery-modal';
+}
+
+
+window.addEventListener('load', function() {
+  const pendingOrder = localStorage.getItem('ifaPendingOrder');
+  if (pendingOrder) {
+    localStorage.removeItem('ifaPendingOrder');
+    setTimeout(() => {
+      if (typeof openWaModal === 'function') {
+        openWaModal(pendingOrder);
+      }
+    }, 1200);
+  }
+});
+
+window.addEventListener('load',()=>{
+ const svc=localStorage.getItem('ifaReopenService');
+ if(svc){
+   localStorage.removeItem('ifaReopenService');
+   setTimeout(()=>{ if(typeof openServiceModal==='function') openServiceModal(svc); },1200);
+ }
+});
