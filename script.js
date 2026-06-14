@@ -81,8 +81,8 @@ function buildMobileMenu() {
       let badge = '';
       if (key === 'namesticker') badge = '<span class="ml-auto bg-yellow-300 text-red-600 text-[10px] px-2 py-1 rounded font-bold">🔥 Trending Now</span>';
       if (key === 'weddingcard') badge = '<span class="ml-auto bg-yellow-300 text-red-600 text-[10px] px-2 py-1 rounded font-bold">⭐ Most Ordered</span>';
-      if (key === 'flexprint') badge = '<span class="ml-auto bg-yellow-300 text-red-600 text-[10px] px-2 py-1 rounded font-bold">⭐ Most Printed</span>';
-
+      if (key === 'flexprint') badge = '<span class="ml-auto bg-yellow-300 text-red-600 text-[10px] px-2 py-1 rounded font-bold">🖨️ Most Printed</span>';
+      if (key === 'frameworka4') badge = '<span class="ml-auto bg-yellow-300 text-red-600 text-[10px] px-2 py-1 rounded font-bold">💍 Wedding Special</span>';
       li.innerHTML = `<span class="text-xl">${icon}</span><span>${r.name}</span>${badge}`;
 
       li.onclick = function() {
@@ -139,9 +139,10 @@ const serviceIcons = {
 
 
 const serviceBadges = {
-  namesticker: "🔥 Trending",
+  namesticker: "🔥 Trending Now",
   weddingcard: "⭐ Most Ordered",
-  flexprint: "🔥 Most Printed"
+  flexprint: "🖨️ Most Printed",
+  frameworka4: "💍 Wedding Special",
 };
 
 const serviceSearchAliases = {
@@ -722,9 +723,10 @@ grid.innerHTML += `
        data-search-text="${safeSearchText}"
        style="transition-delay: ${index * 0.05}s">
     
-    ${index === 0 ? '<div class="badge">Trending Now</div>' : ''}
-    ${index === 1 ? '<div class="badge">Most Ordered</div>' : ''}
-    ${index === 2 ? '<div class="badge">Most Printed</div>' : ''}
+    ${index === 0 ? '<div class="badge">🔥 Trending Now</div>' : ''}
+    ${index === 1 ? '<div class="badge">⭐ Most Ordered</div>' : ''}
+    ${index === 2 ? '<div class="badge">🖨️ Most Printed</div>' : ''}
+    ${index === 3 ? '<div class="badge">💍 Wedding Special</div>' : ''}
     
     ${imageHtml}
         <h3 class="font-bold text-xs md:text-xl mb-1 ifa-blue truncate">${r.name}</h3>
