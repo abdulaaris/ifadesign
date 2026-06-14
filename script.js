@@ -727,7 +727,7 @@ grid.innerHTML += `
     ${index === 1 ? '<div class="badge">⭐ Most Ordered</div>' : ''}
     ${index === 2 ? '<div class="badge">🖨️ Most Printed</div>' : ''}
     ${index === 3 ? '<div class="badge">💍 Wedding Special</div>' : ''}
-    
+
     ${imageHtml}
         <h3 class="font-bold text-xs md:text-xl mb-1 ifa-blue truncate">${r.name}</h3>
         <p class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2 truncate">${priceText}</p>
@@ -1033,12 +1033,6 @@ function updateCalculator() {
   const serviceKey = document.getElementById('serviceType').value;
   const service = rates[serviceKey];
 
-const badgeText = serviceBadges[serviceKey] || '';
-let modalBadge = badgeText ? `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">${badgeText}</span>` : '';
-
-if (serviceKey === 'flexprint') {
-  modalBadge = `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">⭐ Most Printed</span>`;
-}
 
 
 
@@ -1194,13 +1188,7 @@ function resetCalculator() {
   const serviceKey = document.getElementById('serviceType')?.value;
   const service = rates[serviceKey];
 
-const badgeText = serviceBadges[serviceKey] || '';
-let modalBadge = badgeText ? `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">${badgeText}</span>` : '';
 
-if (serviceKey === 'flexprint') {
-  modalBadge = `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">⭐ Most Printed</span>`;
-}
-  if (!service) return;
 
 
 
@@ -1640,11 +1628,7 @@ function openServiceCalculator(serviceKey) {
 
       const service = rates[serviceKey];
 
-const badgeText = serviceBadges[serviceKey] || '';
-let modalBadge = badgeText ? `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">${badgeText}</span>` : '';
-  if (serviceKey === 'flexprint') {
-  modalBadge = `<span class="inline-block bg-yellow-300 text-red-600 px-3 py-1 rounded-lg text-xs font-bold mb-2">⭐ Most Printed</span>`;
-}
+
       const icon = serviceIcons[serviceKey] || '🎨';
 
 
