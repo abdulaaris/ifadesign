@@ -1,4 +1,4 @@
-const CACHE_NAME = "ifa-design-v31";
+const CACHE_NAME = "ifa-design-v32";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
