@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/admin/ai",
+      "destination": "/api/admin/ai"
+    }
+  ]
+}

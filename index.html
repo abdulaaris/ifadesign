@@ -1,610 +1,927 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <meta name="description" content="i-Fa Design Savanoor - Wedding Card, Flex Print, Sticker, Visiting Card. Instant Price Calculator. WhatsApp Order. Fast Delivery.">
-  <title>i-Fa Design - We Design Your Imagination | Karnataka</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Baloo+Tamma+2:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="https://iili.io/Cqzib3b.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="i-Fa Design Savanoor - Wedding Card, Flex Print, Sticker, Visiting Card. Instant Price Calculator. WhatsApp Order. Fast Delivery."
+    />
+    <title>i-Fa Design - We Design Your Imagination | Karnataka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Baloo+Tamma+2:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="https://iili.io/Cqzib3b.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
 
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#E30613">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="i-Fa Design">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#E30613" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="i-Fa Design" />
 
-
-
-
-
-
-
-
-  
-
-<link rel="stylesheet" href="styles.css?v=34">
-</head>
-<body class="bg-gray-50 text-gray-900">
-    
+    <link rel="stylesheet" href="styles.css?v=34" />
+  </head>
+  <body class="bg-gray-50 text-gray-900">
     <!-- ✅ i-Fa Preloader -->
-<div id="ifa-preloader">
-  <img src="logo.png" alt="i-Fa Design Loading" class="preloader-logo" onerror="this.style.display='none'">
-  <div class="preloader-text"><span>i-Fa</span> Design</div>
-</div>
+    <div id="ifa-preloader">
+      <img
+        src="logo.png"
+        alt="i-Fa Design Loading"
+        class="preloader-logo"
+        onerror="this.style.display = 'none'"
+      />
+      <div class="preloader-text"><span>i-Fa</span> Design</div>
+    </div>
 
+    <nav class="shadow-md sticky top-0 bg-white z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <a href=""
+            ><img
+              src="logo.png"
+              alt="i-Fa Design Logo"
+              class="w-12 h-12 object-contain"
+          /></a>
+          <div>
+            <a href="">
+              <p class="text-xl font-bold">
+                <span class="ifa-red-text">i-Fa</span>
+                <span class="ifa-blue"> Design</span>
+              </p>
+            </a>
+            <p class="text-xs text-gray-600 -mt-1">
+              We Design Your Imagination
+            </p>
+          </div>
+        </div>
 
+        <!-- ✅ Right Side Buttons -->
+        <div class="flex items-center gap-2">
+          <button
+            id="aiBtnDesktop"
+            class="hidden md:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-gray-900 text-white font-bold rounded-lg hover:shadow-lg transition-all"
+            onclick="openAIChat()"
+          >
+            ✨ Ask AI
+          </button>
+          <button
+            id="aiBtnMobile"
+            class="md:hidden flex items-center gap-1 px-3 py-2 bg-gradient-to-r from-red-500 to-gray-900 text-white font-bold rounded-lg hover:shadow-lg transition-all text-sm"
+            onclick="openAIChat()"
+          >
+            ✨ AI
+          </button>
 
+          <a
+            href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design"
+            target="_blank"
+            class="flex items-center justify-center w-10 h-10 ifa-red text-white rounded-lg"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"
+              />
+              <path
+                d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"
+              />
+            </svg>
+          </a>
 
-
-
-
-
-
-
-<nav class="shadow-md sticky top-0 bg-white z-50">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <a href=""><img src="logo.png" alt="i-Fa Design Logo" class="w-12 h-12 object-contain"></a>
-      <div>
-        <a href="">
-          <p class="text-xl font-bold"><span class="ifa-red-text">i-Fa</span> <span class="ifa-blue"> Design</span></p>
-        </a>
-        <p class="text-xs text-gray-600 -mt-1">We Design Your Imagination</p>
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden text-black text-4xl px-2 font-black"
+            onclick="openMobileMenu()"
+          >
+            ☰
+          </button>
+        </div>
       </div>
-    </div>
+    </nav>
 
+    <!-- Hero + Calculator -->
+    <!-- Hero + Calculator -->
 
-
-
-
-
-
-
-    <!-- ✅ Right Side Buttons -->
-    <div class="flex items-center gap-2">
-
-      
-      <a href="https://wa.me/919148504661?text=Hi%20i-Fa%20Design" target="_blank"
-         class="flex items-center justify-center w-10 h-10 ifa-red text-white rounded-lg">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
-          <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
-        </svg>
-      </a>
-
-
-
-
-
-
-
-
-      <button id="mobileMenuBtn" class="md:hidden text-black text-4xl px-2 font-black" onclick="openMobileMenu()">
-  ☰
-</button>
-    </div>
-  </div>
-</nav>
-
-
-
-
-
-
-
-
-  <!-- Hero + Calculator -->
-<!-- Hero + Calculator -->
-
-
-
-
-
-
-
-
-<section id="calculatorSection" class="ifa-blue-bg text-white">
-  <div class="max-w-7xl mx-auto px-4 py-6 md:py-20">
-    <div class="grid lg:grid-cols-2 gap-6 md:gap-8 items-start">
-               <div class="pt-4">
+    <section id="calculatorSection" class="ifa-blue-bg text-white">
+      <div class="max-w-7xl mx-auto px-4 py-6 md:py-20">
+        <div class="grid lg:grid-cols-2 gap-6 md:gap-8 items-start">
+          <div class="pt-4">
             <h1 class="baloo text-4xl md:text-6xl font-bold mb-4 leading-tight">
-              WELCOME TO <br><span class="ifa-red-text">i-Fa</span>Design
+              WELCOME TO <br /><span class="ifa-red-text">i-Fa</span>Design
             </h1>
-            
+
             <!-- ✅ ಹೊಸ Typing Animation ಲೈನ್ ಇಲ್ಲಿದೆ -->
             <div class="h-10 mb-2">
-              <span class="typing-container text-xl md:text-2xl font-bold text-gray-200">
+              <span
+                class="typing-container text-xl md:text-2xl font-bold text-gray-200"
+              >
                 We Design Your Imagination... 🎨
               </span>
             </div>
 
+            <p class="text-xl mb-6 text-gray-100">
+              Wedding Card, FLEX, Business Card<br />ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. Instant
+              Price Check ಮಾಡಿ!
+            </p>
 
-            <p class="text-xl mb-6 text-gray-100">Wedding Card, FLEX, Business Card<br>ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. Instant Price Check ಮಾಡಿ!</p>
-
-
-        <div class="flex flex-wrap gap-4">
-          <a href="#services" class="px-6 py-3 bg-white ifa-blue font-bold rounded-lg hover:bg-gray-200 transition-all hover:scale-105">View Services</a>
-          <!-- ✅ NEW: iOS Style Toggle Button -->
-<button onclick="toggleCalculator()" id="toggleCalcBtn"
-        class="lg:hidden px-6 py-3 border-2 border-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition-all hover:scale-105 backdrop-blur-sm">
-  <span id="toggleIcon">🔢</span>
-  <span id="toggleText">Check Price</span>
-</button>
-        </div>
-      </div>
-
-
-
-
-
-
-
-
-      <!-- ✅ Calculator Div ಗೆ ID Add ಮಾಡು -->
-      <div id="calculatorBox" class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl transition-all">
-        <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">i-Fa Smart <span class="ifa-red-text">Price Calculator .✦ ݁˖ </span></h3>
-
-
-
-
-
-
-
-
-        <div class="space-y-4">
-          <div>
-            <label class="block font-bold mb-2 text-sm">Service ಆಯ್ಕೆ ಮಾಡಿ:</label>
-            <div class="custom-dropdown">
-              <div class="dropdown-selected" id="dropdownSelected">Loading Services...</div>
-              <div class="dropdown-options" id="dropdownOptions"></div>
-            </div>
-            <select id="serviceType" class="hidden"></select>
-            <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ</p>
-          </div>
-
-
-
-
-
-
-
-
-          <div class="input-group" id="qtyGroup">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label for="qtyInput" class="font-bold text-sm">Quantity:</label>
-              <span id="unitRate" style="font-size: 14px; color: #666; font-weight: 600;">Rate: ₹0</span>
-            </div>
-            <input type="number" id="qtyInput" placeholder="Enter Quantity" class="w-full p-3 border rounded-lg" oninput="updateCalculator()">
-            <p id="minQtyText" class="text-xs text-green-600 mt-1 font-semibold"></p>
-          </div>
-
-
-
-
-
-
-
-
-          <div class="input-group" id="sqftGroup" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label class="font-bold text-sm">Size in Feet:</label>
-              <span id="unitRateSqft" style="font-size: 14px; color: #666; font-weight: 600;">Rate: ₹0/sqft</span>
-            </div>
-            <div style="display: flex; gap: 10px;">
-              <input type="number" id="widthInput" placeholder="width/ಅಗಲ" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
-              <input type="number" id="heightInput" placeholder="height/ಎತ್ತರ" class="w-full p-3 border rounded-lg" oninput="updateCalculator()" style="flex: 1;">
-            </div>
-          </div>
-
-
-
-
-
-
-
-
-          <div class="mt-4 bg-gradient-to-r from-gray-50 to-blue-50 p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col gap-4">
-            
-            <div class="flex items-center justify-between w-full gap-2">
-              
-              <div id="canvasBox" class="hidden flex-col items-start justify-center w-[55%] border-r border-gray-300 pr-3 transition-all duration-500">
-                <p class="text-[11px] md:text-sm font-bold text-purple-700 mb-2 text-left leading-tight w-full">Live Preview 👇🏼</p>
-                <canvas id="canvasPreview" width="200" height="100" class="w-full max-w-[160px] h-auto rounded bg-white shadow-sm border border-gray-200"></canvas>
-                <p class="text-[10px] md:text-xs text-left text-gray-600 mt-2 font-semibold w-full leading-tight" id="sqftDisplay">Enter width and height to see area</p>
-              </div>
-
-              <div id="priceBox" class="flex-1 text-center flex flex-col justify-center">
-                <p class="text-gray-600 text-[11px] md:text-sm font-semibold mb-1">Estimated Price:</p>
-                <p class="text-3xl md:text-4xl font-bold text-green-600 drop-shadow-sm" id="priceOutput">₹0</p>
-              </div>
-
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-gray-200/60">
-              <button type="button" onclick="resetCalculator()" class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 border border-gray-300 bg-white text-gray-900 font-bold rounded-lg transition-all hover:bg-gray-100 text-sm">
-                ✨ Reset
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#services"
+                class="px-6 py-3 bg-white ifa-blue font-bold rounded-lg hover:bg-gray-200 transition-all hover:scale-105"
+                >View Services</a
+              >
+              <!-- ✅ NEW: iOS Style Toggle Button -->
+              <button
+                onclick="toggleCalculator()"
+                id="toggleCalcBtn"
+                class="lg:hidden px-6 py-3 border-2 border-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition-all hover:scale-105 backdrop-blur-sm"
+              >
+                <span id="toggleIcon">🔢</span>
+                <span id="toggleText">Check Price</span>
               </button>
-<button type="button" onclick="toggleCalculator()" class="px-3 py-2 bg-sky-400 hover:bg-sky-500 text-white font-bold rounded-lg md:hidden inline-flex items-center justify-center">Hide Calculator</button>
-              <a href="https://wa.me/919148504661" target="_blank" id="orderLink" class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all shadow-md text-sm">
-                WhatsApp Order 🚀
-              </a>
             </div>
           </div>
 
+          <!-- ✅ Calculator Div ಗೆ ID Add ಮಾಡು -->
+          <div
+            id="calculatorBox"
+            class="bg-white text-gray-900 p-6 md:p-8 rounded-2xl shadow-2xl transition-all"
+          >
+            <h3 class="baloo text-2xl md:text-3xl font-bold text-center mb-6">
+              i-Fa Smart
+              <span class="ifa-red-text">Price Calculator .✦ ݁˖ </span>
+            </h3>
 
+            <div class="space-y-4">
+              <div>
+                <label class="block font-bold mb-2 text-sm"
+                  >Service ಆಯ್ಕೆ ಮಾಡಿ:</label
+                >
+                <div class="custom-dropdown">
+                  <div class="dropdown-selected" id="dropdownSelected">
+                    Loading Services...
+                  </div>
+                  <div class="dropdown-options" id="dropdownOptions"></div>
+                </div>
+                <select id="serviceType" class="hidden"></select>
+                <p id="serviceHint" class="text-xs text-green-600 mt-2 hidden">
+                  Enter Your Flex size. ನಿಮ್ಮ ಫ್ಲೆಕ್ಸ್ ಸೈಜ್ ನಮೂದಿಸಿ ದರ ಪರಿಶೀಲಿಸಿ
+                </p>
+              </div>
 
+              <div class="input-group" id="qtyGroup">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <label for="qtyInput" class="font-bold text-sm"
+                    >Quantity:</label
+                  >
+                  <span
+                    id="unitRate"
+                    style="font-size: 14px; color: #666; font-weight: 600"
+                    >Rate: ₹0</span
+                  >
+                </div>
+                <input
+                  type="number"
+                  id="qtyInput"
+                  placeholder="Enter Quantity"
+                  class="w-full p-3 border rounded-lg"
+                  oninput="updateCalculator()"
+                />
+                <p
+                  id="minQtyText"
+                  class="text-xs text-green-600 mt-1 font-semibold"
+                ></p>
+              </div>
 
-          
+              <div class="input-group" id="sqftGroup" style="display: none">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <label class="font-bold text-sm">Size in Feet:</label>
+                  <span
+                    id="unitRateSqft"
+                    style="font-size: 14px; color: #666; font-weight: 600"
+                    >Rate: ₹0/sqft</span
+                  >
+                </div>
+                <div style="display: flex; gap: 10px">
+                  <input
+                    type="number"
+                    id="widthInput"
+                    placeholder="width/ಅಗಲ"
+                    class="w-full p-3 border rounded-lg"
+                    oninput="updateCalculator()"
+                    style="flex: 1"
+                  />
+                  <input
+                    type="number"
+                    id="heightInput"
+                    placeholder="height/ಎತ್ತರ"
+                    class="w-full p-3 border rounded-lg"
+                    oninput="updateCalculator()"
+                    style="flex: 1"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="mt-4 bg-gradient-to-r from-gray-50 to-blue-50 p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center justify-between w-full gap-2">
+                  <div
+                    id="canvasBox"
+                    class="hidden flex-col items-start justify-center w-[55%] border-r border-gray-300 pr-3 transition-all duration-500"
+                  >
+                    <p
+                      class="text-[11px] md:text-sm font-bold text-red-700 mb-2 text-left leading-tight w-full"
+                    >
+                      Live Preview 👇🏼
+                    </p>
+                    <canvas
+                      id="canvasPreview"
+                      width="200"
+                      height="100"
+                      class="w-full max-w-[160px] h-auto rounded bg-white shadow-sm border border-gray-200"
+                    ></canvas>
+                    <p
+                      class="text-[10px] md:text-xs text-left text-gray-600 mt-2 font-semibold w-full leading-tight"
+                      id="sqftDisplay"
+                    >
+                      Enter width and height to see area
+                    </p>
+                  </div>
+
+                  <div
+                    id="priceBox"
+                    class="flex-1 text-center flex flex-col justify-center"
+                  >
+                    <p
+                      class="text-gray-600 text-[11px] md:text-sm font-semibold mb-1"
+                    >
+                      Estimated Price:
+                    </p>
+                    <p
+                      class="text-3xl md:text-4xl font-bold text-green-600 drop-shadow-sm"
+                      id="priceOutput"
+                    >
+                      ₹0
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-gray-200/60"
+                >
+                  <button
+                    type="button"
+                    onclick="resetCalculator()"
+                    class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 border border-gray-300 bg-white text-gray-900 font-bold rounded-lg transition-all hover:bg-gray-100 text-sm"
+                  >
+                    ✨ Reset
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleCalculator()"
+                    class="px-3 py-2 bg-sky-400 hover:bg-sky-500 text-white font-bold rounded-lg md:hidden inline-flex items-center justify-center"
+                  >
+                    Hide Calculator
+                  </button>
+                  <a
+                    href="https://wa.me/919148504661"
+                    target="_blank"
+                    id="orderLink"
+                    class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all shadow-md text-sm"
+                  >
+                    WhatsApp Order 🚀
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-
-
-
-
-
-
-
-  <!-- Services -->
-<section id="services" class="max-w-7xl mx-auto px-4 py-10 md:py-16 fade-in-section">
-  <h2 class="baloo text-4xl font-bold text-center mb-2">ನಮ್ಮ <span class="ifa-red-text">Services</span></h2>
-  <p class="text-center text-gray-600 mb-12">Design ನಿಂದ Printing ವರೆಗೆ A-Z Service</p>
-
-
-
-
-  <div class="max-w-3xl mx-auto mb-8">
-    <label for="serviceSearch" class="block text-sm font-bold text-gray-700 mb-2">Search Services</label>
-    <div class="relative service-search-box">
-      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔎</span>
-      <input id="serviceSearch" type="search"
-             placeholder="Wedding, Sticker, Flex, Visiting Card"
-             class="w-full pl-12 pr-12 py-3 bg-transparent border-none outline-none text-gray-900"
-             oninput="filterServiceSearch()">
-      <button id="serviceSearchClear" type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900"
-              onclick="clearServiceSearch()">✕</button>
-    </div>
-    <p id="serviceSearchNoResult" class="mt-3 text-sm review-no-results hidden">No matching services found. Try "sticker" or "name sticker".</p>
-  </div>
-
-
-
-
-  <!-- ✅ Mobile responsive services grid -->
-  <div id="servicesGrid"
-       class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-  </div>
-</section>
-
-
-
-
-
-
-
-
-<!-- Why i-Fa -->
-<section class="ifa-blue-bg text-white py-16 fade-in-section">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="baloo text-4xl font-bold text-center mb-12">Why Choose <span class="ifa-red-text">i-Fa Design?</span></h2>
-   
-    <!-- ✅ Mobile 2 Column, Desktop 4 Column -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
-      <div class="transition-all hover:scale-110">
-        <div class="text-4xl md:text-5xl mb-3">⚡</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">Fast Delivery</h3>
-        <p class="text-xs md:text-sm text-gray-300">Urgent Order? Same Day Ready</p>
-      </div>
-      <div class="transition-all hover:scale-110">
-        <div class="text-4xl md:text-5xl mb-3">🎯</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">5+ Years Exp</h3>
-        <p class="text-xs md:text-sm text-gray-300">Expert in Design and Printing</p>
-      </div>
-      <div class="transition-all hover:scale-110">
-        <div class="text-4xl md:text-5xl mb-3">💯</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">Premium Quality</h3>
-        <p class="text-xs md:text-sm text-gray-300">Wedding Card, Star Flex, HD Print</p>
-      </div>
-      <div class="transition-all hover:scale-110">
-        <div class="text-4xl md:text-5xl mb-3">📍</div>
-        <h3 class="font-bold text-base md:text-xl mb-2">Savanoor</h3>
-        <p class="text-xs md:text-sm text-gray-300">Visit Our Shop. Direct Support</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-<!-- Contact - ✅ Desktop + Mobile Same Layout -->
-<section id="contact" class="max-w-7xl mx-auto px-4 py-16 fade-in-section">
-  <div class="max-w-2xl mx-auto">
-    <h2 class="baloo text-3xl md:text-4xl font-bold mb-6 text-center">Contact <span class="ifa-red-text">i-Fa Design</span></h2>
-    <div class="space-y-3 md:space-y-4 bg-white p-6 md:p-8 rounded-2xl shadow-lg">
-      <p class="flex items-start gap-3 text-sm md:text-base">
-        <span class="text-xl md:text-2xl shrink-0">📍</span>
-        <span>Fathima Complex, Opp: Vidyarashmi vidyalaya, Near Badriya Juma Masjid Chapalla, Savanoor, Karnataka 574202</span>
-      </p>
-      <p class="flex items-center gap-3 text-sm md:text-base">
-        <span class="text-xl md:text-2xl">📞</span>
-        <span>+91 91485 04661</span>
-      </p>
-      <p class="flex items-center gap-3 text-sm md:text-base">
-        <span class="text-xl md:text-2xl">📧</span>
-        <span>ifadesign1920@gmail.com</span>
-      </p>
-      <p class="flex items-center gap-3 text-sm md:text-base">
-        <span class="text-xl md:text-2xl">⏰</span>
-        <span>Mon-Sat: 9 AM - 8 PM</span>
+    <!-- Services -->
+    <section
+      id="services"
+      class="max-w-7xl mx-auto px-4 py-10 md:py-16 fade-in-section"
+    >
+      <h2 class="baloo text-4xl font-bold text-center mb-2">
+        ನಮ್ಮ <span class="ifa-red-text">Services</span>
+      </h2>
+      <p class="text-center text-gray-600 mb-12">
+        Design ನಿಂದ Printing ವರೆಗೆ A-Z Service
       </p>
 
+      <div class="max-w-3xl mx-auto mb-8">
+        <label
+          for="serviceSearch"
+          class="block text-sm font-bold text-gray-700 mb-2"
+          >Search Services</label
+        >
+        <div class="relative service-search-box">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            >🔎</span
+          >
+          <input
+            id="serviceSearch"
+            type="search"
+            placeholder="Wedding, Sticker, Flex, Visiting Card"
+            class="w-full pl-12 pr-12 py-3 bg-transparent border-none outline-none text-gray-900"
+            oninput="filterServiceSearch()"
+          />
+          <button
+            id="serviceSearchClear"
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900"
+            onclick="clearServiceSearch()"
+          >
+            ✕
+          </button>
+        </div>
+        <p
+          id="serviceSearchNoResult"
+          class="mt-3 text-sm review-no-results hidden"
+        >
+          No matching services found. Try "sticker" or "name sticker".
+        </p>
+      </div>
 
+      <!-- ✅ Mobile responsive services grid -->
+      <div
+        id="servicesGrid"
+        class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6"
+      ></div>
+    </section>
 
+    <!-- Why i-Fa -->
+    <section class="ifa-blue-bg text-white py-16 fade-in-section">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="baloo text-4xl font-bold text-center mb-12">
+          Why Choose <span class="ifa-red-text">i-Fa Design?</span>
+        </h2>
 
+        <!-- ✅ Mobile 2 Column, Desktop 4 Column -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+          <div class="transition-all hover:scale-110">
+            <div class="text-4xl md:text-5xl mb-3">⚡</div>
+            <h3 class="font-bold text-base md:text-xl mb-2">Fast Delivery</h3>
+            <p class="text-xs md:text-sm text-gray-300">
+              Urgent Order? Same Day Ready
+            </p>
+          </div>
+          <div class="transition-all hover:scale-110">
+            <div class="text-4xl md:text-5xl mb-3">🎯</div>
+            <h3 class="font-bold text-base md:text-xl mb-2">5+ Years Exp</h3>
+            <p class="text-xs md:text-sm text-gray-300">
+              Expert in Design and Printing
+            </p>
+          </div>
+          <div class="transition-all hover:scale-110">
+            <div class="text-4xl md:text-5xl mb-3">💯</div>
+            <h3 class="font-bold text-base md:text-xl mb-2">Premium Quality</h3>
+            <p class="text-xs md:text-sm text-gray-300">
+              Wedding Card, Star Flex, HD Print
+            </p>
+          </div>
+          <div class="transition-all hover:scale-110">
+            <div class="text-4xl md:text-5xl mb-3">📍</div>
+            <h3 class="font-bold text-base md:text-xl mb-2">Savanoor</h3>
+            <p class="text-xs md:text-sm text-gray-300">
+              Visit Our Shop. Direct Support
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Contact - ✅ Desktop + Mobile Same Layout -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 py-16 fade-in-section">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="baloo text-3xl md:text-4xl font-bold mb-6 text-center">
+          Contact <span class="ifa-red-text">i-Fa Design</span>
+        </h2>
+        <div
+          class="space-y-3 md:space-y-4 bg-white p-6 md:p-8 rounded-2xl shadow-lg"
+        >
+          <p class="flex items-start gap-3 text-sm md:text-base">
+            <span class="text-xl md:text-2xl shrink-0">📍</span>
+            <span
+              >Fathima Complex, Opp: Vidyarashmi vidyalaya, Near Badriya Juma
+              Masjid Chapalla, Savanoor, Karnataka 574202</span
+            >
+          </p>
+          <p class="flex items-center gap-3 text-sm md:text-base">
+            <span class="text-xl md:text-2xl">📞</span>
+            <span>+91 91485 04661</span>
+          </p>
+          <p class="flex items-center gap-3 text-sm md:text-base">
+            <span class="text-xl md:text-2xl">📧</span>
+            <span>ifadesign1920@gmail.com</span>
+          </p>
+          <p class="flex items-center gap-3 text-sm md:text-base">
+            <span class="text-xl md:text-2xl">⏰</span>
+            <span>Mon-Sat: 9 AM - 8 PM</span>
+          </p>
 
+          <!-- ✅ Buttons Same Line Same Size -->
+          <div class="pt-4 grid grid-cols-2 gap-3">
+            <a
+              href="https://wa.me/919148504661"
+              target="_blank"
+              class="flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105"
+            >
+              <span class="inline-flex w-4 h-4 shrink-0">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-full h-full"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"
+                  />
+                  <path
+                    d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"
+                  />
+                </svg>
+              </span>
+              <span>WhatsApp</span>
+            </a>
 
+            <a
+              href="https://maps.app.goo.gl/FZMMrbYquDXsFs6D9"
+              target="_blank"
+              class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-red-600 ifa-red-text font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105 hover:bg-red-50"
+            >
+              <span>📍</span>
+              <span>Location</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- ✅ Buttons Same Line Same Size -->
-      <div class="pt-4 grid grid-cols-2 gap-3">
-        <a href="https://wa.me/919148504661" target="_blank"
-           class="flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105">
-          <span class="inline-flex w-4 h-4 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
-              <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
+    <!-- Customer Reviews -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 py-14 fade-in-section">
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-red-600 to-pink-500 text-white p-8">
+          <h2 class="baloo text-3xl md:text-4xl font-bold mb-2">
+            ⭐ Customer Reviews
+          </h2>
+          <p class="text-sm md:text-base opacity-90">
+            Real feedback from happy clients. Refreshes every time with a new
+            recommendation.
+          </p>
+        </div>
+        <div class="p-8 md:p-10">
+          <div
+            id="reviewCard"
+            class="review-slider bg-gray-50 rounded-3xl p-8 md:p-10 shadow-inner transition-all duration-300 opacity-100"
+          >
+            <div id="reviewPanelA" class="review-panel review-active">
+              <p id="reviewStarsA" class="review-star text-lg mb-3">★★★★★</p>
+              <p
+                id="reviewTextA"
+                class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"
+              ></p>
+              <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+              >
+                <div>
+                  <p id="reviewerNameA" class="font-bold text-lg ifa-blue"></p>
+                  <p id="reviewerRoleA" class="text-sm text-gray-500"></p>
+                </div>
+              </div>
+            </div>
+            <div id="reviewPanelB" class="review-panel review-next">
+              <p id="reviewStarsB" class="review-star text-lg mb-3">★★★★★</p>
+              <p
+                id="reviewTextB"
+                class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"
+              ></p>
+              <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+              >
+                <div>
+                  <p id="reviewerNameB" class="font-bold text-lg ifa-blue"></p>
+                  <p id="reviewerRoleB" class="text-sm text-gray-500"></p>
+                </div>
+              </div>
+            </div>
+            <div id="reviewDots" class="mt-8 flex justify-center gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <a
+            href="https://www.facebook.com/profile.php?id=61573635477158&sk=directory_intro"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition-all hover:scale-105"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.17 8.44 9.93v-7.03H7.9v-2.9h2.54V9.59c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.9h-2.33v7.03C18.34 21.24 22 17.09 22 12.07z"
+              />
             </svg>
-          </span>
-          <span>WhatsApp</span>
-        </a>
+            <span class="sr-only">Facebook</span>
+          </a>
+          <a
+            href="https://wa.me/919148504661"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-green-600 hover:bg-green-700 text-white transition-all hover:scale-105"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M16.75 13.02c-.28-.14-1.64-.81-1.9-.9-.27-.09-.46-.13-.66.15-.21.28-.8.9-.98 1.09-.18.19-.35.21-.65.08-.29-.14-1.13-.42-2.16-1.33-.8-.72-1.35-1.61-1.51-1.88-.16-.27-.02-.42.12-.57.16-.15.35-.35.52-.53.16-.18.21-.27.3-.45.08-.19.04-.36-.03-.5-.07-.14-.63-1.34-.86-1.83-.23-.49-.45-.43-.62-.44-.18-.01-.37-.01-.56-.01-.19 0-.5.07-.76.39-.27.31-1.02 1.06-1.02 2.59 0 1.53 1.11 3.03 1.26 3.24.14.21 1.96 3.02 4.75 4.24.66.28 1.17.44 1.57.57.66.21 1.27.18 1.74.11.53-.08 1.64-.6 1.87-1.18.23-.58.23-1.08.16-1.18-.06-.1-.22-.16-.47-.28z"
+              />
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12.07c0 2.14.69 4.14 1.86 5.81L2 22l4.38-1.79C8.16 21.03 10.02 22 12 22c5.52 0 10-4.47 10-9.93C22 6.48 17.52 2 12 2zM12 20c-1.86 0-3.61-.56-5.08-1.54l-.36-.22-2.65 1.08.71-2.74-.24-.37C3.06 14.96 2.5 13.52 2.5 12.07 2.5 7.35 6.31 3.57 12 3.57S21.5 7.35 21.5 12.07 17.69 20 12 20z"
+              />
+            </svg>
+            <span class="sr-only">WhatsApp</span>
+          </a>
+          <a
+            href="https://www.instagram.com/i.fa_design/"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-pink-500 hover:bg-pink-600 text-white transition-all hover:scale-105"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.75 2h8.5C18.55 2 20 3.45 20 5.75v8.5C20 16.55 18.55 18 16.25 18h-8.5C5.45 18 4 16.55 4 14.25v-8.5C4 3.45 5.45 2 7.75 2zm0 1.5C6.78 3.5 6 4.28 6 5.25v8.5c0 .97.78 1.75 1.75 1.75h8.5c.97 0 1.75-.78 1.75-1.75v-8.5c0-.97-.78-1.75-1.75-1.75h-8.5z"
+              />
+              <path
+                d="M12 7.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 1.5a2.75 2.75 0 1 0 2.75 2.75A2.75 2.75 0 0 0 12 9.25z"
+              />
+              <circle cx="17.5" cy="6.5" r="1.25" />
+            </svg>
+            <span class="sr-only">Instagram</span>
+          </a>
+        </div>
+        <p class="text-sm text-gray-400">
+          © 2026 i-Fa Design. All rights reserved.
+        </p>
+      </div>
+    </footer>
 
+    <!-- ✅ Scroll To Top Button -->
+    <div id="scrollTopBtn" onclick="scrollToTop()">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="currentColor"
+        class="bi bi-arrow-bar-up"
+        viewBox="0 0 16 16"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M8 10a.5.5 0 0 0 .5-.5V3.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 3.707V9.5a.5.5 0 0 0 .5.5m-7 2.5a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13a.5.5 0 0 1-.5-.5"
+        />
+      </svg>
+    </div>
 
+    <!-- ✅ Service Detail Modal - iOS 26 Style -->
+    <div
+      id="serviceModal"
+      class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-500"
+    >
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-md"
+        onclick="closeServiceModal()"
+      ></div>
 
+      <!-- Modal Content -->
+      <div
+        id="modalContent"
+        class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[90vh] bg-white md:rounded-3xl overflow-hidden transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500"
+      >
+        <!-- Close Button -->
+        <button
+          onclick="closeServiceModal()"
+          class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-900/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:scale-110 transition-all"
+        >
+          ✕
+        </button>
 
-
-
-
-
-        <a href="https://maps.app.goo.gl/FZMMrbYquDXsFs6D9" target="_blank"
-           class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-red-600 ifa-red-text font-bold rounded-lg text-sm md:text-base transition-all hover:scale-105 hover:bg-red-50">
-          <span>📍</span>
-          <span>Location</span>
-        </a>
+        <!-- Modal Body - Dynamic Content -->
+        <div id="modalBody" class="h-full overflow-y-auto">
+          <!-- Content Load ಆಗುತ್ತೆ ಇಲ್ಲಿ -->
+        </div>
       </div>
     </div>
-  </div>
-</section>
 
-
-
-
-<!-- Customer Reviews -->
-<section id="reviews" class="max-w-7xl mx-auto px-4 py-14 fade-in-section">
-  <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
-    <div class="bg-gradient-to-r from-red-600 to-pink-500 text-white p-8">
-      <h2 class="baloo text-3xl md:text-4xl font-bold mb-2">⭐ Customer Reviews</h2>
-      <p class="text-sm md:text-base opacity-90">Real feedback from happy clients. Refreshes every time with a new recommendation.</p>
+    <!-- ✅ Sticky Price Bar Mobile -->
+    <div id="stickyPriceBar" class="sticky-bar-container">
+      <div class="sticky-bar-content">
+        <div class="sticky-price-left">
+          <span class="sticky-price-label" id="stickyServiceName"
+            >Select Service</span
+          >
+          <span id="stickyPriceValue" class="sticky-price-value">₹0</span>
+        </div>
+        <button
+          id="stickyOrderBtn"
+          class="sticky-order-btn"
+          onclick="triggerStickyOrder()"
+        >
+          Order Now
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="w-5 h-5"
+          >
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"
+            />
+            <path
+              d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"
+            />
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="p-8 md:p-10">
-      <div id="reviewCard" class="review-slider bg-gray-50 rounded-3xl p-8 md:p-10 shadow-inner transition-all duration-300 opacity-100">
-        <div id="reviewPanelA" class="review-panel review-active">
-          <p id="reviewStarsA" class="review-star text-lg mb-3">★★★★★</p>
-          <p id="reviewTextA" class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"></p>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+    <div
+      id="mobileMenuDrawer"
+      class="fixed top-0 right-0 h-full w-0 bg-white shadow-2xl z-[90] transition-all duration-300 overflow-hidden md:hidden"
+    >
+      <div class="p-6 h-full flex flex-col">
+        <div class="flex items-center justify-between mb-6 shrink-0">
+          <h3 class="font-bold text-xl ifa-blue">SERVICES</h3>
+          <button
+            id="closeMenuBtn"
+            class="text-2xl px-2"
+            onclick="closeMobileMenu()"
+          >
+            ✕
+          </button>
+        </div>
+        <ul
+          id="mobileMenuList"
+          class="space-y-2 overflow-y-auto flex-1 pr-2"
+        ></ul>
+      </div>
+    </div>
+
+    <div
+      id="waModal"
+      class="fixed inset-0 z-[99999] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center px-4"
+    >
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onclick="closeWaModal()"
+      ></div>
+
+      <div
+        id="waModalContent"
+        class="bg-white w-full max-w-sm rounded-2xl shadow-2xl relative transform scale-95 translate-y-10 transition-all duration-400 p-6 flex flex-col gap-4"
+      >
+        <button
+          onclick="closeWaModal()"
+          class="absolute top-3 right-4 text-gray-500 hover:text-red-500 text-3xl leading-none"
+        >
+          &times;
+        </button>
+
+        <h3 class="text-xl font-bold ifa-blue flex items-center gap-2">
+          <span class="text-2xl">📱</span> Almost there!
+        </h3>
+        <p class="text-xs text-gray-600 -mt-2">
+          Please enter your details to continue on WhatsApp.
+        </p>
+
+        <div class="space-y-3 mt-2">
+          <input
+            type="text"
+            id="waName"
+            placeholder="Enter Your Name ನಿಮ್ಮ ಹೆಸರು"
+            class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium"
+          />
+          <input
+            type="text"
+            id="waPlace"
+            placeholder="Enter Your Place ನಿಮ್ಮ ಸ್ಥಳ"
+            class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium"
+          />
+        </div>
+
+        <button
+          onclick="submitWaOrder()"
+          class="w-full mt-3 flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all shadow-md text-sm hover:scale-105"
+        >
+          <span>Order on WhatsApp</span> 🚀
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="customAlert"
+      class="fixed top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl z-[999999] hidden"
+    >
+      Please enter your name
+    </div>
+
+    <button
+      id="installBtn"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        background: #e30613;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+        z-index: 9999;
+      "
+    >
+      📱 Install i-Fa Design App
+    </button>
+
+    <!-- ✅ AI Chat Modal -->
+    <div
+      id="aiChatModal"
+      class="fixed inset-0 z-[200] opacity-0 pointer-events-none transition-all duration-300"
+    >
+      <div
+        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        onclick="closeAIChat()"
+      ></div>
+      <div
+        class="absolute bottom-0 md:bottom-auto md:top-1/2 left-0 md:left-1/2 w-full md:w-[450px] md:max-w-[95vw] md:-translate-x-1/2 md:-translate-y-1/2 bg-white rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col h-[85vh] md:h-[600px] transform translate-y-full md:translate-y-10 md:scale-95 transition-all duration-400"
+        id="aiChatContent"
+      >
+        <!-- Header -->
+        <div
+          class="bg-gradient-to-r from-red-600 to-gray-900 text-white p-4 rounded-t-3xl md:rounded-t-3xl flex items-center justify-between shadow-md z-10"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-inner"
+            >
+              ✨
+            </div>
             <div>
-              <p id="reviewerNameA" class="font-bold text-lg ifa-blue"></p>
-              <p id="reviewerRoleA" class="text-sm text-gray-500"></p>
+              <h3 class="font-bold text-lg leading-tight">i-Fa Assistant</h3>
+              <p class="text-xs text-red-100">
+                Ask about our services & prices
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="closeAIChat()"
+            class="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div
+          id="aiChatMessages"
+          class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50"
+        >
+          <!-- Welcome Message -->
+          <div class="flex items-start gap-2 max-w-[85%]">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-gray-800 flex-shrink-0 flex items-center justify-center text-white text-xs shadow-sm"
+            >
+              ✨
+            </div>
+            <div
+              class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100"
+            >
+              Namaskara! 🙏 I'm the i-Fa Design AI Assistant. How can I help you
+              today?
             </div>
           </div>
         </div>
-        <div id="reviewPanelB" class="review-panel review-next">
-          <p id="reviewStarsB" class="review-star text-lg mb-3">★★★★★</p>
-          <p id="reviewTextB" class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"></p>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <p id="reviewerNameB" class="font-bold text-lg ifa-blue"></p>
-              <p id="reviewerRoleB" class="text-sm text-gray-500"></p>
-            </div>
+
+        <!-- Suggested Questions -->
+        <div
+          class="px-4 pb-2 pt-2 flex gap-2 overflow-x-auto"
+          id="aiSuggestedQs"
+          style="scrollbar-width: none"
+        >
+          <button
+            onclick="sendAIMessage('i-Fa Design yenu services kodutte?')"
+            class="whitespace-nowrap px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs rounded-full border border-red-200 transition-colors"
+          >
+            Services?
+          </button>
+          <button
+            onclick="sendAIMessage('Wedding card price eshtu?')"
+            class="whitespace-nowrap px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs rounded-full border border-red-200 transition-colors"
+          >
+            Wedding card price?
+          </button>
+          <button
+            onclick="sendAIMessage('Flex printing rate?')"
+            class="whitespace-nowrap px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs rounded-full border border-red-200 transition-colors"
+          >
+            Flex printing rate?
+          </button>
+          <button
+            onclick="sendAIMessage('How can I place an order?')"
+            class="whitespace-nowrap px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs rounded-full border border-red-200 transition-colors"
+          >
+            How to order?
+          </button>
+        </div>
+
+        <!-- Input Area -->
+        <div
+          class="p-4 bg-white border-t border-gray-100 md:rounded-b-3xl pb-6 md:pb-4"
+        >
+          <div class="relative flex items-center">
+            <textarea
+              id="aiChatInput"
+              rows="1"
+              placeholder="Type your message here..."
+              class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-200 rounded-2xl py-3 pl-4 pr-12 text-sm transition-all resize-none overflow-hidden"
+              style="min-height: 44px; max-height: 120px"
+              onkeydown="handleAIInput(event)"
+              oninput="autoGrowAIInput(this)"
+            ></textarea>
+            <button
+              onclick="sendAIInput()"
+              id="aiSendBtn"
+              class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-xl bg-red-600 text-white shadow-md hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-4 h-4 translate-x-[1px]"
+              >
+                <path
+                  d="M3.478 2.404a.75.75 0 00-.926.941l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.404z"
+                />
+              </svg>
+            </button>
           </div>
         </div>
-        <div id="reviewDots" class="mt-8 flex justify-center gap-3"></div>
       </div>
     </div>
-  </div>
-</section>
 
-
-
-
-
-
-
-
-  <!-- Footer -->
-  <footer class="bg-gray-900 text-white py-8">
-    <div class="max-w-7xl mx-auto px-4 text-center">
-      <div class="flex items-center justify-center gap-3 mb-4">
-       
-        <a href="https://www.facebook.com/profile.php?id=61573635477158&sk=directory_intro" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition-all hover:scale-105">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
-            <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.17 8.44 9.93v-7.03H7.9v-2.9h2.54V9.59c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.9h-2.33v7.03C18.34 21.24 22 17.09 22 12.07z"/>
-          </svg>
-          <span class="sr-only">Facebook</span>
-        </a>
-        <a href="https://wa.me/919148504661" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-green-600 hover:bg-green-700 text-white transition-all hover:scale-105">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
-            <path d="M16.75 13.02c-.28-.14-1.64-.81-1.9-.9-.27-.09-.46-.13-.66.15-.21.28-.8.9-.98 1.09-.18.19-.35.21-.65.08-.29-.14-1.13-.42-2.16-1.33-.8-.72-1.35-1.61-1.51-1.88-.16-.27-.02-.42.12-.57.16-.15.35-.35.52-.53.16-.18.21-.27.3-.45.08-.19.04-.36-.03-.5-.07-.14-.63-1.34-.86-1.83-.23-.49-.45-.43-.62-.44-.18-.01-.37-.01-.56-.01-.19 0-.5.07-.76.39-.27.31-1.02 1.06-1.02 2.59 0 1.53 1.11 3.03 1.26 3.24.14.21 1.96 3.02 4.75 4.24.66.28 1.17.44 1.57.57.66.21 1.27.18 1.74.11.53-.08 1.64-.6 1.87-1.18.23-.58.23-1.08.16-1.18-.06-.1-.22-.16-.47-.28z"/>
-            <path d="M12 2C6.48 2 2 6.48 2 12.07c0 2.14.69 4.14 1.86 5.81L2 22l4.38-1.79C8.16 21.03 10.02 22 12 22c5.52 0 10-4.47 10-9.93C22 6.48 17.52 2 12 2zM12 20c-1.86 0-3.61-.56-5.08-1.54l-.36-.22-2.65 1.08.71-2.74-.24-.37C3.06 14.96 2.5 13.52 2.5 12.07 2.5 7.35 6.31 3.57 12 3.57S21.5 7.35 21.5 12.07 17.69 20 12 20z"/>
-          </svg>
-          <span class="sr-only">WhatsApp</span>
-        </a>
-        <a href="https://www.instagram.com/i.fa_design/" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-pink-500 hover:bg-pink-600 text-white transition-all hover:scale-105">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
-            <path d="M7.75 2h8.5C18.55 2 20 3.45 20 5.75v8.5C20 16.55 18.55 18 16.25 18h-8.5C5.45 18 4 16.55 4 14.25v-8.5C4 3.45 5.45 2 7.75 2zm0 1.5C6.78 3.5 6 4.28 6 5.25v8.5c0 .97.78 1.75 1.75 1.75h8.5c.97 0 1.75-.78 1.75-1.75v-8.5c0-.97-.78-1.75-1.75-1.75h-8.5z"/>
-            <path d="M12 7.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 1.5a2.75 2.75 0 1 0 2.75 2.75A2.75 2.75 0 0 0 12 9.25z"/>
-            <circle cx="17.5" cy="6.5" r="1.25"/>
-          </svg>
-          <span class="sr-only">Instagram</span>
-        </a>
-      </div>
-      <p class="text-sm text-gray-400">© 2026 i-Fa Design. All rights reserved.</p>
-    </div>
-  </footer>
-
-
-
-
-
-
-
-
-  <!-- ✅ Scroll To Top Button -->
-  <div id="scrollTopBtn" onclick="scrollToTop()">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-bar-up" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M8 10a.5.5 0 0 0 .5-.5V3.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 3.707V9.5a.5.5 0 0 0 .5.5m-7 2.5a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13a.5.5 0 0 1-.5-.5"/>
-</svg>
-  </div>
-
-
-
-
-
-
-
-
-
-
-<!-- ✅ Service Detail Modal - iOS 26 Style -->
-<div id="serviceModal" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-500">
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeServiceModal()"></div>
-
-
-
-
-
-
-
-
-  <!-- Modal Content -->
-  <div id="modalContent" class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[90vh] bg-white md:rounded-3xl overflow-hidden transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500">
-
-
-
-
-
-
-
-
-    <!-- Close Button -->
-    <button onclick="closeServiceModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-900/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:scale-110 transition-all">
-      ✕
-    </button>
-
-
-
-
-
-
-
-
-    <!-- Modal Body - Dynamic Content -->
-    <div id="modalBody" class="h-full overflow-y-auto">
-      <!-- Content Load ಆಗುತ್ತೆ ಇಲ್ಲಿ -->
-    </div>
-  </div>
-</div>
-
-
-
-
-
-
-
-
-<!-- ✅ Sticky Price Bar Mobile -->
-<div id="stickyPriceBar" class="sticky-bar-container">
-  <div class="sticky-bar-content">
-    <div class="sticky-price-left">
-      <span class="sticky-price-label" id="stickyServiceName">Select Service</span>
-      <span id="stickyPriceValue" class="sticky-price-value">₹0</span>
-    </div>
-    <button id="stickyOrderBtn" class="sticky-order-btn" onclick="triggerStickyOrder()">
-      Order Now
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.611-.916-2.206-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.792.372-.273.297-1.042 1.017-1.042 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.26.489 1.69.626.71.227 1.357.195 1.868.118.57-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.075-.124-.273-.198-.57-.347z"/>
-          <path d="M12.004 2C6.486 2 2 6.478 2 12.001c0 2.113.69 4.079 1.864 5.719L2 22l4.414-1.803C8.168 21.021 10.011 22 12.004 22 17.522 22 22 17.522 22 12.001S17.522 2 12.004 2zM12.004 20c-1.859 0-3.605-.564-5.086-1.538l-.363-.224-2.651 1.084.708-2.741-.236-.374C3.055 14.96 2.5 13.514 2.5 12.001 2.5 7.306 6.309 3.5 12.004 3.5S21.5 7.306 21.5 12.001 17.698 20 12.004 20z"/>
-        </svg>
-    </button>
-  </div>      
-</div>
-
-
-
-
-<div id="mobileMenuDrawer" class="fixed top-0 right-0 h-full w-0 bg-white shadow-2xl z-[90] transition-all duration-300 overflow-hidden md:hidden">
-  <div class="p-6 h-full flex flex-col">
-    <div class="flex items-center justify-between mb-6 shrink-0">
-      <h3 class="font-bold text-xl ifa-blue">SERVICES</h3>
-      <button id="closeMenuBtn" class="text-2xl px-2" onclick="closeMobileMenu()">✕</button>
-    </div>
-    <ul id="mobileMenuList" class="space-y-2 overflow-y-auto flex-1 pr-2"></ul>
-  </div>
-</div>
-
-
-<div id="waModal" class="fixed inset-0 z-[99999] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center px-4">
-  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeWaModal()"></div>
-  
-  <div id="waModalContent" class="bg-white w-full max-w-sm rounded-2xl shadow-2xl relative transform scale-95 translate-y-10 transition-all duration-400 p-6 flex flex-col gap-4">
-    <button onclick="closeWaModal()" class="absolute top-3 right-4 text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
-    
-    <h3 class="text-xl font-bold ifa-blue flex items-center gap-2">
-      <span class="text-2xl">📱</span> Almost there!
-    </h3>
-    <p class="text-xs text-gray-600 -mt-2">Please enter your details to continue on WhatsApp.</p>
-    
-    <div class="space-y-3 mt-2">
-      <input type="text" id="waName" placeholder="Enter Your Name ನಿಮ್ಮ ಹೆಸರು" class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium">
-      <input type="text" id="waPlace" placeholder="Enter Your Place ನಿಮ್ಮ ಸ್ಥಳ" class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-medium">
-    </div>
-    
-    <button onclick="submitWaOrder()" class="w-full mt-3 flex items-center justify-center gap-2 px-4 py-3 ifa-red ifa-red-hover text-white font-bold rounded-lg transition-all shadow-md text-sm hover:scale-105">
-      <span>Order on WhatsApp</span> 🚀
-    </button>
-  </div>
-</div>
-
-<div id="customAlert"
-     class="fixed top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl z-[999999] hidden">
-  Please enter your name
-</div>
-
-
-
-
-
-<button id="installBtn"
-style="display:none;position:fixed;bottom:20px;left:20px;right:20px;
-background:#E30613;color:#fff;padding:14px;border:none;
-border-radius:12px;font-weight:bold;z-index:9999;">
-📱 Install i-Fa Design App
-</button>
-
-
-<script src="script.js?v=34"></script>
-</body>
+    <script src="script.js?v=34"></script>
+  </body>
 </html>

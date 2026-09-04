@@ -847,7 +847,7 @@ if (serviceKey === 'flexprint') {
       </div>
      
       <!-- Gallery Button -->
-      ${service.gallery && service.gallery.length ? `<button type="button" onclick="openGalleryModal('${serviceKey}')" class="block w-full px-6 py-3 bg-purple-600 text-white font-bold rounded-xl text-center mb-4">👀 View More Designs</button>` : ''}
+      ${service.gallery && service.gallery.length ? `<button type="button" onclick="openGalleryModal('${serviceKey}')" class="block w-full px-6 py-3 bg-red-600 text-white font-bold rounded-xl text-center mb-4">👀 View More Designs</button>` : ''}
 
       <!-- WhatsApp Button -->
       <a href="https://wa.me/919148504661?text=Hi, I need ${encodeURIComponent(service.name)}. Price: ${encodeURIComponent(priceText)}"
@@ -2056,3 +2056,135 @@ window.addEventListener('load',()=>{
    setTimeout(()=>{ if(typeof openServiceModal==='function') openServiceModal(svc); },1200);
  }
 });
+ 
+// ✅ AI Chat Logic
+let aiChatHistory = [];
+let aiChatOpen = false;
+
+function openAIChat() {
+  aiChatOpen = true;
+  const modal = document.getElementById('aiChatModal');
+  const content = document.getElementById('aiChatContent');
+  modal.classList.remove('pointer-events-none', 'opacity-0');
+  content.classList.remove('translate-y-full', 'md:translate-y-10', 'scale-95');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAIChat() {
+  aiChatOpen = false;
+  const modal = document.getElementById('aiChatModal');
+  const content = document.getElementById('aiChatContent');
+  content.classList.add('translate-y-full', 'md:translate-y-10', 'scale-95');
+  modal.classList.add('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = '';
+}
+
+function autoGrowAIInput(element) {
+  element.style.height = '44px';
+  element.style.height = (element.scrollHeight) + 'px';
+}
+
+function handleAIInput(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendAIInput();
+  }
+}
+
+async function sendAIInput() {
+  const input = document.getElementById('aiChatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoGrowAIInput(input);
+  await sendAIMessage(text);
+}
+
+function appendAIMessage(role, text) {
+  const container = document.getElementById('aiChatMessages');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = role === 'user' ? 'flex items-start justify-end gap-2 max-w-[85%] ml-auto' : 'flex items-start gap-2 max-w-[85%]';
+  
+  if (role === 'user') {
+    msgDiv.innerHTML = `
+      <div class="bg-red-600 p-3 rounded-2xl rounded-tr-none shadow-sm text-sm text-white break-words">
+        ${text.replace(/\n/g, '<br>')}
+      </div>
+      <div class="w-8 h-8 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center text-gray-600 text-xs shadow-sm">👤</div>
+    `;
+  } else {
+    msgDiv.innerHTML = `
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-gray-800 flex-shrink-0 flex items-center justify-center text-white text-xs shadow-sm">✨</div>
+      <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 break-words ai-response-content">
+        ${formatAIResponse(text)}
+      </div>
+    `;
+  }
+  
+  container.appendChild(msgDiv);
+  container.scrollTop = container.scrollHeight;
+}
+
+function formatAIResponse(text) {
+  // Convert basic markdown to HTML safely
+  let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+  html = html.replace(/\n/g, '<br>');
+  return html;
+}
+
+async function sendAIMessage(text) {
+  const btn = document.getElementById('aiSendBtn');
+  const input = document.getElementById('aiChatInput');
+  
+  appendAIMessage('user', text);
+  aiChatHistory.push({ role: 'user', content: text });
+  
+  btn.disabled = true;
+  input.disabled = true;
+  
+  // Show typing indicator
+  const container = document.getElementById('aiChatMessages');
+  const typingDiv = document.createElement('div');
+  typingDiv.id = 'aiTypingIndicator';
+  typingDiv.className = 'flex items-start gap-2 max-w-[85%]';
+  typingDiv.innerHTML = `
+    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-gray-800 flex-shrink-0 flex items-center justify-center text-white text-xs shadow-sm">✨</div>
+    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 flex items-center gap-1">
+      <div class="w-2 h-2 bg-red-400 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+      <div class="w-2 h-2 bg-red-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+      <div class="w-2 h-2 bg-red-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+    </div>
+  `;
+  container.appendChild(typingDiv);
+  container.scrollTop = container.scrollHeight;
+
+  try {
+    const response = await fetch('/api/ai/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: aiChatHistory })
+    });
+    
+    if (!response.ok) throw new Error('Network error');
+    
+    const data = await response.json();
+    document.getElementById('aiTypingIndicator').remove();
+    
+    if (data.error) {
+      appendAIMessage('model', "I'm sorry, I encountered an error. Please try again.");
+    } else {
+      aiChatHistory.push({ role: 'model', content: data.text });
+      appendAIMessage('model', data.text);
+    }
+    
+  } catch (err) {
+    document.getElementById('aiTypingIndicator')?.remove();
+    appendAIMessage('model', "I'm sorry, I couldn't reach the server right now. Please try again later.");
+  } finally {
+    btn.disabled = false;
+    input.disabled = false;
+    input.focus();
+    container.scrollTop = container.scrollHeight;
+  }
+}
