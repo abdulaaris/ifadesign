@@ -2114,7 +2114,7 @@ function appendAIMessage(role, text) {
     `;
   } else {
     msgDiv.innerHTML = `
-      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-gray-800 flex-shrink-0 flex items-center justify-center text-white text-xs shadow-sm">✨</div>
+      <div class="w-8 h-8 rounded-full bg-white flex-shrink-0 flex items-center justify-center shadow-sm overflow-hidden border border-gray-200 p-0.5"><img src="logo.png" alt="AI" class="w-full h-full object-contain"></div>
       <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 break-words ai-response-content">
         ${formatAIResponse(text)}
       </div>
@@ -2149,7 +2149,7 @@ async function sendAIMessage(text) {
   typingDiv.id = 'aiTypingIndicator';
   typingDiv.className = 'flex items-start gap-2 max-w-[85%]';
   typingDiv.innerHTML = `
-    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-gray-800 flex-shrink-0 flex items-center justify-center text-white text-xs shadow-sm">✨</div>
+    <div class="w-8 h-8 rounded-full bg-white flex-shrink-0 flex items-center justify-center shadow-sm overflow-hidden border border-gray-200 p-0.5"><img src="logo.png" alt="AI" class="w-full h-full object-contain"></div>
     <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 flex items-center gap-1">
       <div class="w-2 h-2 bg-red-400 rounded-full animate-bounce" style="animation-delay: 0s"></div>
       <div class="w-2 h-2 bg-red-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
@@ -2188,3 +2188,4 @@ async function sendAIMessage(text) {
     container.scrollTop = container.scrollHeight;
   }
 }
+
