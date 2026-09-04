@@ -2136,6 +2136,8 @@ function formatAIResponse(text) {
 async function sendAIMessage(text) {
   const btn = document.getElementById('aiSendBtn');
   const input = document.getElementById('aiChatInput');
+  const emptyState = document.getElementById('aiEmptyState');
+  if (emptyState) emptyState.remove();
   
   appendAIMessage('user', text);
   aiChatHistory.push({ role: 'user', content: text });
