@@ -2067,7 +2067,8 @@ function openAIChat() {
   const content = document.getElementById('aiChatContent');
   modal.classList.remove('pointer-events-none', 'opacity-0');
   content.classList.remove('translate-y-full', 'md:translate-y-10', 'scale-95');
-  document.body.style.overflow = 'hidden';
+  // Desktop sidebar: keep page scrollable; mobile sheet: lock scroll as before
+  document.body.style.overflow = window.innerWidth >= 1024 ? '' : 'hidden';
 }
 
 function closeAIChat() {
